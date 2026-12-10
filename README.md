@@ -1,7 +1,7 @@
 # Valence
 
-Code for the Valence WordPress site. All sections live in one plugin: `valence-sections/`.
-Edit here → test locally → upload to Hostinger by hand. No CI/CD.
+Code for the Valence WordPress site (vascricket.com). All sections live in one plugin: `valence-sections/`.
+Edit here → test on the local site → upload the plugin zip to live by hand. No CI/CD.
 
 ```
 valence/
@@ -9,38 +9,44 @@ valence/
 │   ├── valence-sections.php     ← loads every file in sections/ automatically
 │   └── sections/
 │       ├── _template.php        ← copy this to start a new section
-│       └── home-hero.php        ← one file per section, named page-section
+│       └── home-hero.php …      ← one file per section, named area-section
+├── PAGES.md                     ← which page shows which section, cleanup list
 ├── zip.sh                       ← builds valence-sections.zip for upload
 └── README.md
 ```
 
-## One-time setup
+Section file prefixes: `global-` (every page), `home-`, `shop-`, `account-`, `services-`, `about-`,
+`guide-`, `contact-`, `blog-`, `legal-`, `seo-` (Hyderabad landing pages), `unused-` (flagged for removal).
 
-1. **Back up the live site.** WP Admin → All-in-One WP Migration → Export → File. Save the `.wpress` file in Downloads.
-2. **Install LocalWP** from https://localwp.com. Create a site called `valence`.
-3. **Import the backup into Local.** In the Local site's WP Admin, install All-in-One WP Migration → Import → upload the `.wpress` file.
-4. **Link this plugin into the Local site** (one command; edits here show up there instantly):
-   ```bash
-   ln -s ~/my-work/digi-carotene/valence/valence-sections ~/"Local Sites"/valence/app/public/wp-content/plugins/valence-sections
-   ```
-5. In the Local site: Plugins → activate **Valence Sections**.
+## Local site
 
-## Moving a snippet out of WPCode (one at a time)
+- Runs in **LocalWP** at http://valence.local (log in with the live WordPress username and password).
+- Restored from the UpdraftPlus backup of 10 Dec 2026 (backups in `~/my-work/backups/valende-10th-dec/`).
+- This plugin folder is linked into the local site, so edits show up instantly.
+- Turned off on the local site only: LiteSpeed Cache, UpdraftPlus, Hostinger plugins. All 32 WPCode snippets are off locally; the plugin replaces them.
+- Razorpay still has the live keys: never pay at checkout locally. Emails are caught by Mailpit (Local → Tools).
 
-1. Copy `sections/_template.php` to `sections/<page>-<section>.php` (e.g. `home-hero.php`).
-2. Paste the snippet's code in. **Keep the shortcode name exactly the same.**
-3. In WPCode (Local site), **deactivate** that snippet. Two copies of one shortcode will clash.
-4. Open the page in the Local site and check it looks the same.
-5. Commit: `git add -A && git commit -m "feat: move home hero to plugin"`.
+## Rule: only code goes live
 
-Snippets that are not sections (Meta Pixel, Product SEO, cart tweaks) go in `sections/global-<name>.php` the same way.
+The plugin zip is the only thing that travels from local to live.
+**Never import the local database or a `.wpress` file into live**: it would erase new orders and customers.
+Page edits in Elementor (titles, layout, trashing pages) are redone on live by hand.
 
-## Going live (manual)
+## Editing a section
+
+1. Edit the file in `valence-sections/sections/`. **Keep shortcode names exactly the same.**
+2. Reload the page on http://valence.local.
+3. Commit: `git add -A && git commit -m "feat: redesign home hero"` then `git push`.
+
+New section: copy `sections/_template.php`, rename it, then add its shortcode to the page in Elementor.
+
+## Going live
 
 1. Run `./zip.sh`. It creates `valence-sections.zip`.
 2. Live WP Admin → Plugins → Add New → Upload Plugin → choose the zip → **Replace current with uploaded**.
-3. First upload only: activate the plugin.
-4. In live WPCode, deactivate the snippets you moved in this batch.
-5. Check the live pages.
+3. **First upload only:**
+   1. Activate **Valence Sections**. The site keeps working: any file whose WPCode snippet is still on is skipped.
+   2. In WPCode, deactivate every published snippet (32: the 30 in the plugin plus #133 and #180, which were removed as unused). The plugin takes over on the next page load.
+4. Check the live pages.
 
-Undo: reactivate the WPCode snippets, deactivate the plugin.
+Undo: reactivate the WPCode snippets, then deactivate the plugin.

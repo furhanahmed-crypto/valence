@@ -1,0 +1,73 @@
+# Pages map
+
+Which WordPress page shows which section. Pages live in WordPress; each one is a short list of
+shortcodes in Elementor. The code for every shortcode is in `valence-sections/sections/`.
+
+Front page: **Home Updated (#95)**, served at `/`.
+
+## Site-wide (Elementor templates)
+
+| Template | Shortcode | Section file |
+|---|---|---|
+| Header #66 | `[vas_header_nav]` | `global-header-nav.php` |
+| Footer #266 | `[valence_footer]` | `global-footer.php` |
+| Single Product #39 (every product) | `[a2_woo_product_page]` | `shop-product-page.php` |
+| (no shortcode, runs on every page) | – | `global-meta-pixel.php` |
+| (no shortcode, product pages) | – | `shop-product-seo.php` |
+| (no shortcode, cart page) | – | `shop-cart-styles.php` |
+
+## Pages
+
+| ID | Page | Address | Sections, in order | Section files |
+|---|---|---|---|---|
+| 95 | Home Updated | `/` | `[valence_hero_section]` `[vas_home_intro]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` + 2 Elementor image carousels | `home-hero`, `home-intro`, `shop-by-grade`, `home-happy-customers`, `home-testimonials` |
+| 33 | Shop | `/shop/` | WooCommerce | – |
+| 604 | Bats Page | `/shop/bats/` | empty (parent of English Willow Bats) | – |
+| 164 | English Willow Bats | `/shop/bats/english-willow/` | `[product_list_shortcode]` | `shop-by-grade` |
+| 76 | All Products | `/all-products/` | `[all_products]` | `shop-all-products` |
+| 57 | Custom Bat Builder Page | `/custom-bat/` | `[valance_custom_bat]` | `shop-custom-bat-builder` |
+| 34 | Cart | `/cart/` | WooCommerce cart block | `shop-cart-styles` (styles only) |
+| 35 | Checkout | `/checkout/` | WooCommerce | – |
+| 36 | My account | `/my-account/` | `[valance_account]` | `account-page` |
+| 370 | Services Page | `/services/` | `[premium_bat_services]` | `services-overview` |
+| 380 | Bat Repair Page | `/bat-repair/` | `[service_bat_repairs]` | `services-bat-repair` |
+| 385 | Handle Replacement Page | `/handle-replacement/` | `[service_handle_replacement]` | `services-handle-replacement` |
+| 366 | Weight Balancing Page | `/weight-balancing/` | `[service_weight_balancing]` | `services-weight-balancing` |
+| 357 | About Us Page | `/about-us/` | `[premium_bat_about]` | `about-us` |
+| 83 | Our Story | `/our-story/` | `[vas_our_story]` | `about-our-story` |
+| 455 | Beginners Bat Guide | `/beginners-bat-guide/` | `[valance_bat_guide]` | `guide-beginners-bat` |
+| 477 | Contact Us | `/contact-us/` | `[valance_contact_form]` | `contact-form` |
+| 614 | Blog Page | `/blog/` | `[vas_blog_section]` | `blog-section` |
+| 291 | Privacy Policy | `/privacy-policy/` | `[privacy_policy]` | `legal-privacy-policy` |
+| 300 | Terms and Conditions | `/terms-and-conditions/` | `[terms_conditions]` | `legal-terms` |
+| 305 | Shipping and returns | `/shipping-and-returns/` | `[shipping_policy]` | `legal-shipping-returns` |
+| 556 | custom-cricket-bat-hyderabad | `/custom-cricket-bat-hyderabad/` | `[vas_custom_bat_content]` | `seo-custom-bat-hyderabad` |
+| 571 | english-willow-cricket-bat-hyderabad | `/english-willow-cricket-bat-hyderabad/` | `[vas_english_willow_content]` | `seo-english-willow-hyderabad` |
+| 576 | cricket-bat-repair-hyderabad | `/cricket-bat-repair-hyderabad/` | `[vas_repair_page_content]` | `seo-bat-repair-hyderabad` |
+| 581 | english-willow-vs-kashmir-willow | `/english-willow-vs-kashmir-willow/` | `[vas_willow_comparison_content]` | `seo-english-vs-kashmir-willow` |
+
+## Cleanup (done locally on 10 Dec 2026, repeat on live)
+
+Removed from the plugin (code that nothing used):
+- Snippet #133 Video Showcase `[valance_video_carousel]` (loaded about 14 KB of CSS/JS on every page)
+- Snippet #180 English Willow Bats `[english_willow_bats]`
+- `[all_products_filtered]` and its `filter_products` AJAX handler, from `shop-all-products.php`
+
+Moved to Trash (can be restored from Pages → Trash):
+- Page #24 "Home" (`/home/`): old homepage, showed broken shortcode text. `/home/` now redirects to `/`.
+- Page #37 Refund and Returns Policy: WooCommerce sample text. Real policy is Shipping and returns (#305).
+- Page #619 Blog Details Page: empty.
+- Pages #253, 258, 282, 287, 313, 321, 324, 345, 542: empty Elementor drafts.
+- Template #64 Header (draft): unused, live header is #66.
+
+### Live checklist (do in WP Admin on vascricket.com)
+
+1. Pages → Trash these: **Home** (the one at `/home/`, NOT "Home Updated"), **Refund and Returns Policy**,
+   **Blog Details Page**, and the 9 drafts named **Elementor #253, #258, #282, #287, #313, #321, #324, #345, #542**.
+2. Templates → Saved Templates → Header tab → trash the **draft** "Elementor Header #64" (keep #66).
+3. Code Snippets: when the plugin goes live, deactivate all published snippets (see README "Going live").
+   #133 Video Showcase and #180 English willow bats are not in the plugin, so they simply go off with the rest.
+
+Possible duplicates (probably separate SEO pages on purpose, keep unless decided otherwise):
+Bat Repair (#380) vs cricket-bat-repair-hyderabad (#576), Custom Bat Builder (#57) vs custom-cricket-bat-hyderabad (#556),
+English Willow Bats (#164) vs english-willow-cricket-bat-hyderabad (#571), About Us (#357) vs Our Story (#83, not linked).
