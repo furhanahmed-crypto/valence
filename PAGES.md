@@ -3,7 +3,7 @@
 Which WordPress page shows which section. Pages live in WordPress; each one is a short list of
 shortcodes in Elementor. The code for every shortcode is in `valence-sections/sections/`.
 
-Front page: **Home Updated (#95)**, served at `/`.
+Front page: **Home (#95)** (was titled "Home Updated"), served at `/`.
 
 ## Site-wide (Elementor templates)
 
@@ -20,31 +20,55 @@ Front page: **Home Updated (#95)**, served at `/`.
 
 | ID | Page | Address | Sections, in order | Section files |
 |---|---|---|---|---|
-| 95 | Home Updated | `/` | `[valence_hero_section]` `[vas_home_intro]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` + 2 Elementor image carousels | `home-hero`, `home-intro`, `shop-by-grade`, `home-happy-customers`, `home-testimonials` |
+| 95 | Home | `/` | `[valence_hero_section]` `[vas_home_intro]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` + 2 Elementor image carousels | `home-hero`, `home-intro`, `shop-by-grade`, `home-happy-customers`, `home-testimonials` |
 | 33 | Shop | `/shop/` | WooCommerce | – |
-| 604 | Bats Page | `/shop/bats/` | empty (parent of English Willow Bats) | – |
+| 604 | Bats | `/shop/bats/` | empty (parent of English Willow Bats) | – |
 | 164 | English Willow Bats | `/shop/bats/english-willow/` | `[product_list_shortcode]` | `shop-by-grade` |
 | 76 | All Products | `/all-products/` | `[all_products]` | `shop-all-products` |
-| 57 | Custom Bat Builder Page | `/custom-bat/` | `[valance_custom_bat]` | `shop-custom-bat-builder` |
+| 57 | Custom Bat Builder | `/custom-bat/` | `[valance_custom_bat]` | `shop-custom-bat-builder` |
 | 34 | Cart | `/cart/` | WooCommerce cart block | `shop-cart-styles` (styles only) |
 | 35 | Checkout | `/checkout/` | WooCommerce | – |
 | 36 | My account | `/my-account/` | `[valance_account]` | `account-page` |
-| 370 | Services Page | `/services/` | `[premium_bat_services]` | `services-overview` |
-| 380 | Bat Repair Page | `/bat-repair/` | `[service_bat_repairs]` | `services-bat-repair` |
-| 385 | Handle Replacement Page | `/handle-replacement/` | `[service_handle_replacement]` | `services-handle-replacement` |
-| 366 | Weight Balancing Page | `/weight-balancing/` | `[service_weight_balancing]` | `services-weight-balancing` |
-| 357 | About Us Page | `/about-us/` | `[premium_bat_about]` | `about-us` |
+| 370 | Services | `/services/` | `[premium_bat_services]` | `services-overview` |
+| 380 | Bat Repair | `/bat-repair/` | `[service_bat_repairs]` | `services-bat-repair` |
+| 385 | Handle Replacement | `/handle-replacement/` | `[service_handle_replacement]` | `services-handle-replacement` |
+| 366 | Weight Balancing | `/weight-balancing/` | `[service_weight_balancing]` | `services-weight-balancing` |
+| 357 | About Us | `/about-us/` | `[premium_bat_about]` | `about-us` |
 | 83 | Our Story | `/our-story/` | `[vas_our_story]` | `about-our-story` |
 | 455 | Beginners Bat Guide | `/beginners-bat-guide/` | `[valance_bat_guide]` | `guide-beginners-bat` |
 | 477 | Contact Us | `/contact-us/` | `[valance_contact_form]` | `contact-form` |
-| 614 | Blog Page | `/blog/` | `[vas_blog_section]` | `blog-section` |
+| 614 | Blog | `/blog/` | `[vas_blog_section]` | `blog-section` |
 | 291 | Privacy Policy | `/privacy-policy/` | `[privacy_policy]` | `legal-privacy-policy` |
 | 300 | Terms and Conditions | `/terms-and-conditions/` | `[terms_conditions]` | `legal-terms` |
-| 305 | Shipping and returns | `/shipping-and-returns/` | `[shipping_policy]` | `legal-shipping-returns` |
-| 556 | custom-cricket-bat-hyderabad | `/custom-cricket-bat-hyderabad/` | `[vas_custom_bat_content]` | `seo-custom-bat-hyderabad` |
-| 571 | english-willow-cricket-bat-hyderabad | `/english-willow-cricket-bat-hyderabad/` | `[vas_english_willow_content]` | `seo-english-willow-hyderabad` |
-| 576 | cricket-bat-repair-hyderabad | `/cricket-bat-repair-hyderabad/` | `[vas_repair_page_content]` | `seo-bat-repair-hyderabad` |
-| 581 | english-willow-vs-kashmir-willow | `/english-willow-vs-kashmir-willow/` | `[vas_willow_comparison_content]` | `seo-english-vs-kashmir-willow` |
+| 305 | Shipping and Returns | `/shipping-and-returns/` | `[shipping_policy]` | `legal-shipping-returns` |
+| 556 | Custom Cricket Bat Hyderabad | `/custom-cricket-bat-hyderabad/` | `[vas_custom_bat_content]` | `seo-custom-bat-hyderabad` |
+| 571 | English Willow Cricket Bat Hyderabad | `/english-willow-cricket-bat-hyderabad/` | `[vas_english_willow_content]` | `seo-english-willow-hyderabad` |
+| 576 | Cricket Bat Repair Hyderabad | `/cricket-bat-repair-hyderabad/` | `[vas_repair_page_content]` | `seo-bat-repair-hyderabad` |
+| 581 | English Willow vs Kashmir Willow | `/english-willow-vs-kashmir-willow/` | `[vas_willow_comparison_content]` | `seo-english-vs-kashmir-willow` |
+
+## Page titles (renamed locally on 10 Dec 2026, repeat on live)
+
+Only titles changed. Addresses (slugs) are the same, so links and SEO are safe.
+Pages with their own Yoast SEO title keep it; the others now show the cleaner title in the browser tab.
+
+| ID | Old title | New title |
+|---|---|---|
+| 95 | Home Updated | Home |
+| 57 | Custom Bat Builder Page | Custom Bat Builder |
+| 357 | About Us Page | About Us |
+| 366 | Weight Balancing Page | Weight Balancing |
+| 385 | Handle Replacement Page | Handle Replacement |
+| 380 | Bat Repair Page | Bat Repair |
+| 370 | Services Page | Services |
+| 604 | Bats Page | Bats |
+| 614 | Blog Page | Blog |
+| 556 | custom-cricket-bat-hyderabad | Custom Cricket Bat Hyderabad |
+| 571 | english-willow-cricket-bat-hyderabad | English Willow Cricket Bat Hyderabad |
+| 576 | cricket-bat-repair-hyderabad | Cricket Bat Repair Hyderabad |
+| 581 | english-willow-vs-kashmir-willow | English Willow vs Kashmir Willow |
+| 305 | Shipping and returns | Shipping and Returns |
+
+On live: Pages → hover the page → **Quick Edit** → change **Title** only (leave **Slug** as it is) → **Update**.
 
 ## Cleanup (done locally on 10 Dec 2026, repeat on live)
 
@@ -62,7 +86,7 @@ Moved to Trash (can be restored from Pages → Trash):
 
 ### Live checklist (do in WP Admin on vascricket.com)
 
-1. Pages → Trash these: **Home** (the one at `/home/`, NOT "Home Updated"), **Refund and Returns Policy**,
+1. Pages → Trash these: **Home** (the one at `/home/`; do this BEFORE renaming "Home Updated" to "Home", so the two are not confused), **Refund and Returns Policy**,
    **Blog Details Page**, and the 9 drafts named **Elementor #253, #258, #282, #287, #313, #321, #324, #345, #542**.
 2. Templates → Saved Templates → Header tab → trash the **draft** "Elementor Header #64" (keep #66).
 3. Code Snippets: when the plugin goes live, deactivate all published snippets (see README "Going live").

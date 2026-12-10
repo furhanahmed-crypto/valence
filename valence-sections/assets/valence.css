@@ -1,0 +1,273 @@
+/*
+ * Valence design system: shared tokens and building blocks for all sections.
+ * Everything is scoped under .vx so it never touches Elementor or WooCommerce styles.
+ */
+
+:root {
+	--vx-ink: #0b0b0c;
+	--vx-ink-2: #141416;
+	--vx-ink-3: #1d1d20;
+	--vx-paper: #faf7f1;
+	--vx-ivory: #f3ede2;
+	--vx-gold: #c9a25a;
+	--vx-gold-light: #e4c88d;
+	--vx-text: #17171a;
+	--vx-muted: #6b665d;
+	--vx-muted-on-dark: #a8a297;
+	--vx-line: rgba(23, 23, 26, 0.1);
+	--vx-line-on-dark: rgba(255, 255, 255, 0.12);
+
+	--vx-font-display: 'Cinzel', Georgia, serif;
+	--vx-font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+	--vx-radius: 14px;
+	--vx-radius-sm: 8px;
+	--vx-container: 1240px;
+	--vx-gutter: clamp(20px, 4vw, 40px);
+	--vx-section-y: clamp(64px, 9vw, 120px);
+	--vx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.vx,
+.vx *,
+.vx *::before,
+.vx *::after {
+	box-sizing: border-box;
+}
+
+.vx {
+	font-family: var(--vx-font-body);
+	color: var(--vx-text);
+	-webkit-font-smoothing: antialiased;
+	line-height: 1.6;
+}
+
+.vx img {
+	max-width: 100%;
+	display: block;
+}
+
+.vx a {
+	text-decoration: none;
+}
+
+/* Layout */
+
+/* Full-width section even inside a boxed Elementor container */
+.vx-bleed {
+	width: 100vw;
+	max-width: 100vw;
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+}
+
+body {
+	overflow-x: clip;
+}
+
+/* Remove Elementor's container padding around full-width sections, so they sit edge to edge */
+.e-con:has(.vx-bleed),
+.e-con:has(.vx-bleed) > .e-con-inner {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.vx-section {
+	padding: var(--vx-section-y) 0;
+}
+
+.vx-section--dark {
+	background: var(--vx-ink);
+	color: #fff;
+}
+
+.vx-section--paper {
+	background: var(--vx-paper);
+}
+
+.vx-container {
+	width: 100%;
+	max-width: var(--vx-container);
+	margin: 0 auto;
+	padding: 0 var(--vx-gutter);
+}
+
+/* Type */
+.vx-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 18px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--vx-gold);
+}
+
+.vx-eyebrow::before {
+	content: '';
+	width: 28px;
+	height: 1px;
+	background: currentColor;
+}
+
+.vx-h1,
+.vx-h2 {
+	font-family: var(--vx-font-display);
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	margin: 0;
+	color: inherit;
+	text-transform: none;
+}
+
+.vx-h1 {
+	font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+	line-height: 1.04;
+}
+
+.vx-h2 {
+	font-size: clamp(1.9rem, 3.6vw, 3rem);
+	line-height: 1.1;
+}
+
+.vx-lead {
+	font-size: clamp(1rem, 1.3vw, 1.125rem);
+	line-height: 1.75;
+	color: var(--vx-muted);
+	margin: 0;
+	max-width: 560px;
+}
+
+.vx-section--dark .vx-lead {
+	color: var(--vx-muted-on-dark);
+}
+
+.vx-gold {
+	color: var(--vx-gold);
+}
+
+/* Section header: title left, action right */
+.vx-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: clamp(36px, 5vw, 56px);
+	flex-wrap: wrap;
+}
+
+.vx-head__text {
+	max-width: 640px;
+}
+
+.vx-head .vx-lead {
+	margin-top: 16px;
+}
+
+/* Buttons */
+.vx-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 52px;
+	padding: 0 28px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	font-family: var(--vx-font-body);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color 0.3s var(--vx-ease), color 0.3s var(--vx-ease), border-color 0.3s var(--vx-ease), transform 0.3s var(--vx-ease);
+}
+
+.vx-btn:hover {
+	transform: translateY(-2px);
+}
+
+.vx-btn svg {
+	width: 16px;
+	height: 16px;
+	transition: transform 0.3s var(--vx-ease);
+}
+
+.vx-btn:hover svg {
+	transform: translateX(3px);
+}
+
+.vx .vx-btn--gold {
+	background: var(--vx-gold);
+	color: var(--vx-ink);
+}
+
+.vx .vx-btn--gold:hover {
+	background: var(--vx-gold-light);
+	color: var(--vx-ink);
+}
+
+.vx .vx-btn--ghost-light {
+	border-color: var(--vx-line-on-dark);
+	color: #fff;
+}
+
+.vx .vx-btn--ghost-light:hover {
+	border-color: #fff;
+	color: #fff;
+}
+
+.vx .vx-btn--dark {
+	background: var(--vx-ink);
+	color: #fff;
+}
+
+.vx .vx-btn--dark:hover {
+	background: var(--vx-ink-3);
+	color: #fff;
+}
+
+.vx .vx-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--vx-text);
+	border-bottom: 1px solid var(--vx-gold);
+	padding-bottom: 4px;
+}
+
+.vx .vx-link:hover {
+	color: var(--vx-gold);
+}
+
+/* Reveal on scroll (added by valence.js); content stays visible without JS */
+.vx-js .vx-reveal {
+	opacity: 0;
+	transform: translateY(24px);
+	transition: opacity 0.8s var(--vx-ease), transform 0.8s var(--vx-ease);
+}
+
+.vx-js .vx-reveal.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vx *,
+	.vx *::before,
+	.vx *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.vx-js .vx-reveal {
+		opacity: 1;
+		transform: none;
+	}
+}

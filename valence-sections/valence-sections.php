@@ -14,6 +14,33 @@ define( 'VALENCE_SECTIONS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VALENCE_SECTIONS_URL', plugin_dir_url( __FILE__ ) );
 
 /**
+ * Shared design system: fonts, assets/valence.css and assets/valence.js on every page.
+ * The file's modified time is the version, so browsers pick up edits straight away.
+ */
+function valence_sections_enqueue_assets() {
+	wp_enqueue_style(
+		'valence-fonts',
+		'https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap',
+		array(),
+		null
+	);
+	wp_enqueue_style(
+		'valence-design',
+		VALENCE_SECTIONS_URL . 'assets/valence.css',
+		array( 'valence-fonts' ),
+		filemtime( VALENCE_SECTIONS_DIR . 'assets/valence.css' )
+	);
+	wp_enqueue_script(
+		'valence-design',
+		VALENCE_SECTIONS_URL . 'assets/valence.js',
+		array(),
+		filemtime( VALENCE_SECTIONS_DIR . 'assets/valence.js' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'valence_sections_enqueue_assets' );
+
+/**
  * Load one section file inside its own function scope,
  * so its top-level variables never leak into WordPress globals.
  *
