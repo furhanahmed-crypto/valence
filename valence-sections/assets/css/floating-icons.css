@@ -1,0 +1,72 @@
+/* COMPONENT – Floating icons (components/floating-icons.php): faint cricket icons drifting
+   behind a section, desktop only. Ink on light sections, gold on dark ones. */
+
+.vx-section:has(> .vx-floats) {
+	position: relative;
+	isolation: isolate;
+}
+/* Section content always sits above the icons */
+.vx-section:has(> .vx-floats) > :not(.vx-floats) {
+	position: relative;
+	z-index: 1;
+}
+
+.vx-floats {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+	color: var(--vx-text);
+}
+.vx-section--dark > .vx-floats {
+	color: var(--vx-gold-light);
+}
+
+.vx-float {
+	position: absolute;
+	width: clamp(56px, 5vw, 84px);
+	opacity: 0.14;
+	rotate: var(--rotate);
+	animation: vx-float var(--float-duration, 9s) ease-in-out var(--float-delay, 0s) infinite;
+}
+.vx-section--dark > .vx-floats .vx-float {
+	opacity: 0.22;
+}
+.vx-float svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.vx-float--left {
+	left: 1.5%;
+	top: var(--offset);
+}
+.vx-float--right {
+	right: 1.5%;
+	bottom: var(--offset);
+}
+
+/* Slow drift and tilt (eatrrite: y 0 → -14 → 0, x 0 → 6 → 0, rotate -2° → +2.5°) */
+@keyframes vx-float {
+	0%,
+	100% {
+		translate: 0 0;
+		rotate: calc(var(--rotate) - 2deg);
+	}
+	50% {
+		translate: 6px -14px;
+		rotate: calc(var(--rotate) + 2.5deg);
+	}
+}
+
+@media (max-width: 1024px) {
+	.vx-floats {
+		display: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.vx-float {
+		animation: none;
+	}
+}

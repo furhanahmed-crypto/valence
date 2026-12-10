@@ -21,6 +21,7 @@ function vas_h1_banner_section_shortcode() {
 	ob_start();
 	?>
 	<section class="vx vx-bleed vx-section vx-section--paper vx-craft">
+		<?php echo valence_floats( 'home-craft' ); // phpcs:ignore ?>
 		<div class="vx-container vx-craft__inner">
 
 			<figure class="vx-mat vx-craft__media" data-reveal="card">

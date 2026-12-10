@@ -45,6 +45,7 @@ function valance_product_list_shortcode_fn( $atts ) {
 	ob_start();
 	?>
 	<section class="vx vx-bleed vx-section vx-grades">
+		<?php echo valence_floats( 'shop-by-grade' ); // phpcs:ignore ?>
 		<div class="vx-container">
 
 			<div class="vx-head" data-reveal-stagger>
@@ -81,7 +82,12 @@ function valance_product_list_shortcode_fn( $atts ) {
 							<?php if ( $product->is_on_sale() ) : ?>
 								<span class="vx-grades__sale"><?php echo esc_html( $data['sale_label'] ); ?></span>
 							<?php endif; ?>
-							<?php echo $product->get_image( 'woocommerce_single', array( 'loading' => 'lazy' ) ); // phpcs:ignore ?>
+							<?php $cutout = $data['cutouts'] . '/' . $product->get_slug() . '.webp'; ?>
+							<?php if ( file_exists( VALENCE_SECTIONS_DIR . 'assets/' . $cutout ) ) : ?>
+								<img src="<?php echo esc_url( valence_asset_url( $cutout ) ); ?>" width="800" height="1000" loading="lazy" alt="<?php echo esc_attr( $product->get_name() ); ?>">
+							<?php else : ?>
+								<?php echo $product->get_image( 'woocommerce_single', array( 'loading' => 'lazy' ) ); // phpcs:ignore ?>
+							<?php endif; ?>
 						</div>
 						<div class="vx-grades__info">
 							<div>

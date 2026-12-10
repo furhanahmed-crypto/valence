@@ -21,6 +21,7 @@ function happy_customers_carousel_shortcode( $atts ) {
 	ob_start();
 	?>
 	<section class="vx vx-bleed vx-section vx-section--dark vx-customers">
+		<?php echo valence_floats( 'home-happy-customers' ); // phpcs:ignore ?>
 		<div class="vx-container">
 			<div class="vx-head" data-reveal-stagger>
 				<div class="vx-head__text">

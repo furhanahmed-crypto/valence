@@ -17,6 +17,8 @@
 /* Fixed height (not the live header height) so the page never jumps when the header shrinks on scroll */
 .vxh-spacer {
 	height: 116px;
+	/* Hidden behind the fixed header, but the overscroll bounce slides it into view: keep it black */
+	background: var(--vx-surface-1);
 }
 @media (max-width: 1024px) {
 	.vxh-spacer {

@@ -27,6 +27,7 @@ function premium_bat_about_us_shortcode() {
 	<?php echo valence_page_banner( $data['banner'] ); // phpcs:ignore ?>
 
 	<section class="vx vx-bleed vx-section vx-section--paper vx-about-story">
+		<?php echo valence_floats( 'about-story' ); // phpcs:ignore ?>
 		<div class="vx-container vx-about-story__inner">
 			<div data-reveal-stagger>
 				<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $story['eyebrow'] ); ?></p>
@@ -47,6 +48,7 @@ function premium_bat_about_us_shortcode() {
 	</section>
 
 	<section class="vx vx-bleed vx-section vx-about-journey">
+		<?php echo valence_floats( 'about-journey' ); // phpcs:ignore ?>
 		<div class="vx-container">
 			<div class="vx-head" data-reveal-stagger>
 				<div class="vx-head__text">
@@ -67,6 +69,7 @@ function premium_bat_about_us_shortcode() {
 	</section>
 
 	<section class="vx vx-bleed vx-section vx-section--dark vx-section--dark-2 vx-about-philosophy">
+		<?php echo valence_floats( 'about-philosophy' ); // phpcs:ignore ?>
 		<div class="vx-container vx-about-philosophy__inner" data-reveal-stagger>
 			<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $philosophy['eyebrow'] ); ?></p>
 			<blockquote class="vx-about-philosophy__quote" data-reveal-text="words"><?php echo esc_html( $philosophy['quote'] ); ?></blockquote>

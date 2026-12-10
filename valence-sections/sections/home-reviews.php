@@ -19,6 +19,7 @@ function custom_testimonials_section_shortcode() {
 	ob_start();
 	?>
 	<section class="vx vx-bleed vx-section vx-section--paper vx-reviews" data-vx-reviews>
+		<?php echo valence_floats( 'home-reviews' ); // phpcs:ignore ?>
 		<div class="vx-container">
 
 			<div class="vx-head" data-reveal-stagger>

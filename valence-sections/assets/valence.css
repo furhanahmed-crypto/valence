@@ -53,11 +53,19 @@
 	margin-right: calc(50% - 50vw);
 }
 
+/* Overscroll "bounce" (top and bottom of the page) shows the <html> background. The site starts
+   with a black header and ends with a black footer, so the canvas is black; the page itself stays
+   white because <body> paints its own background (a root background is never passed to body). */
+html {
+	background: var(--vx-surface-1);
+}
+
 /* Elementor puts its kit font on body.elementor-kit-N; this wins over it.
    overflow-x stops the full-width sections causing a sideways scrollbar on Windows. */
 body,
 body[class*="elementor-kit-"] {
 	overflow-x: clip;
+	background: #fff;
 	font-family: var(--vx-font-body);
 	font-synthesis: none; /* never fake bold/italic: Young Serif has one weight */
 }

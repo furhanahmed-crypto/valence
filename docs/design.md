@@ -35,6 +35,8 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 
 - `.vx-container` max 1240px, side gutter `--vx-gutter`. `.vx-section` vertical rhythm `--vx-section-y`.
 - `.vx-bleed` makes a section full width even inside a boxed Elementor container.
+- The page canvas (`<html>`) is `surface-1` so the overscroll bounce above the header and below the
+  footer is black; `<body>` stays white. Never give `<body>` a dark background (old pages rely on it).
 - **Every section ends with a 1px bottom border** (`--vx-line` on light, `--vx-hairline` on dark).
 - Section backgrounds alternate so neighbours never match: dark, paper, white, dark, paper…
 - `.vx-head` section header: title block on the left, an action (link or buttons) on the right.
