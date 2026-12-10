@@ -23,7 +23,7 @@ function vas_h1_banner_section_shortcode() {
 	<section class="vx vx-bleed vx-section vx-section--paper vx-craft">
 		<div class="vx-container vx-craft__inner">
 
-			<figure class="vx-craft__media vx-reveal">
+			<figure class="vx-mat vx-craft__media" data-reveal="card">
 				<img
 					src="<?php echo esc_url( $image['src'] ); ?>"
 					width="<?php echo esc_attr( $image['width'] ); ?>" height="<?php echo esc_attr( $image['height'] ); ?>"
@@ -32,14 +32,14 @@ function vas_h1_banner_section_shortcode() {
 				<figcaption><?php echo esc_html( $image['caption'] ); ?></figcaption>
 			</figure>
 
-			<div class="vx-craft__copy vx-reveal">
-				<p class="vx-eyebrow"><?php echo esc_html( $data['eyebrow'] ); ?></p>
-				<h2 class="vx-h2"><?php echo esc_html( $data['heading'] ); ?></h2>
-				<p class="vx-lead vx-craft__lead"><?php echo esc_html( $data['lead'] ); ?></p>
+			<div class="vx-craft__copy" data-reveal-stagger>
+				<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $data['eyebrow'] ); ?></p>
+				<h2 class="vx-h2" data-reveal-text><?php echo esc_html( $data['heading'] ); ?></h2>
+				<p class="vx-lead vx-craft__lead" data-reveal="blur"><?php echo esc_html( $data['lead'] ); ?></p>
 
 				<ol class="vx-craft__steps">
 					<?php foreach ( $data['steps'] as $index => $step ) : ?>
-						<li>
+						<li data-reveal>
 							<span class="vx-craft__num"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 							<div>
 								<h3><?php echo esc_html( $step[0] ); ?></h3>
@@ -49,7 +49,7 @@ function vas_h1_banner_section_shortcode() {
 					<?php endforeach; ?>
 				</ol>
 
-				<div class="vx-craft__actions">
+				<div class="vx-craft__actions" data-reveal>
 					<a href="<?php echo esc_url( $data['primary_action'][1] ); ?>" class="vx-btn vx-btn--dark"><?php echo esc_html( $data['primary_action'][0] ); ?></a>
 					<a href="<?php echo esc_url( $data['secondary_action'][1] ); ?>" class="vx-link"><?php echo esc_html( $data['secondary_action'][0] ); ?></a>
 				</div>

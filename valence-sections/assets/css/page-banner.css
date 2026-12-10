@@ -1,0 +1,16 @@
+/* COMPONENT – Page banner (components/page-banner.php): dark band with a soft gold glow
+   that opens every inner page and holds its <h1>. */
+.vx-page-banner {
+	background:
+		radial-gradient(55% 80% at 90% 0%, rgba(201, 162, 90, 0.16), transparent 70%),
+		var(--vx-surface-1);
+	padding-block: clamp(64px, 8vw, 112px);
+}
+.vx-page-banner .vx-h1 {
+	max-width: 760px;
+	margin-bottom: 18px;
+}
+.vx-page-banner__lead {
+	margin-bottom: 44px;
+	font-style: italic;
+}

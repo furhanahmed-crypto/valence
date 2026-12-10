@@ -77,7 +77,7 @@ function valence_split_bat_name( $name ) {
 
 /**
  * Front-end assets on every page:
- * - fonts and the shared design system (assets/valence.css, assets/valence.js)
+ * - fonts, the shared design system (assets/valence.css) and reveal animations (assets/motion.css, motion.js)
  * - one stylesheet / script per section: assets/css/<section>.css and assets/js/<section>.js,
  *   named like the section file, picked up automatically.
  * Each file's modified time is its version, so browsers fetch edits straight away.
@@ -90,7 +90,8 @@ function valence_sections_enqueue_assets() {
 		null
 	);
 	wp_enqueue_style( 'valence-design', VALENCE_SECTIONS_URL . 'assets/valence.css', array( 'valence-fonts' ), filemtime( VALENCE_SECTIONS_DIR . 'assets/valence.css' ) );
-	wp_enqueue_script( 'valence-design', VALENCE_SECTIONS_URL . 'assets/valence.js', array(), filemtime( VALENCE_SECTIONS_DIR . 'assets/valence.js' ), true );
+	wp_enqueue_style( 'valence-motion', VALENCE_SECTIONS_URL . 'assets/motion.css', array( 'valence-design' ), filemtime( VALENCE_SECTIONS_DIR . 'assets/motion.css' ) );
+	wp_enqueue_script( 'valence-motion', VALENCE_SECTIONS_URL . 'assets/motion.js', array(), filemtime( VALENCE_SECTIONS_DIR . 'assets/motion.js' ), true );
 
 	foreach ( glob( VALENCE_SECTIONS_DIR . 'assets/css/*.css' ) as $file ) {
 		$name = basename( $file, '.css' );
@@ -103,6 +104,24 @@ function valence_sections_enqueue_assets() {
 }
 // Late priority: our styles must load after the theme's, Elementor's and WooCommerce's to win ties.
 add_action( 'wp_enqueue_scripts', 'valence_sections_enqueue_assets', 999 );
+
+/**
+ * Turn on reveal animations before the page paints (so nothing flashes, then hides).
+ * Skipped for visitors who prefer reduced motion. Fail-safe: if assets/motion.js has not
+ * loaded within 3 seconds, the class is removed and everything simply shows.
+ */
+function valence_sections_motion_flag() {
+	?>
+	<script>
+		(function (root) {
+			if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+			root.classList.add('vx-motion');
+			setTimeout(function () { if (!window.vxMotionReady) { root.classList.remove('vx-motion'); } }, 3000);
+		})(document.documentElement);
+	</script>
+	<?php
+}
+add_action( 'wp_head', 'valence_sections_motion_flag', 1 );
 
 /**
  * Load one section file inside its own function scope,
@@ -141,6 +160,10 @@ function valence_sections_find_clash( $file ) {
  * so an old WPCode snippet left active never takes the site down.
  */
 function valence_sections_load_all() {
+	// Shared components (e.g. the page banner) first: sections call them.
+	foreach ( glob( VALENCE_SECTIONS_DIR . 'components/*.php' ) as $file ) {
+		valence_sections_load_file( $file );
+	}
 	foreach ( glob( VALENCE_SECTIONS_DIR . 'sections/*.php' ) as $file ) {
 		if ( strpos( basename( $file ), '_' ) === 0 ) {
 			continue;

@@ -1,0 +1,97 @@
+# Design system
+
+Everything here is defined in `valence-sections/assets/valence.css` (tokens, type, buttons, shared pieces)
+and `assets/motion.css` (animations). Use these; never hard-code a colour, font or spacing in a section.
+All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Elementor or WooCommerce.
+
+## Colour tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--vx-surface-1` | `#000000` | **Default dark background** (hero, dark sections, footer, chips, dark buttons) |
+| `--vx-surface-2` | `#111113` | The **smaller** of two touching dark areas (header, dropdowns, phone menu, a dark band above the footer) |
+| `--vx-hairline` | grey, 1px | Line between dark areas and under dark sections |
+| `--vx-hover-on-dark` | white 6% | Hover tint on dark (not a new colour) |
+| `--vx-paper` / `--vx-ivory` | warm off-whites | Light section backgrounds, card fills |
+| `--vx-gold` / `--vx-gold-light` | brand gold | Eyebrows, accents, main buttons, focus |
+| `--vx-text` / `--vx-muted` | ink / grey-brown | Body text on light |
+| `--vx-muted-on-dark` | warm grey | Secondary text on dark |
+| `--vx-line` / `--vx-line-on-dark` | 10% ink / 12% white | Borders inside sections |
+
+**Dark surface rule:** use `surface-1` everywhere. When two dark areas touch, the smaller one takes
+`surface-2` and a 1px `--vx-hairline` separates them (`.vx-section--dark-2` for a section).
+
+## Typography
+
+- **Headings: Young Serif** (`--vx-font-display`), weight 400 only, normal case. Applied to every
+  `h1–h6` site-wide. Fake bold is turned off (`font-synthesis: none`).
+- **Body: Merriweather** (`--vx-font-body`), weights 400–700 (variable font).
+- **One `<h1>` per page.** Section titles are `<h2>`.
+- `.vx-eyebrow` small gold caps label with a leading line, above every section title.
+- `.vx-h1`, `.vx-h2` fluid title sizes. `.vx-lead` intro paragraph (muted).
+- Title Case for hero headlines; sentence case for section titles and body.
+
+## Layout
+
+- `.vx-container` max 1240px, side gutter `--vx-gutter`. `.vx-section` vertical rhythm `--vx-section-y`.
+- `.vx-bleed` makes a section full width even inside a boxed Elementor container.
+- **Every section ends with a 1px bottom border** (`--vx-line` on light, `--vx-hairline` on dark).
+- Section backgrounds alternate so neighbours never match: dark, paper, white, dark, paper…
+- `.vx-head` section header: title block on the left, an action (link or buttons) on the right.
+- Breakpoints in use: 1200, 1024 (header switches to phone menu), 1000, 900 (two columns stack),
+  640, 560 (phone). Short laptops: `max-height: 780px`.
+
+## Shared pieces
+
+| Class / component | What |
+|---|---|
+| **Page banner** `valence_page_banner()` | **Standard opening for every inner page.** Dark band with a soft gold glow: eyebrow, the page's `<h1>`, an italic one-line lead, optional stats row. First used on About Us. |
+| `.vx-stats` | Row of value-over-label stats with thin dividers (hero, page banner) |
+| `.vx-mat` | Photo in a white "print mat": 12px white border, thin outline, soft lift, caption with a gold dot |
+| `.vx-link` | Text link in caps with a gold underline |
+
+## Buttons (elevated 3D, ported from eatrrite)
+
+Base `.vx-btn` (pill, caps, lifts 1px on hover, presses on click) plus one variant:
+
+| Variant | Use |
+|---|---|
+| `vx-btn--gold` | The main call to action, on any background |
+| `vx-btn--dark` | Main action on light sections |
+| `vx-btn--ghost-light` | Second action on dark sections (clear face, real 1px border) |
+| `vx-btn--outline` | Second action on light sections |
+| `vx-btn--icon` | Add to make a round icon-only button (e.g. slider arrows) |
+
+At most one gold button per group. A clear-faced variant must use a real border, not gradient
+layers (they show through and tint the button grey).
+
+## Motion (assets/motion.css + motion.js)
+
+Content reveals once as it scrolls into view. Add attributes in markup; no JavaScript per section.
+
+| Attribute | Effect | Use for |
+|---|---|---|
+| `data-reveal` | Rise and fade in | Button groups, stats, lists |
+| `data-reveal="blur"` | Rise, fade, blur clears | Eyebrows, leads, paragraphs |
+| `data-reveal="card"` | Deeper, slower rise | Cards, photos, sliders |
+| `data-reveal="fade"` | Fade only | Wide strips, footer bar |
+| `data-reveal="down"` | Drop in from above | Header |
+| `data-reveal-text` | Letters write in one by one | Every `h1`/`h2` section title |
+| `data-reveal-text="words"` | Words write in one by one | Long statements (quotes) |
+| `data-reveal-stagger` (on a parent) | Children follow one another (90ms apart) | Section heads, grids, step lists |
+
+Optional `style="--reveal-delay: 700ms"` for a one-off delay. Put reveals on wrappers, not on
+elements whose own hover changes `filter`. Reduced-motion visitors see everything at once.
+
+## Imagery
+
+- Originals go in `/design-source`; web copies (JPEG, ~1600px max, or PNG for the logo) in `assets/images/`.
+- Every image has `width`, `height` and a descriptive `alt`. Below-the-fold images use `loading="lazy"`.
+- Photos that must show whole use `object-fit: contain`. Elementor's `.elementor img { height: auto }`
+  overrides plain image sizing: prefix such rules with `.vx` (see rules.md).
+
+## Accessibility
+
+- One `<h1>` per page; headings in order. Split headings keep the full text in `aria-label`.
+- Visible focus (gold outline) on buttons. Icon buttons have `aria-label`.
+- Animations and auto-scrolling strips stop for `prefers-reduced-motion`.

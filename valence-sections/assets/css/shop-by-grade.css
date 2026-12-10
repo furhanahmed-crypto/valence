@@ -28,6 +28,7 @@
 }
 .vx-grades__img {
 	position: relative;
+	border-bottom: 1px solid var(--vx-line);
 	aspect-ratio: 4 / 4.4;
 	background: radial-gradient(70% 70% at 50% 40%, #fff, var(--vx-ivory));
 	overflow: hidden;

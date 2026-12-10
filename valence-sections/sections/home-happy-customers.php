@@ -22,16 +22,16 @@ function happy_customers_carousel_shortcode( $atts ) {
 	?>
 	<section class="vx vx-bleed vx-section vx-section--dark vx-customers">
 		<div class="vx-container">
-			<div class="vx-head vx-reveal">
+			<div class="vx-head" data-reveal-stagger>
 				<div class="vx-head__text">
-					<p class="vx-eyebrow"><?php echo esc_html( $data['eyebrow'] ); ?></p>
-					<h2 class="vx-h2"><?php echo esc_html( $atts['title'] ); ?></h2>
+					<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $data['eyebrow'] ); ?></p>
+					<h2 class="vx-h2" data-reveal-text><?php echo esc_html( $atts['title'] ); ?></h2>
 				</div>
-				<p class="vx-lead vx-customers__note"><?php echo esc_html( $data['note'] ); ?></p>
+				<p class="vx-lead vx-customers__note" data-reveal="blur"><?php echo esc_html( $data['note'] ); ?></p>
 			</div>
 		</div>
 
-		<div class="vx-customers__strip" aria-label="<?php echo esc_attr( $data['strip_label'] ); ?>">
+		<div class="vx-customers__strip" data-reveal="fade" aria-label="<?php echo esc_attr( $data['strip_label'] ); ?>">
 			<div class="vx-customers__track">
 				<?php
 				// Printed twice so the strip loops without a gap; the copy is hidden from screen readers.

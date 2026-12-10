@@ -38,7 +38,7 @@ add_shortcode(
 
 		ob_start();
 		?>
-		<header class="vx vxh" data-vxh>
+		<header class="vx vxh" data-vxh data-reveal="down">
 
 			<div class="vxh-bar">
 				<div class="vx-container vxh-bar__inner">

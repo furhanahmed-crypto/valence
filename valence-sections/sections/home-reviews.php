@@ -21,18 +21,18 @@ function custom_testimonials_section_shortcode() {
 	<section class="vx vx-bleed vx-section vx-section--paper vx-reviews" data-vx-reviews>
 		<div class="vx-container">
 
-			<div class="vx-head vx-reveal">
+			<div class="vx-head" data-reveal-stagger>
 				<div class="vx-head__text">
-					<p class="vx-eyebrow"><?php echo esc_html( $data['eyebrow'] ); ?></p>
-					<h2 class="vx-h2"><?php echo esc_html( $data['heading'] ); ?></h2>
+					<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $data['eyebrow'] ); ?></p>
+					<h2 class="vx-h2" data-reveal-text><?php echo esc_html( $data['heading'] ); ?></h2>
 				</div>
-				<div class="vx-reviews__nav">
-					<button type="button" class="vx-reviews__btn vx-reviews__btn--prev" data-vx-dir="-1" aria-label="Previous review"><?php echo valence_icon( 'chevron' ); // phpcs:ignore ?></button>
-					<button type="button" class="vx-reviews__btn" data-vx-dir="1" aria-label="Next review"><?php echo valence_icon( 'chevron' ); // phpcs:ignore ?></button>
+				<div class="vx-reviews__nav" data-reveal="blur">
+					<button type="button" class="vx-btn vx-btn--outline vx-btn--icon vx-reviews__btn vx-reviews__btn--prev" data-vx-dir="-1" aria-label="Previous review"><?php echo valence_icon( 'chevron' ); // phpcs:ignore ?></button>
+					<button type="button" class="vx-btn vx-btn--outline vx-btn--icon vx-reviews__btn" data-vx-dir="1" aria-label="Next review"><?php echo valence_icon( 'chevron' ); // phpcs:ignore ?></button>
 				</div>
 			</div>
 
-			<div class="vx-reviews__track" tabindex="0" aria-label="<?php echo esc_attr( $data['track_label'] ); ?>">
+			<div class="vx-reviews__track" data-reveal="card" tabindex="0" aria-label="<?php echo esc_attr( $data['track_label'] ); ?>">
 				<?php foreach ( $data['reviews'] as $review ) : ?>
 					<figure class="vx-reviews__card">
 						<span class="vx-reviews__mark" aria-hidden="true">&ldquo;</span>

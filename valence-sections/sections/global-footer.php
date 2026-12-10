@@ -28,19 +28,19 @@ function valence_custom_footer_shortcode() {
 	<footer class="vx vx-bleed vxf">
 		<div class="vx-container">
 
-			<div class="vxf-cta">
+			<div class="vxf-cta" data-reveal-stagger>
 				<div>
-					<p class="vx-eyebrow"><?php echo esc_html( $data['cta_eyebrow'] ); ?></p>
-					<h2 class="vx-h2"><?php echo esc_html( $data['cta_heading'] ); ?></h2>
+					<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $data['cta_eyebrow'] ); ?></p>
+					<h2 class="vx-h2" data-reveal-text><?php echo esc_html( $data['cta_heading'] ); ?></h2>
 				</div>
-				<div class="vxf-cta__actions">
+				<div class="vxf-cta__actions" data-reveal>
 					<a href="<?php echo esc_url( $data['cta_action'][1] ); ?>" class="vx-btn vx-btn--gold"><?php echo esc_html( $data['cta_action'][0] ); ?> <?php echo valence_icon( 'arrow' ); // phpcs:ignore ?></a>
 					<a href="<?php echo esc_attr( $brand['phone']['link'] ); ?>" class="vx-btn vx-btn--ghost-light">Call <?php echo esc_html( $brand['phone']['display'] ); ?></a>
 				</div>
 			</div>
 
-			<div class="vxf-grid">
-				<div class="vxf-brand">
+			<div class="vxf-grid" data-reveal-stagger>
+				<div class="vxf-brand" data-reveal>
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="vxf-logo" aria-label="<?php echo esc_attr( $brand['name'] . ', home' ); ?>">
 						<img src="<?php echo esc_url( valence_asset_url( $brand['logo']['src'] ) ); ?>" alt="<?php echo esc_attr( $brand['name'] ); ?>" width="<?php echo esc_attr( $brand['logo']['width'] ); ?>" height="<?php echo esc_attr( $brand['logo']['height'] ); ?>" loading="lazy">
 					</a>
@@ -55,7 +55,7 @@ function valence_custom_footer_shortcode() {
 				</div>
 
 				<?php foreach ( $data['columns'] as $title => $links ) : ?>
-					<div class="vxf-col">
+					<div class="vxf-col" data-reveal>
 						<h3 class="vxf-title"><?php echo esc_html( $title ); ?></h3>
 						<ul>
 							<?php foreach ( $links as $link ) : ?>
@@ -65,7 +65,7 @@ function valence_custom_footer_shortcode() {
 					</div>
 				<?php endforeach; ?>
 
-				<div class="vxf-col">
+				<div class="vxf-col" data-reveal>
 					<h3 class="vxf-title"><?php echo esc_html( $data['visit_heading'] ); ?></h3>
 					<address>
 						<?php echo esc_html( $brand['legal_name'] ); ?><br>
@@ -79,7 +79,7 @@ function valence_custom_footer_shortcode() {
 				</div>
 			</div>
 
-			<div class="vxf-bottom">
+			<div class="vxf-bottom" data-reveal="fade">
 				<p>&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . $brand['name'] ); ?>. All rights reserved.</p>
 				<nav aria-label="Legal">
 					<?php foreach ( $data['legal_links'] as $link ) : ?>

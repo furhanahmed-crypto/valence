@@ -4,32 +4,6 @@
 	gap: clamp(40px, 7vw, 100px);
 	align-items: center;
 }
-.vx-craft__media {
-	position: relative;
-	margin: 0;
-	isolation: isolate;
-}
-.vx-craft__media img {
-	width: 100%;
-	aspect-ratio: 4 / 5;
-	object-fit: cover;
-	border-radius: 22px;
-}
-.vx-craft__media::after {
-	content: '';
-	position: absolute;
-	inset: 18px -18px -18px 18px;
-	border: 1px solid var(--vx-gold);
-	border-radius: 22px;
-	z-index: -1;
-}
-.vx-craft__media figcaption {
-	margin-top: 30px;
-	font-size: 0.72rem;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--vx-muted);
-}
 .vx-craft__copy .vx-h2 {
 	margin-bottom: 20px;
 }
@@ -85,7 +59,6 @@
 	}
 	.vx-craft__media {
 		max-width: 440px;
-		width: calc(100% - 18px);
 	}
 }
 @media (max-width: 560px) {

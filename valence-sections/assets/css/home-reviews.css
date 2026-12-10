@@ -2,37 +2,21 @@
 	display: flex;
 	gap: 10px;
 }
-.vx .vx-reviews__btn {
-	display: grid;
-	place-items: center;
-	width: 52px;
-	height: 52px;
-	padding: 0;
-	border-radius: 50%;
-	border: 1px solid var(--vx-line);
-	background: #fff;
-	color: var(--vx-text);
-	cursor: pointer;
-	transition: background-color 0.3s var(--vx-ease), color 0.3s var(--vx-ease), border-color 0.3s var(--vx-ease);
-}
-.vx .vx-reviews__btn:hover {
-	background: var(--vx-surface-1);
-	border-color: var(--vx-surface-1);
-	color: #fff;
-}
 .vx .vx-reviews__btn:disabled {
 	opacity: 0.35;
 	cursor: default;
-	background: #fff;
-	color: var(--vx-text);
-	border-color: var(--vx-line);
+	transform: none;
+	filter: none;
 }
 .vx-reviews__btn svg {
 	width: 18px;
 	height: 18px;
 }
 .vx-reviews__btn--prev svg {
-	transform: rotate(180deg);
+	rotate: 180deg;
+}
+.vx .vx-reviews__btn:hover svg {
+	transform: none;
 }
 .vx-reviews__track {
 	display: grid;
@@ -43,7 +27,11 @@
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	scrollbar-width: none;
-	padding-bottom: 4px;
+	position: relative; /* card offsets are measured from the track */
+	/* Room for the active card's growth and shadow (a scrolling row clips anything outside it);
+	   the negative margin gives the extra space back so the section's spacing is unchanged. */
+	padding-block: 28px 72px;
+	margin-bottom: -44px;
 	outline: none;
 }
 .vx-reviews__track::-webkit-scrollbar {
@@ -61,6 +49,21 @@
 	background: #fff;
 	border: 1px solid var(--vx-line);
 	scroll-snap-align: start;
+	scale: 0.94;
+	opacity: 0.7;
+	transition: scale 0.5s var(--vx-ease), opacity 0.5s var(--vx-ease), border-color 0.5s var(--vx-ease), box-shadow 0.5s var(--vx-ease);
+}
+/* The review in the middle of the row (set by home-reviews.js) is the main one */
+.vx-reviews__card.is-active {
+	scale: 1.04;
+	opacity: 1;
+	border-color: var(--vx-gold);
+	box-shadow:
+		0 0 0 4px color-mix(in srgb, var(--vx-gold) 14%, transparent),
+		0 30px 60px -30px rgba(23, 23, 26, 0.35);
+}
+.vx-reviews__card.is-active .vx-reviews__mark {
+	opacity: 0.8;
 }
 .vx-reviews__mark {
 	position: absolute;
@@ -71,6 +74,7 @@
 	line-height: 1;
 	color: var(--vx-gold);
 	opacity: 0.35;
+	transition: opacity 0.5s var(--vx-ease);
 }
 .vx-reviews__card blockquote {
 	margin: 0;
@@ -127,5 +131,9 @@
 	}
 	.vx-reviews__nav {
 		display: none;
+	}
+	/* One card at a time: the active card keeps full size so its edge is not clipped */
+	.vx-reviews__card.is-active {
+		scale: 1;
 	}
 }

@@ -8,7 +8,7 @@
 	   When two dark areas touch, the smaller one uses surface-2 and a 1px hairline separates them. */
 	--vx-surface-1: #000000;
 	--vx-surface-2: #111113;
-	--vx-hairline: rgba(201, 162, 90, 0.24);
+	--vx-hairline: rgba(53, 53, 53, 0.599);
 	--vx-hover-on-dark: rgba(255, 255, 255, 0.06);
 	--vx-paper: #faf7f1;
 	--vx-ivory: #f3ede2;
@@ -80,9 +80,24 @@ body[class] :is(h1, h2, h3, h4, h5, h6) {
 	padding: var(--vx-section-y) 0;
 }
 
+/* 1px line under every section: light line on light sections, hairline on dark ones */
+.vx-section,
+.vx-hero {
+	border-bottom: 1px solid var(--vx-line);
+}
+.vx-section--dark,
+.vx-hero {
+	border-bottom-color: var(--vx-hairline);
+}
+
 .vx-section--dark {
 	background: var(--vx-surface-1);
 	color: #fff;
+}
+
+/* Dark band that touches a bigger dark area (e.g. right above the black footer) */
+.vx-section--dark-2 {
+	background: var(--vx-surface-2);
 }
 
 .vx-section--paper {
@@ -170,7 +185,9 @@ body[class] :is(h1, h2, h3, h4, h5, h6) {
 	margin-top: 16px;
 }
 
-/* Buttons */
+/* Buttons: elevated 3D build (ported from the eatrrite project).
+   Each variant paints two gradients: the face (padding-box) and a 1px gradient border (border-box),
+   plus a light top edge, a dark bottom edge and a soft drop shadow. Lifts on hover, presses on click. */
 .vx-btn {
 	display: inline-flex;
 	align-items: center;
@@ -180,57 +197,119 @@ body[class] :is(h1, h2, h3, h4, h5, h6) {
 	padding: 0 28px;
 	border-radius: 999px;
 	border: 1px solid transparent;
+	background-origin: border-box;
+	background-clip: padding-box, border-box;
 	font-family: var(--vx-font-body);
 	font-size: 0.8rem;
 	font-weight: 600;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	cursor: pointer;
-	transition: background-color 0.3s var(--vx-ease), color 0.3s var(--vx-ease), border-color 0.3s var(--vx-ease), transform 0.3s var(--vx-ease);
+	transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
-
 .vx-btn:hover {
-	transform: translateY(-2px);
+	transform: translateY(-1px);
+	filter: brightness(1.05);
 }
-
+.vx-btn:active {
+	transform: translateY(1px);
+	filter: none;
+}
+.vx-btn:focus-visible {
+	outline: 2px solid var(--vx-gold);
+	outline-offset: 3px;
+}
 .vx-btn svg {
 	width: 16px;
 	height: 16px;
 	transition: transform 0.3s var(--vx-ease);
 }
-
 .vx-btn:hover svg {
 	transform: translateX(3px);
 }
 
-.vx .vx-btn--gold {
-	background: var(--vx-gold);
-	color: var(--vx-surface-1);
-}
-
+/* Gold: main call to action */
+.vx .vx-btn--gold,
 .vx .vx-btn--gold:hover {
-	background: var(--vx-gold-light);
 	color: var(--vx-surface-1);
 }
-
-.vx .vx-btn--ghost-light {
-	border-color: var(--vx-line-on-dark);
-	color: #fff;
+.vx .vx-btn--gold {
+	background-image:
+		linear-gradient(to bottom, color-mix(in srgb, var(--vx-gold) 88%, white), color-mix(in srgb, var(--vx-gold) 94%, black)),
+		linear-gradient(to bottom, color-mix(in srgb, var(--vx-gold) 55%, white), color-mix(in srgb, var(--vx-gold) 65%, black));
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.4),
+		inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+		0 1px 2px rgba(0, 0, 0, 0.12),
+		0 3px 8px -2px rgba(0, 0, 0, 0.14);
+}
+.vx .vx-btn--gold:active {
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-.vx .vx-btn--ghost-light:hover {
-	border-color: #fff;
-	color: #fff;
-}
-
-.vx .vx-btn--dark {
-	background: var(--vx-surface-1);
-	color: #fff;
-}
-
+/* Dark: main action on light sections */
+.vx .vx-btn--dark,
 .vx .vx-btn--dark:hover {
-	background: var(--vx-surface-2);
 	color: #fff;
+}
+.vx .vx-btn--dark {
+	background-image:
+		linear-gradient(to bottom, color-mix(in srgb, var(--vx-surface-2) 85%, white), var(--vx-surface-1)),
+		linear-gradient(to bottom, color-mix(in srgb, var(--vx-surface-2) 70%, white), var(--vx-surface-1));
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.18),
+		inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+		0 1px 2px rgba(0, 0, 0, 0.3),
+		0 6px 14px rgba(0, 0, 0, 0.22);
+}
+.vx .vx-btn--dark:active {
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Ghost on dark: second action on dark sections. Clear face (the section shows through) and a real
+   1px border, brighter on top. No gradient layers: behind a clear face they would tint the whole button. */
+.vx .vx-btn--ghost-light,
+.vx .vx-btn--ghost-light:hover {
+	color: #fff;
+}
+.vx .vx-btn--ghost-light {
+	background: transparent;
+	border-color: rgba(255, 255, 255, 0.24);
+	border-top-color: rgba(255, 255, 255, 0.42);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.vx .vx-btn--ghost-light:hover {
+	background: rgba(255, 255, 255, 0.06);
+	border-color: rgba(255, 255, 255, 0.4);
+	border-top-color: rgba(255, 255, 255, 0.6);
+}
+.vx .vx-btn--ghost-light:active {
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Outline on light: secondary and icon buttons on light sections */
+.vx .vx-btn--outline,
+.vx .vx-btn--outline:hover {
+	color: var(--vx-text);
+}
+.vx .vx-btn--outline {
+	background-image:
+		linear-gradient(to bottom, #fff, color-mix(in srgb, var(--vx-paper) 96%, black)),
+		linear-gradient(to bottom, color-mix(in srgb, var(--vx-text) 12%, white), color-mix(in srgb, var(--vx-text) 30%, white));
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.8),
+		inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+		0 1px 2px rgba(23, 23, 26, 0.1),
+		0 6px 14px rgba(23, 23, 26, 0.08);
+}
+.vx .vx-btn--outline:active {
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(23, 23, 26, 0.08);
+}
+
+/* Round icon-only button */
+.vx .vx-btn--icon {
+	width: 52px;
+	padding: 0;
 }
 
 .vx .vx-link {
@@ -250,16 +329,85 @@ body[class] :is(h1, h2, h3, h4, h5, h6) {
 	color: var(--vx-gold);
 }
 
-/* Reveal on scroll (added by valence.js); content stays visible without JS */
-.vx-js .vx-reveal {
-	opacity: 0;
-	transform: translateY(24px);
-	transition: opacity 0.8s var(--vx-ease), transform 0.8s var(--vx-ease);
+/* Stats row on dark bands: value over label, thin dividers (hero, about intro) */
+.vx-stats {
+	display: grid;
+	grid-template-columns: repeat(3, auto);
+	justify-content: start;
+	margin: 0;
+	padding-top: 28px;
+	border-top: 1px solid var(--vx-line-on-dark);
+}
+.vx-stats > div {
+	padding-right: 28px;
+	margin-right: 28px;
+	border-right: 1px solid var(--vx-line-on-dark);
+}
+.vx-stats > div:last-child {
+	border-right: 0;
+	margin-right: 0;
+	padding-right: 0;
+}
+.vx-stats dt {
+	font-family: var(--vx-font-display);
+	font-size: 1.15rem;
+	font-weight: 400;
+	color: #fff;
+	margin: 0 0 4px;
+}
+.vx-stats dd {
+	margin: 0;
+	font-size: 0.78rem;
+	color: var(--vx-muted-on-dark);
+}
+@media (max-width: 560px) {
+	.vx-stats {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.vx-stats > div {
+		padding-right: 12px;
+		margin-right: 12px;
+	}
+	.vx-stats dt {
+		font-size: 0.92rem;
+	}
+	.vx-stats dd {
+		font-size: 0.7rem;
+		line-height: 1.4;
+	}
 }
 
-.vx-js .vx-reveal.is-in {
-	opacity: 1;
-	transform: none;
+/* Photo in a white "print mat": thin border, soft lift, caption inside the mat with a gold dot */
+.vx-mat {
+	margin: 0;
+	padding: 12px 12px 0;
+	border-radius: 26px;
+	background: #fff;
+	border: 1px solid var(--vx-line);
+	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.35);
+}
+.vx-mat img {
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: 16px;
+}
+.vx-mat figcaption {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 16px 6px 18px;
+	font-size: 0.7rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--vx-muted);
+}
+.vx-mat figcaption::before {
+	content: '';
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--vx-gold);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -268,10 +416,5 @@ body[class] :is(h1, h2, h3, h4, h5, h6) {
 	.vx *::after {
 		animation: none !important;
 		transition: none !important;
-	}
-
-	.vx-js .vx-reveal {
-		opacity: 1;
-		transform: none;
 	}
 }

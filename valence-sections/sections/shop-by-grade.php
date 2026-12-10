@@ -47,23 +47,23 @@ function valance_product_list_shortcode_fn( $atts ) {
 	<section class="vx vx-bleed vx-section vx-grades">
 		<div class="vx-container">
 
-			<div class="vx-head vx-reveal">
+			<div class="vx-head" data-reveal-stagger>
 				<div class="vx-head__text">
-					<p class="vx-eyebrow"><?php echo esc_html( $data['eyebrow'] ); ?></p>
+					<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $data['eyebrow'] ); ?></p>
 					<?php if ( ! empty( $atts['title'] ) ) : ?>
-						<<?php echo $heading_tag; // phpcs:ignore ?> class="vx-h2"><?php echo esc_html( $atts['title'] ); ?></<?php echo $heading_tag; // phpcs:ignore ?>>
+						<<?php echo $heading_tag; // phpcs:ignore ?> class="vx-h2" data-reveal-text><?php echo esc_html( $atts['title'] ); ?></<?php echo $heading_tag; // phpcs:ignore ?>>
 					<?php endif; ?>
-					<p class="vx-lead">
+					<p class="vx-lead" data-reveal="blur">
 						<?php echo esc_html( $data['lead'] ); ?>
 						<a href="<?php echo esc_url( $data['guide_link'][1] ); ?>" class="vx-grades__guide"><?php echo esc_html( $data['guide_link'][0] ); ?></a>.
 					</p>
 				</div>
 				<?php if ( is_front_page() ) : ?>
-					<a href="<?php echo esc_url( $data['all_bats_link'][1] ); ?>" class="vx-link"><?php echo esc_html( $data['all_bats_link'][0] ); ?></a>
+					<a href="<?php echo esc_url( $data['all_bats_link'][1] ); ?>" class="vx-link" data-reveal="blur"><?php echo esc_html( $data['all_bats_link'][0] ); ?></a>
 				<?php endif; ?>
 			</div>
 
-			<div class="vx-grades__grid">
+			<div class="vx-grades__grid" data-reveal-stagger>
 				<?php
 				while ( $products->have_posts() ) :
 					$products->the_post();
@@ -73,7 +73,7 @@ function valance_product_list_shortcode_fn( $atts ) {
 					}
 					$name = valence_split_bat_name( $product->get_name() );
 					?>
-					<a href="<?php the_permalink(); ?>" class="vx-grades__card vx-reveal">
+					<a href="<?php the_permalink(); ?>" class="vx-grades__card" data-reveal="card">
 						<div class="vx-grades__img">
 							<?php if ( $name['grade'] ) : ?>
 								<span class="vx-grades__chip"><?php echo esc_html( $name['grade'] ); ?></span>

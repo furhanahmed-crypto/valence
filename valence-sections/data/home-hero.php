@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'eyebrow'         => 'English Willow · Hand-carved in Hyderabad',
-	'title'           => 'Carved to your hands,',
-	'title_highlight' => 'not off a shelf.',
+	'title'           => 'Carved To Your Hands,',
+	'title_highlight' => 'Not Off A Shelf.',
 	'lead'            => 'Every Valence Asta bat starts as an English willow cleft handpicked in England, then is hand-carved by our craftsmen in Hyderabad to the weight, pickup and profile you play with.',
 
 	'primary_action'   => array( 'Build your custom bat', '/custom-bat/' ),
@@ -25,6 +25,7 @@ return array(
 	),
 
 	'badge_label'     => 'From',
+	'badge_ring'      => 'English willow · Hand-carved in Hyderabad', // runs round the badge after the bat name
 
 	// Background photo: web copies of design-source/hero-bg.png
 	'background'      => array(

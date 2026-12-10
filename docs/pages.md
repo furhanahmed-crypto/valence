@@ -33,7 +33,7 @@ Front page: **Home (#95)** (was titled "Home Updated"), served at `/`.
 | 380 | Bat Repair | `/bat-repair/` | `[service_bat_repairs]` | `services-bat-repair` |
 | 385 | Handle Replacement | `/handle-replacement/` | `[service_handle_replacement]` | `services-handle-replacement` |
 | 366 | Weight Balancing | `/weight-balancing/` | `[service_weight_balancing]` | `services-weight-balancing` |
-| 357 | About Us | `/about-us/` | `[premium_bat_about]` | `about-us` |
+| 357 | About Us | `/about-us/` | `[premium_bat_about]` (redesigned: intro, story, journey, philosophy) | `about-us` |
 | 83 | Our Story | `/our-story/` | `[vas_our_story]` | `about-our-story` |
 | 455 | Beginners Bat Guide | `/beginners-bat-guide/` | `[valance_bat_guide]` | `guide-beginners-bat` |
 | 477 | Contact Us | `/contact-us/` | `[valance_contact_form]` | `contact-form` |
@@ -92,7 +92,7 @@ Moved to Trash (can be restored from Pages → Trash):
 1. Pages → Trash these: **Home** (the one at `/home/`; do this BEFORE renaming "Home Updated" to "Home", so the two are not confused), **Refund and Returns Policy**,
    **Blog Details Page**, and the 9 drafts named **Elementor #253, #258, #282, #287, #313, #321, #324, #345, #542**.
 2. Templates → Saved Templates → Header tab → trash the **draft** "Elementor Header #64" (keep #66).
-3. Code Snippets: when the plugin goes live, deactivate all published snippets (see README "Going live").
+3. Code Snippets: when the plugin goes live, deactivate all published snippets (see architecture.md, "Deploying").
    #133 Video Showcase and #180 English willow bats are not in the plugin, so they simply go off with the rest.
 
 Possible duplicates (probably separate SEO pages on purpose, keep unless decided otherwise):

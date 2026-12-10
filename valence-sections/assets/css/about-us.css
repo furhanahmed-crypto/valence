@@ -1,0 +1,124 @@
+/* ABOUT – About Us: story, journey, philosophy (the banner is components/page-banner.php) */
+
+/* Story: text beside the workshop photo */
+.vx-about-story__inner {
+	display: grid;
+	grid-template-columns: 1.15fr 0.85fr;
+	gap: clamp(40px, 7vw, 100px);
+	align-items: center;
+}
+.vx-about-story .vx-h2 {
+	margin-bottom: 24px;
+}
+.vx-about-story__text {
+	margin: 0 0 18px;
+	font-size: 1rem;
+	line-height: 1.85;
+	color: var(--vx-muted);
+	max-width: 620px;
+}
+.vx-about-story__text:last-child {
+	margin-bottom: 0;
+}
+
+/* Journey: three numbered steps joined by a line */
+.vx-about-journey {
+	background: #fff;
+}
+.vx-about-journey__steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: clamp(16px, 2.4vw, 28px);
+	counter-reset: none;
+}
+.vx-about-journey__steps li {
+	position: relative;
+	padding: 32px 30px 34px;
+	border-radius: 18px;
+	background: var(--vx-paper);
+	border: 1px solid var(--vx-line);
+}
+.vx-about-journey__num {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	margin-bottom: 26px;
+	border-radius: 50%;
+	background: var(--vx-surface-1);
+	color: var(--vx-gold);
+	font-family: var(--vx-font-display);
+	font-size: 1.05rem;
+}
+/* Connector from each step's number to the next card */
+.vx-about-journey__steps li:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	top: 58px;
+	left: 92px;
+	right: calc(-1 * clamp(16px, 2.4vw, 28px));
+	height: 1px;
+	background: linear-gradient(90deg, var(--vx-gold), var(--vx-line));
+}
+.vx .vx-about-journey__steps h3 {
+	margin: 0 0 10px;
+	font-size: 1.35rem;
+	color: var(--vx-text);
+}
+.vx-about-journey__steps p {
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1.75;
+	color: var(--vx-muted);
+}
+
+/* Philosophy: closing statement on surface-2 (it sits on the black footer) */
+.vx-about-philosophy__inner {
+	max-width: 900px;
+	text-align: center;
+}
+.vx-about-philosophy .vx-eyebrow::after {
+	content: '';
+	width: 28px;
+	height: 1px;
+	background: currentColor;
+}
+.vx .vx-about-philosophy__quote {
+	margin: 0 0 40px;
+	padding: 0;
+	border: 0;
+	font-family: var(--vx-font-display);
+	font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+	line-height: 1.35;
+	font-style: normal;
+	color: #fff;
+}
+.vx-about-philosophy__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px;
+}
+
+@media (max-width: 900px) {
+	.vx-about-story__inner {
+		grid-template-columns: 1fr;
+	}
+	.vx-about-story__media {
+		max-width: 440px;
+	}
+	.vx-about-journey__steps {
+		grid-template-columns: 1fr;
+	}
+	.vx-about-journey__steps li:not(:last-child)::after {
+		display: none;
+	}
+}
+@media (max-width: 560px) {
+	.vx-about-philosophy__actions .vx-btn {
+		width: 100%;
+	}
+}

@@ -1,0 +1,86 @@
+/*
+ * Valence motion: reusable reveal animations (ported from the eatrrite project, no library).
+ * Driven by assets/motion.js. Content is only hidden while <html> has .vx-motion, which is
+ * added in <head> (see valence-sections.php) and never when the visitor prefers reduced motion.
+ *
+ * Use in markup:
+ *   data-reveal              rise and fade in              (default)
+ *   data-reveal="blur"       rise, fade in, blur clears
+ *   data-reveal="fade"       fade in only
+ *   data-reveal="down"       drop in from above            (header)
+ *   data-reveal="card"       longer, deeper rise           (cards, photos)
+ *   data-reveal-stagger      on a parent: its [data-reveal] children follow one another
+ *   data-reveal-text         on a heading: letters write in one by one
+ *   data-reveal-text="words" on long text: words write in one by one
+ * Optional per element: style="--reveal-delay: 200ms".
+ */
+
+:root {
+	--vx-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Starting state: hidden until revealed */
+.vx-motion [data-reveal]:not(.is-revealed),
+.vx-motion [data-reveal-text]:not(.is-revealed) .vx-split {
+	opacity: 0;
+}
+
+/* Element reveal. Uses the separate `translate` property and an animation (not a transition),
+   so it never fights an element's own hover transform or transitions. motion.js removes the
+   attribute when it ends, handing the element back to its own styles. */
+.vx-motion [data-reveal].is-revealed {
+	animation: vx-reveal var(--reveal-duration, 0.85s) var(--vx-reveal-ease) var(--reveal-delay, 0s) both;
+}
+@keyframes vx-reveal {
+	from {
+		opacity: 0;
+		translate: 0 var(--reveal-y, 28px);
+		filter: blur(var(--reveal-blur, 0px));
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+		filter: blur(0px);
+	}
+}
+
+/* Presets */
+[data-reveal="blur"] {
+	--reveal-y: 24px;
+	--reveal-blur: 8px;
+}
+[data-reveal="fade"] {
+	--reveal-y: 0px;
+}
+[data-reveal="down"] {
+	--reveal-y: -16px;
+	--reveal-duration: 0.7s;
+}
+[data-reveal="card"] {
+	--reveal-y: 48px;
+	--reveal-duration: 0.95s;
+}
+
+/* Text reveal: each letter (or word) slides up, fades in and sharpens in turn */
+.vx-split-word {
+	display: inline-block;
+	white-space: nowrap;
+}
+.vx-split {
+	display: inline-block;
+}
+.vx-motion [data-reveal-text].is-revealed .vx-split {
+	animation: vx-reveal-letter 0.6s var(--vx-reveal-ease) calc(var(--reveal-delay, 0s) + var(--split-delay, 0s)) both;
+}
+@keyframes vx-reveal-letter {
+	from {
+		opacity: 0;
+		transform: translateY(0.35em);
+		filter: blur(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
