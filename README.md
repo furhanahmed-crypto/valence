@@ -5,17 +5,25 @@ Edit here → test on the local site → upload the plugin zip to live by hand. 
 
 ```
 valence/
-├── valence-sections/            ← the plugin (this is what goes live)
-│   ├── valence-sections.php     ← loads every file in sections/ automatically
-│   └── sections/
-│       ├── _template.php        ← copy this to start a new section
-│       └── home-hero.php …      ← one file per section, named area-section
-│   └── assets/                  ← shared design system (valence.css, valence.js) and web-ready images
-├── design-source/               ← original artwork (logo, hero photo); not uploaded, export web copies into assets/images
-├── PAGES.md                     ← which page shows which section, cleanup list
-├── zip.sh                       ← builds valence-sections.zip for upload
+├── valence-sections/                ← the plugin (this is what goes live)
+│   ├── valence-sections.php         ← loader + helpers: valence_data(), valence_asset_url(), valence_icon()
+│   ├── sections/home-hero.php       ← markup and logic only, one file per section
+│   ├── data/home-hero.php           ← that section's text, links and images (edit content here)
+│   ├── data/brand.php               ← brand manifest: name, logo, phone, email, address, socials
+│   └── assets/
+│       ├── valence.css, valence.js  ← shared design system (colours, fonts, buttons, reveal)
+│       ├── css/home-hero.css        ← that section's styles
+│       ├── js/home-reviews.js       ← that section's script (only where needed)
+│       └── images/                  ← web-ready images (logo, hero background)
+├── design-source/                   ← original artwork; not uploaded
+├── PAGES.md                         ← which page shows which section, cleanup + live checklist
+├── zip.sh                           ← builds valence-sections.zip for upload
 └── README.md
 ```
+
+One name ties a section together, taken from its heading on the page:
+`home-reviews` → `sections/home-reviews.php`, `data/home-reviews.php`, `assets/css/home-reviews.css`, `assets/js/home-reviews.js`.
+Shortcode names never change (pages use them), so a file name can differ from its shortcode.
 
 Section file prefixes: `global-` (every page), `home-`, `shop-`, `account-`, `services-`, `about-`,
 `guide-`, `contact-`, `blog-`, `legal-`, `seo-` (Hyderabad landing pages), `unused-` (flagged for removal).
@@ -41,6 +49,10 @@ Page edits in Elementor (titles, layout, trashing pages) are redone on live by h
 3. Commit: `git add -A && git commit -m "feat: redesign home hero"` then `git push`.
 
 New section: copy `sections/_template.php`, rename it, then add its shortcode to the page in Elementor.
+
+Styles and scripts live next to the design system, named like the section file, and load automatically:
+`sections/home-hero.php` → `assets/css/home-hero.css` (and `assets/js/home-hero.js` if it needs JavaScript).
+Shared colours, fonts and buttons are in `assets/valence.css`. Keep `<style>`/`<script>` out of section files.
 
 ## Going live
 

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Valence Sections
- * Description: All Valence site sections as shortcodes. One file per section in /sections.
+ * Description: All Valence site sections as shortcodes. Code in /sections, content in /data, styles and scripts in /assets.
  * Version:     1.0.0
  * Author:      Digi Carotene
  */
@@ -13,35 +13,96 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'VALENCE_SECTIONS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VALENCE_SECTIONS_URL', plugin_dir_url( __FILE__ ) );
 
-// Brand logo (white, horizontal, 600x153). Original artwork: design-source/logo-white.png in the repo.
-define( 'VALENCE_LOGO_URL', VALENCE_SECTIONS_URL . 'assets/images/logo-white.png' );
+/**
+ * Content for a section (or the brand), from data/<name>.php.
+ * Each data file returns an array; text, links and images live there, not in the section code.
+ *
+ * @param string $name File name without .php, e.g. 'brand' or 'home-hero'.
+ * @return array
+ */
+function valence_data( $name ) {
+	static $cache = array();
+	if ( ! isset( $cache[ $name ] ) ) {
+		$file           = VALENCE_SECTIONS_DIR . "data/{$name}.php";
+		$cache[ $name ] = is_readable( $file ) ? require $file : array();
+	}
+	return $cache[ $name ];
+}
 
 /**
- * Shared design system: fonts, assets/valence.css and assets/valence.js on every page.
- * The file's modified time is the version, so browsers pick up edits straight away.
+ * Public URL of a file in assets/, e.g. valence_asset_url( 'images/logo-white.png' ).
+ *
+ * @param string $path Path inside assets/.
+ * @return string
+ */
+function valence_asset_url( $path ) {
+	return VALENCE_SECTIONS_URL . 'assets/' . ltrim( $path, '/' );
+}
+
+/**
+ * Inline SVG icon used across sections.
+ *
+ * @param string $name  'arrow', 'chevron' (pointing right) or 'chevron-down'.
+ * @param string $class Optional class on the <svg>.
+ * @return string
+ */
+function valence_icon( $name, $class = '' ) {
+	$paths = array(
+		'arrow'        => 'M5 12h14M13 6l6 6-6 6',
+		'chevron'      => 'M9 6l6 6-6 6',
+		'chevron-down' => 'M6 9l6 6 6-6',
+	);
+	$class_attr = $class ? ' class="' . esc_attr( $class ) . '"' : '';
+	return '<svg' . $class_attr . ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="' . $paths[ $name ] . '"/></svg>';
+}
+
+/**
+ * Split a product name like "VALENCE VICEROY (Grade 1)" into model "Viceroy" and grade "Grade 1".
+ *
+ * @param string $name Product name.
+ * @return array{model: string, grade: string}
+ */
+function valence_split_bat_name( $name ) {
+	if ( preg_match( '/^(?:valence\s+)?(.+?)\s*\((.+)\)\s*$/i', $name, $parts ) ) {
+		return array(
+			'model' => ucwords( strtolower( $parts[1] ) ),
+			'grade' => $parts[2],
+		);
+	}
+	return array(
+		'model' => $name,
+		'grade' => '',
+	);
+}
+
+/**
+ * Front-end assets on every page:
+ * - fonts and the shared design system (assets/valence.css, assets/valence.js)
+ * - one stylesheet / script per section: assets/css/<section>.css and assets/js/<section>.js,
+ *   named like the section file, picked up automatically.
+ * Each file's modified time is its version, so browsers fetch edits straight away.
  */
 function valence_sections_enqueue_assets() {
 	wp_enqueue_style(
 		'valence-fonts',
-		'https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap',
+		'https://fonts.googleapis.com/css2?family=Young+Serif&family=Merriweather:wght@400..700&display=swap',
 		array(),
 		null
 	);
-	wp_enqueue_style(
-		'valence-design',
-		VALENCE_SECTIONS_URL . 'assets/valence.css',
-		array( 'valence-fonts' ),
-		filemtime( VALENCE_SECTIONS_DIR . 'assets/valence.css' )
-	);
-	wp_enqueue_script(
-		'valence-design',
-		VALENCE_SECTIONS_URL . 'assets/valence.js',
-		array(),
-		filemtime( VALENCE_SECTIONS_DIR . 'assets/valence.js' ),
-		true
-	);
+	wp_enqueue_style( 'valence-design', VALENCE_SECTIONS_URL . 'assets/valence.css', array( 'valence-fonts' ), filemtime( VALENCE_SECTIONS_DIR . 'assets/valence.css' ) );
+	wp_enqueue_script( 'valence-design', VALENCE_SECTIONS_URL . 'assets/valence.js', array(), filemtime( VALENCE_SECTIONS_DIR . 'assets/valence.js' ), true );
+
+	foreach ( glob( VALENCE_SECTIONS_DIR . 'assets/css/*.css' ) as $file ) {
+		$name = basename( $file, '.css' );
+		wp_enqueue_style( "valence-{$name}", VALENCE_SECTIONS_URL . "assets/css/{$name}.css", array( 'valence-design' ), filemtime( $file ) );
+	}
+	foreach ( glob( VALENCE_SECTIONS_DIR . 'assets/js/*.js' ) as $file ) {
+		$name = basename( $file, '.js' );
+		wp_enqueue_script( "valence-{$name}", VALENCE_SECTIONS_URL . "assets/js/{$name}.js", array(), filemtime( $file ), true );
+	}
 }
-add_action( 'wp_enqueue_scripts', 'valence_sections_enqueue_assets' );
+// Late priority: our styles must load after the theme's, Elementor's and WooCommerce's to win ties.
+add_action( 'wp_enqueue_scripts', 'valence_sections_enqueue_assets', 999 );
 
 /**
  * Load one section file inside its own function scope,

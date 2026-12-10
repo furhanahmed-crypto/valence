@@ -9,7 +9,7 @@ Front page: **Home (#95)** (was titled "Home Updated"), served at `/`.
 
 | Template | Shortcode | Section file |
 |---|---|---|
-| Header #66 | `[vas_header_nav]` | `global-header-nav.php` |
+| Header #66 | `[vas_header_nav]` | `global-header.php` |
 | Footer #266 | `[valence_footer]` | `global-footer.php` |
 | Single Product #39 (every product) | `[a2_woo_product_page]` | `shop-product-page.php` |
 | (no shortcode, runs on every page) | – | `global-meta-pixel.php` |
@@ -20,7 +20,7 @@ Front page: **Home (#95)** (was titled "Home Updated"), served at `/`.
 
 | ID | Page | Address | Sections, in order | Section files |
 |---|---|---|---|---|
-| 95 | Home | `/` | `[valence_hero_section]` `[vas_home_intro]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` + 2 Elementor image carousels | `home-hero`, `home-intro`, `shop-by-grade`, `home-happy-customers`, `home-testimonials` |
+| 95 | Home | `/` | `[valence_hero_section]` `[vas_home_intro]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` + 2 Elementor image carousels | `home-hero`, `home-craft`, `shop-by-grade`, `home-happy-customers`, `home-reviews` |
 | 33 | Shop | `/shop/` | WooCommerce | – |
 | 604 | Bats | `/shop/bats/` | empty (parent of English Willow Bats) | – |
 | 164 | English Willow Bats | `/shop/bats/english-willow/` | `[product_list_shortcode]` | `shop-by-grade` |
@@ -85,6 +85,9 @@ Moved to Trash (can be restored from Pages → Trash):
 - Template #64 Header (draft): unused, live header is #66.
 
 ### Live checklist (do in WP Admin on vascricket.com)
+
+0. Appearance → Customize → **Additional CSS**: delete everything in the box → Publish.
+   (It forced Cinzel capitals on every heading; the plugin now sets the heading font. A copy is in design-source/old-additional-css.css.)
 
 1. Pages → Trash these: **Home** (the one at `/home/`; do this BEFORE renaming "Home Updated" to "Home", so the two are not confused), **Refund and Returns Policy**,
    **Blog Details Page**, and the 9 drafts named **Elementor #253, #258, #282, #287, #313, #321, #324, #345, #542**.

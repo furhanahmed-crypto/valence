@@ -4,9 +4,12 @@
  */
 
 :root {
-	--vx-ink: #0b0b0c;
-	--vx-ink-2: #141416;
-	--vx-ink-3: #1d1d20;
+	/* Dark surfaces. surface-1 is the default dark background everywhere.
+	   When two dark areas touch, the smaller one uses surface-2 and a 1px hairline separates them. */
+	--vx-surface-1: #000000;
+	--vx-surface-2: #111113;
+	--vx-hairline: rgba(201, 162, 90, 0.24);
+	--vx-hover-on-dark: rgba(255, 255, 255, 0.06);
 	--vx-paper: #faf7f1;
 	--vx-ivory: #f3ede2;
 	--vx-gold: #c9a25a;
@@ -17,7 +20,7 @@
 	--vx-line: rgba(23, 23, 26, 0.1);
 	--vx-line-on-dark: rgba(255, 255, 255, 0.12);
 
-	--vx-font-display: 'Cinzel', Georgia, serif;
+	--vx-font-display: 'Young Serif', Georgia, serif; /* one weight (400) only */
 	--vx-font-body: 'Merriweather', Georgia, 'Times New Roman', serif;
 
 	--vx-radius: 14px;
@@ -28,22 +31,13 @@
 	--vx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.vx,
-.vx *,
-.vx *::before,
-.vx *::after {
-	box-sizing: border-box;
-}
-
 .vx {
-	font-family: var(--vx-font-body);
 	color: var(--vx-text);
 	-webkit-font-smoothing: antialiased;
 	line-height: 1.6;
 }
 
 .vx img {
-	max-width: 100%;
 	display: block;
 }
 
@@ -55,17 +49,24 @@
 
 /* Full-width section even inside a boxed Elementor container */
 .vx-bleed {
-	width: 100vw;
-	max-width: 100vw;
 	margin-left: calc(50% - 50vw);
 	margin-right: calc(50% - 50vw);
 }
 
-/* Elementor puts its kit font on body.elementor-kit-N; this wins over it */
+/* Elementor puts its kit font on body.elementor-kit-N; this wins over it.
+   overflow-x stops the full-width sections causing a sideways scrollbar on Windows. */
 body,
 body[class*="elementor-kit-"] {
 	overflow-x: clip;
 	font-family: var(--vx-font-body);
+	font-synthesis: none; /* never fake bold/italic: Young Serif has one weight */
+}
+
+/* Every heading on the site uses the display font (replaces the old Customizer
+   "Additional CSS" that forced Cinzel in capitals). body[class] beats Elementor's kit rules. */
+body[class] :is(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--vx-font-display);
+	font-weight: 400;
 }
 
 /* Remove Elementor's container padding around full-width sections, so they sit edge to edge */
@@ -80,7 +81,7 @@ body[class*="elementor-kit-"] {
 }
 
 .vx-section--dark {
-	background: var(--vx-ink);
+	background: var(--vx-surface-1);
 	color: #fff;
 }
 
@@ -118,7 +119,7 @@ body[class*="elementor-kit-"] {
 .vx-h1,
 .vx-h2 {
 	font-family: var(--vx-font-display);
-	font-weight: 700;
+	font-weight: 400;
 	letter-spacing: 0.01em;
 	margin: 0;
 	color: inherit;
@@ -204,12 +205,12 @@ body[class*="elementor-kit-"] {
 
 .vx .vx-btn--gold {
 	background: var(--vx-gold);
-	color: var(--vx-ink);
+	color: var(--vx-surface-1);
 }
 
 .vx .vx-btn--gold:hover {
 	background: var(--vx-gold-light);
-	color: var(--vx-ink);
+	color: var(--vx-surface-1);
 }
 
 .vx .vx-btn--ghost-light {
@@ -223,12 +224,12 @@ body[class*="elementor-kit-"] {
 }
 
 .vx .vx-btn--dark {
-	background: var(--vx-ink);
+	background: var(--vx-surface-1);
 	color: #fff;
 }
 
 .vx .vx-btn--dark:hover {
-	background: var(--vx-ink-3);
+	background: var(--vx-surface-2);
 	color: #fff;
 }
 

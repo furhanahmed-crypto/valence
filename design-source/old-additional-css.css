@@ -1,0 +1,18 @@
+/* Import Cinzel & Montserrat */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@600;700;800&display=swap');
+
+h1, h2, h3, h4, h5, h6,
+.vh-hero-title,
+.entry-title {
+    font-family: 'Cinzel', serif !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #111111;
+}
+
+h1, .vh-hero-title {
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.1;
+}
