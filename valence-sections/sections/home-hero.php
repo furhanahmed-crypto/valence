@@ -5,15 +5,14 @@
  * Used on:   Home (#95)
  * From:      WPCode snippet #623 "hero-section snippet" (redesigned Dec 2026)
  *
- * The page's only <h1>. The "From" price badge shows the cheapest bat in the shop,
+ * Full-width hero on the floodlit bat photo (assets/images/hero-bg*.jpg).
+ * The page's only <h1>. The "From" badge shows the cheapest bat in the shop,
  * so it stays right when prices change.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-const VALENCE_HERO_IMAGE_DIR = '/wp-content/uploads/2026/10/valenve-hero-image-e1792065664174';
 
 /**
  * Cheapest visible product, for the "From" badge.
@@ -39,13 +38,22 @@ function valence_hero_cheapest_product() {
 
 function valence_hero_section_shortcode() {
 	$cheapest = valence_hero_cheapest_product();
+	$images   = VALENCE_SECTIONS_URL . 'assets/images/';
 	$arrow    = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 	ob_start();
 	?>
 	<section class="vx vx-bleed vx-hero">
-		<div class="vx-container vx-hero__inner">
+		<img
+			class="vx-hero__bg"
+			src="<?php echo esc_url( $images . 'hero-bg.jpg' ); ?>"
+			srcset="<?php echo esc_attr( $images . 'hero-bg-900.jpg 900w, ' . $images . 'hero-bg.jpg 1671w' ); ?>"
+			sizes="100vw"
+			width="1671" height="941"
+			alt="The six Valence Asta English willow bats, Soar to Sirius, under stadium floodlights"
+			fetchpriority="high">
 
+		<div class="vx-container vx-hero__inner">
 			<div class="vx-hero__copy vx-reveal">
 				<p class="vx-eyebrow">English Willow &middot; Hand-carved in Hyderabad</p>
 				<h1 class="vx-h1 vx-hero__title">Carved to your hands, <span class="vx-gold">not off a shelf.</span></h1>
@@ -66,56 +74,80 @@ function valence_hero_section_shortcode() {
 				</dl>
 			</div>
 
-			<div class="vx-hero__media vx-reveal">
-				<div class="vx-hero__frame">
-					<img
-						src="<?php echo esc_url( VALENCE_HERO_IMAGE_DIR . '-768x758.jpeg' ); ?>"
-						srcset="<?php echo esc_attr( VALENCE_HERO_IMAGE_DIR . '-600x592.jpeg 600w, ' . VALENCE_HERO_IMAGE_DIR . '-768x758.jpeg 768w, ' . VALENCE_HERO_IMAGE_DIR . '.jpeg 940w' ); ?>"
-						sizes="(max-width: 900px) 92vw, 560px"
-						width="768" height="758"
-						alt="The Valence Asta range of English willow cricket bats: Soar, Alpha, Spectre, Aura, Viceroy and Sirius"
-						fetchpriority="high">
-				</div>
-
-				<?php if ( $cheapest ) : ?>
-					<a class="vx-hero__badge" href="<?php echo esc_url( $cheapest->get_permalink() ); ?>">
-						<span class="vx-hero__badge-label">From</span>
-						<span class="vx-hero__badge-price"><?php echo wp_kses_post( wc_price( $cheapest->get_price() ) ); ?></span>
-						<span class="vx-hero__badge-name"><?php echo esc_html( $cheapest->get_name() ); ?></span>
-					</a>
-				<?php endif; ?>
-
-				<p class="vx-hero__workshop">Workshop &middot; Jubilee Hills, Hyderabad</p>
-			</div>
-
+			<?php if ( $cheapest ) : ?>
+				<a class="vx-hero__badge vx-reveal" href="<?php echo esc_url( $cheapest->get_permalink() ); ?>">
+					<span class="vx-hero__badge-label">From</span>
+					<span class="vx-hero__badge-price"><?php echo wp_kses_post( wc_price( $cheapest->get_price() ) ); ?></span>
+					<span class="vx-hero__badge-name"><?php echo esc_html( $cheapest->get_name() ); ?></span>
+				</a>
+			<?php endif; ?>
 		</div>
 	</section>
 
 	<style>
 		.vx-hero {
 			position: relative;
+			isolation: isolate;
 			overflow: hidden;
-			background:
-				radial-gradient(60% 70% at 85% 10%, rgba(201, 162, 90, 0.22), transparent 60%),
-				radial-gradient(40% 50% at 0% 100%, rgba(201, 162, 90, 0.08), transparent 70%),
-				var(--vx-ink);
+			display: flex;
+			align-items: center;
+			/* Fill the first screen under the fixed header (116px), within sensible limits */
+			min-height: clamp(520px, calc(100svh - 116px), 860px);
+			background: var(--vx-ink);
 			color: #fff;
-			padding: clamp(56px, 8vw, 110px) 0 clamp(64px, 8vw, 120px);
+		}
+		.vx-hero__bg {
+			position: absolute;
+			inset: 0;
+			z-index: -2;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: 25% center; /* keeps the bats as far right as possible on mid-size screens */
+		}
+		/* Darken the left side so the text always reads, fade into the next section at the bottom */
+		.vx-hero::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background:
+				linear-gradient(90deg, rgba(11, 11, 12, 0.92) 0%, rgba(11, 11, 12, 0.72) 34%, rgba(11, 11, 12, 0.1) 62%, rgba(11, 11, 12, 0) 100%),
+				linear-gradient(0deg, rgba(11, 11, 12, 0.6) 0%, rgba(11, 11, 12, 0) 30%);
 		}
 		.vx-hero__inner {
-			display: grid;
-			grid-template-columns: 1.05fr 0.95fr;
-			gap: clamp(40px, 6vw, 88px);
-			align-items: center;
+			position: relative;
+			width: 100%;
+			max-width: 1360px;
+			padding-left: clamp(20px, 3.5vw, 48px);
+			padding-right: clamp(20px, 3.5vw, 48px);
+			padding-top: clamp(56px, 7vw, 96px);
+			padding-bottom: clamp(56px, 7vw, 96px);
 		}
-		.vx-hero__title {
+		.vx-hero__copy {
+			max-width: 720px;
+		}
+		@media (max-width: 1200px) and (min-width: 901px) {
+			.vx-hero__copy {
+				max-width: 560px;
+			}
+			.vx-hero .vx-hero__title {
+				font-size: clamp(2.2rem, 3.9vw, 3rem);
+			}
+		}
+		.vx-hero .vx-hero__title {
+			font-size: clamp(2.2rem, 4vw, 3.6rem);
 			margin-bottom: 24px;
+		}
+		.vx-hero .vx-hero__lead {
+			max-width: 600px;
 		}
 		.vx-hero__title .vx-gold {
 			display: block;
 		}
-		.vx-hero__lead {
+		.vx-hero .vx-hero__lead {
 			margin-bottom: 36px;
+			color: rgba(255, 255, 255, 0.78);
 		}
 		.vx-hero__actions {
 			display: flex;
@@ -127,7 +159,6 @@ function valence_hero_section_shortcode() {
 			display: grid;
 			grid-template-columns: repeat(3, auto);
 			justify-content: start;
-			gap: 0;
 			margin: 0;
 			padding-top: 28px;
 			border-top: 1px solid var(--vx-line-on-dark);
@@ -155,44 +186,24 @@ function valence_hero_section_shortcode() {
 			color: var(--vx-muted-on-dark);
 		}
 
-		.vx-hero__media {
-			position: relative;
-		}
-		.vx-hero__frame {
-			position: relative;
-			border-radius: 22px;
-			overflow: hidden;
-			aspect-ratio: 1 / 1;
-			box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--vx-line-on-dark);
-		}
-		.vx-hero__frame img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			transform: scale(1.02);
-			transition: transform 1.2s var(--vx-ease);
-		}
-		.vx-hero__media:hover .vx-hero__frame img {
-			transform: scale(1.06);
-		}
 		.vx .vx-hero__badge {
 			position: absolute;
-			left: -28px;
-			bottom: 56px;
+			right: var(--vx-gutter);
+			bottom: clamp(32px, 5vw, 64px);
 			display: grid;
 			gap: 2px;
 			padding: 18px 24px;
 			border-radius: var(--vx-radius);
-			background: rgba(20, 20, 22, 0.82);
+			background: rgba(20, 20, 22, 0.6);
 			backdrop-filter: blur(14px);
 			-webkit-backdrop-filter: blur(14px);
 			border: 1px solid var(--vx-line-on-dark);
 			color: #fff;
-			box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
-			transition: transform 0.3s var(--vx-ease);
+			transition: transform 0.3s var(--vx-ease), border-color 0.3s var(--vx-ease);
 		}
 		.vx .vx-hero__badge:hover {
 			transform: translateY(-3px);
+			border-color: var(--vx-gold);
 			color: #fff;
 		}
 		.vx-hero__badge-label {
@@ -204,7 +215,7 @@ function valence_hero_section_shortcode() {
 		}
 		.vx-hero__badge-price {
 			font-family: var(--vx-font-display);
-			font-size: 1.7rem;
+			font-size: 1.6rem;
 			font-weight: 700;
 			line-height: 1.15;
 		}
@@ -215,28 +226,62 @@ function valence_hero_section_shortcode() {
 			font-size: 0.78rem;
 			color: var(--vx-muted-on-dark);
 		}
-		.vx-hero__workshop {
-			margin: 18px 0 0;
-			text-align: right;
-			font-size: 0.72rem;
-			letter-spacing: 0.18em;
-			text-transform: uppercase;
-			color: var(--vx-muted-on-dark);
+
+		/* Short laptop screens: tighter vertical spacing so the hero fits the first view */
+		@media (max-height: 780px) and (min-width: 901px) {
+			.vx-hero__inner {
+				padding-top: 32px;
+				padding-bottom: 32px;
+			}
+			.vx-hero .vx-eyebrow {
+				margin-bottom: 12px;
+			}
+			.vx-hero .vx-hero__title {
+				margin-bottom: 16px;
+			}
+			.vx-hero .vx-hero__lead {
+				margin-bottom: 24px;
+			}
+			.vx-hero__actions {
+				margin-bottom: 28px;
+			}
+			.vx-hero__stats {
+				padding-top: 18px;
+			}
 		}
 
+		/* Tablet and phone: text on top, the bats photo shown in full underneath */
 		@media (max-width: 900px) {
-			.vx-hero__inner {
-				grid-template-columns: 1fr;
+			.vx-hero {
+				display: flex;
+				flex-direction: column;
+				align-items: stretch;
+				min-height: 0;
 			}
-			.vx-hero__media {
-				max-width: 560px;
-				width: 100%;
-				margin: 0 auto;
+			.vx-hero::before {
+				display: none;
+			}
+			.vx-hero__bg {
+				position: relative;
+				order: 2;
+				z-index: 0;
+				height: auto;
+				aspect-ratio: 4 / 3;
+				object-position: 78% center;
+				-webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+				mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+				margin-top: -40px;
+			}
+			.vx-hero__inner {
+				order: 1;
+				padding-bottom: 0;
 			}
 			.vx .vx-hero__badge {
-				left: 16px;
-				bottom: 60px;
-				padding: 14px 18px;
+				position: relative;
+				right: auto;
+				bottom: auto;
+				display: inline-grid;
+				margin-top: 28px;
 			}
 		}
 		@media (max-width: 560px) {
@@ -256,9 +301,6 @@ function valence_hero_section_shortcode() {
 			.vx-hero__stats dd {
 				font-size: 0.7rem;
 				line-height: 1.4;
-			}
-			.vx-hero__workshop {
-				text-align: left;
 			}
 		}
 	</style>

@@ -1,552 +1,732 @@
 <?php
 /**
- * Section:   GLOBAL – Header Nav
+ * Section:   GLOBAL – Header Nav (top bar + main header)
  * Shortcode: [vas_header_nav]
  * Used on:   Elementor Header template #66 (every page)
- * From:      WPCode snippet #316 "Header Shortcode"
+ * From:      WPCode snippet #316 "Header Shortcode" (redesigned Dec 2026)
+ *
+ * Fixed header: rotating promo bar, logo, menu with dropdowns, account and cart.
+ * On phones the menu opens as a full-screen panel. The cart count updates live
+ * after AJAX add-to-cart (WooCommerce fragments, .vas-cart-badge).
  */
 
-add_shortcode('vas_header_nav', function () {
-    $cart_count = 0;
-    if ( function_exists('WC') && WC()->cart ) {
-        $cart_count = WC()->cart->get_cart_contents_count();
-    }
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-    $logo_url = get_home_url();
-    $logo_src = esc_url( wp_get_attachment_image_url(
-        get_theme_mod( 'custom_logo' ), 'full'
-    ) );
+const VALENCE_PHONE_DISPLAY = '+91 98494 76365';
+const VALENCE_PHONE_LINK    = 'tel:+919849476365';
+const VALENCE_INSTAGRAM_URL = 'https://www.instagram.com/valenceastasports/';
+const VALENCE_FACEBOOK_URL  = 'https://www.facebook.com/valenceastasports/';
 
-    ob_start(); ?>
+/**
+ * Main menu. Items with 'children' get a dropdown.
+ *
+ * @return array<int, array{label: string, url: string, children?: array<int, array{0: string, 1: string, 2?: string}>}>
+ */
+function valence_header_menu() {
+	return array(
+		array(
+			'label' => 'Home',
+			'url'   => '/',
+		),
+		array(
+			'label' => 'About Us',
+			'url'   => '/about-us/',
+		),
+		array(
+			'label'    => 'Services',
+			'url'      => '/services/',
+			'children' => array(
+				array( 'All services', '/services/', 'Repairs, tuning and care' ),
+				array( 'Handle replacement', '/handle-replacement/' ),
+				array( 'Weight & pickup tuning', '/weight-balancing/' ),
+				array( 'Repairs & refurbishment', '/bat-repair/' ),
+			),
+		),
+		array(
+			'label'    => 'Bats',
+			'url'      => '/shop/bats/english-willow/',
+			'children' => array(
+				array( 'All English willow bats', '/shop/bats/english-willow/', 'Grade 5 to Player Edition' ),
+				array( 'Sirius', '/product/valence-sirius/', 'Player Edition' ),
+				array( 'Viceroy', '/product/valence-viceroy/', 'Grade 1' ),
+				array( 'Aura', '/product/valence-aura/', 'Grade 2' ),
+				array( 'Spectre', '/product/valence-spectre/', 'Grade 3' ),
+				array( 'Alpha', '/product/valence-alpha/', 'Grade 4' ),
+				array( 'Soar', '/product/valence-soar/', 'Grade 5' ),
+			),
+		),
+		array(
+			'label' => 'Custom Bat',
+			'url'   => '/custom-bat/',
+		),
+		array(
+			'label' => 'Blog',
+			'url'   => '/blog/',
+		),
+	);
+}
 
-    <style>
-    /* ── Sticky Fixed Outer Header ── */
-    .vas-fixed-header {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        z-index: 99999 !important;
-        background: #000;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    }
+/**
+ * True when the menu item points at the page being viewed.
+ *
+ * @param string $url Site-relative URL.
+ * @return bool
+ */
+function valence_header_is_current( $url ) {
+	$current = trailingslashit( wp_parse_url( add_query_arg( array() ), PHP_URL_PATH ) ?: '/' );
+	return trailingslashit( $url ) === $current;
+}
 
-    /* ── Promo Top Bar ── */
-    .vas-top-info-bar {
-        position: relative !important;
-        width: 100% !important;
-        height: 38px !important;
-        background: #111;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        color: #d4af37;
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-align: center;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        box-sizing: border-box;
-        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        overflow: hidden;
-    }
+add_shortcode(
+	'vas_header_nav',
+	function () {
+		$cart_count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
+		$cart_url   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '/cart/';
+		$chevron    = '<svg class="vxh-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
-    /* ── Top Bar Fading Ticker Slides ── */
-    .vas-ticker-slide {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
-        padding: 0 12px;
-        box-sizing: border-box;
-    }
+		ob_start();
+		?>
+		<header class="vx vxh" data-vxh>
 
-    .vas-ticker-slide.active {
-        opacity: 1;
-        visibility: visible;
-    }
+			<div class="vxh-bar">
+				<div class="vx-container vxh-bar__inner">
+					<a class="vxh-bar__side" href="<?php echo esc_attr( VALENCE_PHONE_LINK ); ?>"><?php echo esc_html( VALENCE_PHONE_DISPLAY ); ?></a>
+					<div class="vxh-bar__ticker" aria-live="polite">
+						<p class="is-active">Get 10% off all bats and services &middot; Use code <strong>VAS10</strong></p>
+						<p>Hand-carved in Jubilee Hills, Hyderabad &middot; Shipping worldwide</p>
+					</div>
+					<div class="vxh-bar__side vxh-bar__social">
+						<a href="<?php echo esc_url( VALENCE_INSTAGRAM_URL ); ?>" target="_blank" rel="noopener noreferrer">Instagram</a>
+						<a href="<?php echo esc_url( VALENCE_FACEBOOK_URL ); ?>" target="_blank" rel="noopener noreferrer">Facebook</a>
+					</div>
+				</div>
+			</div>
 
-    .vas-top-info-bar .code {
-        color: #FFFFFF;
-        font-size: 0.95rem;
-        font-weight: 800;
-    }
+			<div class="vxh-main">
+				<div class="vx-container vxh-main__inner">
 
-    .vas-top-info-bar a {
-        color: #FFFFFF;
-        text-decoration: underline;
-        margin: 0 4px;
-        transition: color 0.25s ease;
-    }
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="vxh-logo" aria-label="Valence Asta Sports, home">
+						<img src="<?php echo esc_url( VALENCE_LOGO_URL ); ?>" alt="Valence Asta Sports" width="600" height="153">
+					</a>
 
-    .vas-top-info-bar a:hover {
-        color: #d4af37;
-    }
+					<nav class="vxh-nav" id="vxhNav" aria-label="Main">
+						<ul class="vxh-menu">
+							<?php foreach ( valence_header_menu() as $item ) : ?>
+								<?php $has_children = ! empty( $item['children'] ); ?>
+								<li class="vxh-item<?php echo $has_children ? ' vxh-item--parent' : ''; ?>">
+									<a href="<?php echo esc_url( $item['url'] ); ?>" class="vxh-link"<?php echo valence_header_is_current( $item['url'] ) ? ' aria-current="page"' : ''; ?>>
+										<?php echo esc_html( $item['label'] ); ?>
+										<?php echo $has_children ? $chevron : ''; // phpcs:ignore ?>
+									</a>
+									<?php if ( $has_children ) : ?>
+										<button type="button" class="vxh-sub-toggle" aria-expanded="false" aria-label="<?php echo esc_attr( 'Show ' . $item['label'] . ' menu' ); ?>"><?php echo $chevron; // phpcs:ignore ?></button>
+										<div class="vxh-drop">
+											<?php foreach ( $item['children'] as $child ) : ?>
+												<a href="<?php echo esc_url( $child[1] ); ?>">
+													<span><?php echo esc_html( $child[0] ); ?></span>
+													<?php if ( ! empty( $child[2] ) ) : ?>
+														<small><?php echo esc_html( $child[2] ); ?></small>
+													<?php endif; ?>
+												</a>
+											<?php endforeach; ?>
+										</div>
+									<?php endif; ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+						<div class="vxh-nav__footer">
+							<a href="/custom-bat/" class="vx-btn vx-btn--gold">Build your custom bat</a>
+							<a href="<?php echo esc_attr( VALENCE_PHONE_LINK ); ?>" class="vxh-nav__phone">Call <?php echo esc_html( VALENCE_PHONE_DISPLAY ); ?></a>
+						</div>
+					</nav>
 
-    /* ── Header Spacer Placeholder ── */
-    .vas-header-placeholder {
-        display: block !important;
-        width: 100%;
-        height: 152px; /* CSS Fallback height until JS dynamically calculates exact header height */
-    }
+					<div class="vxh-actions">
+						<a href="/my-account/" class="vxh-icon" aria-label="My account">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+						</a>
+						<a href="<?php echo esc_url( $cart_url ); ?>" class="vxh-icon" aria-label="Cart">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+							<span class="vas-cart-badge"><?php echo esc_html( $cart_count ); ?></span>
+						</a>
+						<button type="button" class="vxh-burger" aria-label="Open menu" aria-expanded="false" aria-controls="vxhNav">
+							<span></span><span></span>
+						</button>
+					</div>
 
-    /* ── WordPress Admin Bar Adjustments ── */
-    .admin-bar .vas-fixed-header {
-        top: 46px !important;
-    }
+				</div>
+			</div>
+		</header>
+		<div class="vxh-spacer" aria-hidden="true"></div>
 
-    @media (min-width: 783px) {
-        .admin-bar .vas-fixed-header {
-            top: 32px !important;
-        }
-    }
+		<style>
+			.vxh {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 999;
+				color: #fff;
+			}
+			.admin-bar .vxh {
+				top: 32px;
+			}
+			@media (max-width: 782px) {
+				.admin-bar .vxh {
+					top: 46px;
+				}
+			}
+			/* Fixed height (not the live header height) so the page never jumps when the header shrinks on scroll */
+			.vxh-spacer {
+				height: 116px;
+			}
+			@media (max-width: 1024px) {
+				.vxh-spacer {
+					height: 106px;
+				}
+			}
 
-    /* ── Main Header Wrap ── */
-    .vas-header-wrap {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        background: #000;
-        padding: 0 24px;
-        box-sizing: border-box;
-        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        min-height: 64px;
-        position: relative;
-    }
+			/* Top bar */
+			.vxh-bar {
+				background: #000;
+				border-bottom: 1px solid var(--vx-line-on-dark);
+				font-size: 0.72rem;
+				letter-spacing: 0.08em;
+				overflow: hidden;
+				max-height: 40px;
+				transition: max-height 0.4s var(--vx-ease);
+			}
+			.vxh.is-scrolled .vxh-bar {
+				max-height: 0;
+				border-bottom-color: transparent;
+			}
+			.vxh-bar__inner {
+				display: grid;
+				grid-template-columns: 1fr auto 1fr;
+				align-items: center;
+				height: 40px;
+			}
+			.vx .vxh-bar__side,
+			.vx .vxh-bar__side a {
+				color: var(--vx-muted-on-dark);
+				transition: color 0.2s;
+			}
+			.vx .vxh-bar__side:hover,
+			.vx .vxh-bar__side a:hover {
+				color: var(--vx-gold);
+			}
+			.vxh-bar__social {
+				display: flex;
+				justify-content: flex-end;
+				gap: 22px;
+			}
+			.vxh-bar__ticker {
+				position: relative;
+				height: 40px;
+				min-width: 420px;
+				text-align: center;
+			}
+			.vxh-bar__ticker p {
+				position: absolute;
+				inset: 0;
+				margin: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: rgba(255, 255, 255, 0.88);
+				opacity: 0;
+				transform: translateY(8px);
+				transition: opacity 0.5s var(--vx-ease), transform 0.5s var(--vx-ease);
+				white-space: nowrap;
+			}
+			.vxh-bar__ticker p.is-active {
+				opacity: 1;
+				transform: none;
+			}
+			.vxh-bar__ticker strong {
+				color: var(--vx-gold);
+				font-weight: 700;
+				margin-left: 0.4em;
+				letter-spacing: 0.14em;
+			}
 
-    /* ── Logo ── */
-    .vas-logo-link {
-        display: flex;
-        align-items: center;
-        flex-shrink: 0;
-        text-decoration: none;
-        padding: 20px 0;
-    }
-    .vas-logo-link img {
-        height: 74px;
-        width: auto;
-        object-fit: contain;
-        display: block;
-    }
+			/* Main row */
+			/* The blur sits on a pseudo-element: backdrop-filter on .vxh-main itself
+			   would trap the fixed mobile menu panel inside the header. */
+			.vxh-main {
+				position: relative;
+				border-bottom: 1px solid var(--vx-line-on-dark);
+			}
+			.vxh-main::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				background: rgba(11, 11, 12, 0.88);
+				backdrop-filter: blur(16px) saturate(140%);
+				-webkit-backdrop-filter: blur(16px) saturate(140%);
+				transition: background-color 0.3s var(--vx-ease);
+			}
+			.vxh.is-scrolled .vxh-main::before,
+			.vxh.is-open .vxh-main::before {
+				background: rgba(11, 11, 12, 0.97);
+			}
+			/* Undo the theme's button colours (pink hover/focus) */
+			.vx .vxh-burger,
+			.vx .vxh-burger:hover,
+			.vx .vxh-burger:focus,
+			.vx .vxh-sub-toggle:hover,
+			.vx .vxh-sub-toggle:focus {
+				background: transparent;
+				color: #fff;
+				box-shadow: none;
+			}
+			.vx .vxh-burger:focus-visible,
+			.vx .vxh-sub-toggle:focus-visible {
+				outline: 1px solid var(--vx-gold);
+				outline-offset: 2px;
+			}
+			.vxh-main__inner {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 32px;
+				height: 76px;
+				transition: height 0.3s var(--vx-ease);
+			}
+			.vxh.is-scrolled .vxh-main__inner {
+				height: 64px;
+			}
+			.vxh-logo {
+				flex-shrink: 0;
+				display: flex;
+				align-items: center;
+				height: 100%;
+			}
+			.vxh-logo img {
+				height: 40px;
+				width: auto;
+				transition: height 0.3s var(--vx-ease);
+			}
+			.vxh.is-scrolled .vxh-logo img {
+				height: 34px;
+			}
 
-    /* ── Nav ── */
-    .vas-nav {
-        flex: 1;
-        display: flex;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        gap: 36px;
-        align-items: center;
-        justify-content: center;
-    }
-    .vas-nav-item { position: relative; }
-    .vas-nav-link {
-        position: relative;
-        text-decoration: none;
-        color: rgba(255,255,255,0.92);
-        font-size: 0.9rem;
-        font-weight: 500;
-        letter-spacing: 0.6px;
-        text-transform: uppercase;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        transition: color 0.25s ease;
-        padding: 8px 0;
-    }
-    .vas-nav-link:hover,
-    .vas-nav-item:hover > .vas-nav-link { color: #fff; }
-    .vas-nav-link::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 0;
-        height: 2px;
-        background: linear-gradient(90deg, #c9a227, #f5e6a8);
-        transition: width 0.25s ease;
-    }
-    .vas-nav-item:hover > .vas-nav-link::after { width: 100%; }
+			/* Desktop menu */
+			.vxh-menu {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			.vxh-item {
+				position: relative;
+			}
+			.vx .vxh-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				padding: 10px 14px;
+				font-size: 0.78rem;
+				font-weight: 500;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: rgba(255, 255, 255, 0.82);
+				position: relative;
+				transition: color 0.2s;
+			}
+			.vx .vxh-link::after {
+				content: '';
+				position: absolute;
+				left: 14px;
+				right: 14px;
+				bottom: 4px;
+				height: 1px;
+				background: var(--vx-gold);
+				transform: scaleX(0);
+				transform-origin: left;
+				transition: transform 0.3s var(--vx-ease);
+			}
+			.vx .vxh-link:hover,
+			.vx .vxh-link[aria-current="page"] {
+				color: #fff;
+			}
+			.vx .vxh-link:hover::after,
+			.vx .vxh-link[aria-current="page"]::after {
+				transform: scaleX(1);
+			}
+			.vxh-chev {
+				width: 12px;
+				height: 12px;
+				opacity: 0.7;
+				transition: transform 0.3s var(--vx-ease);
+			}
+			.vxh-item--parent:hover .vxh-link .vxh-chev {
+				transform: rotate(180deg);
+			}
+			.vxh-sub-toggle {
+				display: none;
+			}
+			.vxh-drop {
+				position: absolute;
+				top: calc(100% + 10px);
+				left: 50%;
+				min-width: 320px;
+				padding: 10px;
+				border-radius: var(--vx-radius);
+				background: var(--vx-ink-2);
+				border: 1px solid var(--vx-line-on-dark);
+				box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+				opacity: 0;
+				visibility: hidden;
+				transform: translate(-50%, 8px);
+				transition: opacity 0.25s var(--vx-ease), transform 0.25s var(--vx-ease), visibility 0.25s;
+			}
+			.vxh-drop::before {
+				content: '';
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: -12px;
+				height: 12px;
+			}
+			.vxh-item--parent:hover .vxh-drop,
+			.vxh-item--parent:focus-within .vxh-drop {
+				opacity: 1;
+				visibility: visible;
+				transform: translate(-50%, 0);
+			}
+			.vx .vxh-drop a {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 18px;
+				padding: 11px 14px;
+				border-radius: var(--vx-radius-sm);
+				font-size: 0.88rem;
+				color: rgba(255, 255, 255, 0.88);
+				white-space: nowrap;
+				transition: background-color 0.2s, color 0.2s;
+			}
+			.vx .vxh-drop a:first-child {
+				border-bottom: 1px solid var(--vx-line-on-dark);
+				border-radius: var(--vx-radius-sm) var(--vx-radius-sm) 0 0;
+				margin-bottom: 6px;
+				padding-bottom: 14px;
+				color: var(--vx-gold);
+			}
+			.vx .vxh-drop a:hover {
+				background: var(--vx-ink-3);
+				color: #fff;
+			}
+			.vxh-drop small {
+				font-size: 0.68rem;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--vx-muted-on-dark);
+				white-space: nowrap;
+			}
+			.vxh-nav__footer {
+				display: none;
+			}
 
-    .vas-dropdown-arrow { font-size: 0.65rem; opacity: 0.85; }
-    .vas-dropdown {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background: #141414;
-        min-width: 240px;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.45);
-        border-radius: 6px;
-        border: 1px solid rgba(255,255,255,0.08);
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(8px);
-        transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
-        overflow: hidden;
-        z-index: 1001;
-    }
-    .vas-nav-item:hover .vas-dropdown {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-    .vas-dropdown a {
-        display: block;
-        padding: 14px 20px;
-        color: rgba(255,255,255,0.88);
-        text-decoration: none;
-        font-size: 0.88rem;
-        font-weight: 500;
-        letter-spacing: 0.3px;
-        transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .vas-dropdown a:last-child { border-bottom: none; }
-    .vas-dropdown a:hover {
-        background: rgba(201,162,39,0.12);
-        color: #fff;
-        padding-left: 24px;
-    }
+			/* Icons */
+			.vxh-actions {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+			}
+			.vx .vxh-icon {
+				position: relative;
+				display: grid;
+				place-items: center;
+				width: 44px;
+				height: 44px;
+				border-radius: 50%;
+				color: #fff;
+				transition: background-color 0.2s;
+			}
+			.vx .vxh-icon:hover {
+				background: var(--vx-ink-3);
+				color: #fff;
+			}
+			.vxh-icon svg {
+				width: 21px;
+				height: 21px;
+			}
+			.vxh .vas-cart-badge {
+				position: absolute;
+				top: 5px;
+				right: 4px;
+				min-width: 17px;
+				height: 17px;
+				padding: 0 4px;
+				border-radius: 999px;
+				background: var(--vx-gold);
+				color: var(--vx-ink);
+				font-size: 0.64rem;
+				font-weight: 700;
+				line-height: 17px;
+				text-align: center;
+			}
+			.vxh-burger {
+				display: none;
+			}
 
-    /* ── Icons ── */
-    .vas-header-actions {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        flex-shrink: 0;
-    }
-    .vas-header-icons {
-        display: flex;
-        gap: 18px;
-        align-items: center;
-    }
-    .vas-icon-btn {
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 8px;
-        position: relative;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-        color: rgba(255,255,255,0.9);
-        border-radius: 8px;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .vas-icon-btn:hover {
-        transform: scale(1.08);
-        background: rgba(255,255,255,0.08);
-        color: #fff;
-    }
-    .vas-icon-btn svg {
-        width: 24px;
-        height: 24px;
-        stroke: currentColor;
-        fill: none;
-        stroke-width: 2;
-    }
-    .vas-cart-badge {
-        position: absolute;
-        top: 2px;
-        right: 2px;
-        background: #c62828;
-        color: #fff;
-        font-size: 0.65rem;
-        font-weight: 600;
-        min-width: 18px;
-        height: 18px;
-        padding: 0 4px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+			/* Tablet and phone: full-screen menu */
+			@media (max-width: 1024px) {
+				.vxh-bar__side {
+					display: none;
+				}
+				.vxh-bar__inner {
+					grid-template-columns: 1fr;
+				}
+				.vxh-bar__ticker {
+					min-width: 0;
+				}
+				.vxh-bar__ticker p {
+					white-space: normal;
+					font-size: 0.66rem;
+					line-height: 1.3;
+				}
+				.vxh-main__inner {
+					height: 66px;
+				}
+				.vxh-logo img,
+				.vxh.is-scrolled .vxh-logo img {
+					height: 32px;
+				}
+				.vxh-burger {
+					display: grid;
+					place-items: center;
+					align-content: center;
+					gap: 7px;
+					width: 44px;
+					height: 44px;
+					padding: 0;
+					border: 0;
+					background: transparent;
+					cursor: pointer;
+				}
+				.vxh-burger span {
+					display: block;
+					width: 22px;
+					height: 1.5px;
+					background: #fff;
+					transition: transform 0.3s var(--vx-ease);
+				}
+				.vxh.is-open .vxh-burger span:first-child {
+					transform: translateY(4.25px) rotate(45deg);
+				}
+				.vxh.is-open .vxh-burger span:last-child {
+					transform: translateY(-4.25px) rotate(-45deg);
+				}
+				.vxh-nav {
+					position: fixed;
+					left: 0;
+					right: 0;
+					bottom: 0;
+					top: var(--vx-header-h, 106px);
+					display: flex;
+					flex-direction: column;
+					justify-content: space-between;
+					padding: 12px var(--vx-gutter) 32px;
+					background: var(--vx-ink);
+					overflow-y: auto;
+					opacity: 0;
+					visibility: hidden;
+					transform: translateY(-12px);
+					transition: opacity 0.3s var(--vx-ease), transform 0.3s var(--vx-ease), visibility 0.3s;
+				}
+				.vxh.is-open .vxh-nav {
+					opacity: 1;
+					visibility: visible;
+					transform: none;
+				}
+				.vxh-menu {
+					flex-direction: column;
+					align-items: stretch;
+					gap: 0;
+				}
+				.vxh-item {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: center;
+					border-bottom: 1px solid var(--vx-line-on-dark);
+				}
+				.vx .vxh-link {
+					flex: 1;
+					padding: 18px 0;
+					font-family: var(--vx-font-display);
+					font-size: 1.35rem;
+					letter-spacing: 0.02em;
+					text-transform: none;
+					color: #fff;
+				}
+				.vx .vxh-link::after,
+				.vxh-link .vxh-chev {
+					display: none;
+				}
+				.vx .vxh-link[aria-current="page"] {
+					color: var(--vx-gold);
+				}
+				.vxh-sub-toggle {
+					display: grid;
+					place-items: center;
+					width: 44px;
+					height: 44px;
+					padding: 0;
+					border: 1px solid var(--vx-line-on-dark);
+					border-radius: 50%;
+					background: transparent;
+					color: #fff;
+					cursor: pointer;
+				}
+				.vxh-sub-toggle .vxh-chev {
+					width: 16px;
+					height: 16px;
+					opacity: 1;
+				}
+				.vxh-sub-toggle[aria-expanded="true"] .vxh-chev {
+					transform: rotate(180deg);
+				}
+				.vxh-drop {
+					position: static;
+					flex-basis: 100%;
+					min-width: 0;
+					padding: 0;
+					border: 0;
+					border-radius: 0;
+					background: transparent;
+					box-shadow: none;
+					opacity: 1;
+					visibility: visible;
+					transform: none;
+					max-height: 0;
+					overflow: hidden;
+					transition: max-height 0.35s var(--vx-ease);
+				}
+				.vxh-drop::before {
+					display: none;
+				}
+				.vxh-item.is-expanded .vxh-drop {
+					max-height: 600px;
+					padding-bottom: 14px;
+				}
+				.vxh-item--parent:hover .vxh-drop {
+					transform: none;
+				}
+				.vx .vxh-drop a,
+				.vx .vxh-drop a:first-child {
+					padding: 10px 0;
+					margin: 0;
+					border: 0;
+					font-size: 0.95rem;
+				}
+				.vx .vxh-drop a:hover {
+					background: transparent;
+				}
+				.vxh-drop a:first-child small {
+					display: none;
+				}
+				.vxh-nav__footer {
+					display: grid;
+					gap: 18px;
+					padding-top: 32px;
+					text-align: center;
+				}
+				.vx .vxh-nav__phone {
+					font-size: 0.85rem;
+					letter-spacing: 0.08em;
+					color: var(--vx-muted-on-dark);
+				}
+				body.vxh-locked {
+					overflow: hidden;
+				}
+			}
+		</style>
 
-    /* ── Hamburger ── */
-    .vas-mobile-toggle {
-        display: none;
-        background: none;
-        border: none;
-        cursor: pointer;
-        flex-direction: column;
-        gap: 5px;
-        padding: 8px;
-        border-radius: 6px;
-        margin-left: 4px;
-    }
-    .vas-mobile-toggle:hover { background: rgba(255,255,255,0.08); }
-    .vas-mobile-toggle span {
-        width: 24px;
-        height: 2px;
-        background: #fff;
-        border-radius: 2px;
-        display: block;
-    }
+		<script>
+			(function () {
+				var TICKER_INTERVAL_MS = 4500;
+				var SCROLL_THRESHOLD_PX = 40;
+				var header = document.querySelector('[data-vxh]');
+				if (!header || header.dataset.vxhBound) {
+					return;
+				}
+				header.dataset.vxhBound = '1';
 
-    /* ── Mobile & Tablet Layout Alterations ── */
-    @media (max-width: 768px) {
-        .vas-header-placeholder { height: 118px; }
-        .vas-header-wrap {
-            padding: 0 16px;
-            min-height: 56px;
-        }
-        .vas-logo-link img { height: 40px; }
-        .vas-header-actions { gap: 2px; }
-        .vas-header-icons { gap: 10px; }
-        .vas-mobile-toggle { display: flex; }
+				var burger = header.querySelector('.vxh-burger');
+				var root = document.documentElement;
 
-        .vas-nav {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 85%;
-            max-width: 320px;
-            height: 100vh;
-            background: #0a0a0a;
-            flex-direction: column;
-            gap: 0;
-            padding: 88px 28px 28px;
-            box-shadow: 4px 0 24px rgba(0,0,0,0.5);
-            align-items: flex-start;
-            border-right: 1px solid rgba(255,255,255,0.08);
-            z-index: 100000 !important;
-            justify-content: flex-start;
-            overflow-y: auto;
-        }
-        .vas-nav.vas-nav--open { 
-            display: flex !important; 
-        }
-        .vas-nav-item { width: 100%; border-bottom: 1px solid rgba(255,255,255,0.08); }
-        .vas-nav-link { width: 100%; padding: 16px 0; justify-content: space-between; }
-        .vas-nav-link::after { display: none; }
-        .vas-dropdown {
-            position: static;
-            opacity: 1;
-            visibility: visible;
-            transform: none;
-            box-shadow: none;
-            margin-top: 0;
-            max-height: 0;
-            overflow: hidden;
-            border: none;
-            background: #111;
-            transition: max-height 0.25s ease;
-        }
-        .vas-nav-item.vas-open .vas-dropdown { max-height: 400px; }
-        .vas-dropdown a { padding-left: 24px; color: rgba(255,255,255,0.85); }
-        .vas-dropdown a:hover { padding-left: 28px; }
-    }
-    </style>
+				function setHeaderHeight() {
+					root.style.setProperty('--vx-header-h', header.offsetHeight + 'px');
+				}
 
-    <!-- Complete Fixed Outer Header -->
-    <header class="vas-fixed-header">
+				function onScroll() {
+					header.classList.toggle('is-scrolled', window.scrollY > SCROLL_THRESHOLD_PX);
+				}
 
-        <!-- Promo Info Top Bar with Fading Slides -->
-        <div class="vas-top-info-bar">
-            <div class="vas-ticker-slide active">
-                <span>⚡ Get 10% off on all products and services | Use coupon code: <span class="code">VAS10</span> ⚡</span>
-            </div>
-            <div class="vas-ticker-slide">
-                <span>Visit our social handles: <a href="https://www.facebook.com/valenceastasports/" target="_blank" rel="noopener noreferrer">Facebook</a> | <a href="https://www.instagram.com/valenceastasports?igsh=MWY2aXR2OTN6dnYxOA==" target="_blank" rel="noopener noreferrer">Instagram</a></span>
-            </div>
-        </div>
+				function setMenuOpen(isOpen) {
+					header.classList.toggle('is-open', isOpen);
+					document.body.classList.toggle('vxh-locked', isOpen);
+					burger.setAttribute('aria-expanded', String(isOpen));
+					burger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+				}
 
-        <!-- Main Nav Header -->
-        <div class="vas-header-wrap">
+				// Rotating promo messages
+				var slides = header.querySelectorAll('.vxh-bar__ticker p');
+				var current = 0;
+				if (slides.length > 1) {
+					setInterval(function () {
+						slides[current].classList.remove('is-active');
+						current = (current + 1) % slides.length;
+						slides[current].classList.add('is-active');
+					}, TICKER_INTERVAL_MS);
+				}
 
-            <!-- Logo -->
-            <a href="<?php echo esc_url( $logo_url ); ?>" class="vas-logo-link" aria-label="Valence Asta Home">
-                <?php if ( $logo_src ) : ?>
-                    <img src="<?php echo $logo_src; ?>" alt="Valence Asta" />
-                <?php else : ?>
-                    <span style="color:#fff;font-size:1.2rem;font-weight:700;letter-spacing:1px;">VALENCE ASTA</span>
-                <?php endif; ?>
-            </a>
+				burger.addEventListener('click', function () {
+					setMenuOpen(!header.classList.contains('is-open'));
+				});
 
-            <!-- Nav Menu -->
-            <ul class="vas-nav" id="vasMainNav">
-                <li class="vas-nav-item">
-                    <a href="/" class="vas-nav-link">Home</a>
-                </li>
-                <!-- About Us Link -->
-                <li class="vas-nav-item">
-                    <a href="/about-us" class="vas-nav-link">About Us</a>
-                </li>
-                <!-- Services Dropdown Menu -->
-                <li class="vas-nav-item">
-                    <a href="/services" class="vas-nav-link">
-                        Services <span class="vas-dropdown-arrow" aria-hidden="true">▼</span>
-                    </a>
-                    <div class="vas-dropdown">
-                        <a href="/services">All Services Overview</a>
-                        <a href="/handle-replacement">Handle Replacement</a>
-                        <a href="/weight-balancing">Weight & Pickup Tuning</a>
-                        <a href="/bat-repair">Repairs & Refurbishment</a>
-                    </div>
-                </li>
-                <li class="vas-nav-item">
-                    <a href="/english-willow" class="vas-nav-link">
-                        Bats <span class="vas-dropdown-arrow" aria-hidden="true">▼</span>
-                    </a>
-                    <div class="vas-dropdown">
-                        <a href="/bats/english-willow">English Willow Bats</a>
-                    </div>
-                </li>
-                <li class="vas-nav-item">
-                    <a href="/custom-bat" class="vas-nav-link">Custom Bat</a>
-                </li>
-				<li class="vas-nav-item">
-                    <a href="/blog" class="vas-nav-link">Blog</a>
-                </li>
-            </ul>
+				header.querySelectorAll('.vxh-sub-toggle').forEach(function (toggle) {
+					toggle.addEventListener('click', function () {
+						var item = toggle.closest('.vxh-item');
+						var isExpanded = !item.classList.contains('is-expanded');
+						item.classList.toggle('is-expanded', isExpanded);
+						toggle.setAttribute('aria-expanded', String(isExpanded));
+					});
+				});
 
-            <!-- Icons + Hamburger -->
-            <div class="vas-header-actions">
-                <div class="vas-header-icons">
-                    <a href="/my-account" class="vas-icon-btn" aria-label="My account">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                    </a>
-                    <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="vas-icon-btn" aria-label="Shopping cart">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        <span class="vas-cart-badge"><?php echo esc_html( $cart_count ); ?></span>
-                    </a>
-                </div>
-                <button type="button" class="vas-mobile-toggle" id="vasNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="vasMainNav">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+				document.addEventListener('keydown', function (event) {
+					if (event.key === 'Escape' && header.classList.contains('is-open')) {
+						setMenuOpen(false);
+						burger.focus();
+					}
+				});
 
-        </div>
+				window.addEventListener('scroll', onScroll, { passive: true });
+				window.addEventListener('resize', setHeaderHeight);
+				window.addEventListener('load', setHeaderHeight);
+				header.addEventListener('transitionend', setHeaderHeight);
+				onScroll();
+				setHeaderHeight();
+			})();
+		</script>
+		<?php
+		return ob_get_clean();
+	}
+);
 
-    </header>
-
-    <!-- Spacing Placeholder to prevent content overlap under fixed header -->
-    <div class="vas-header-placeholder"></div>
-
-    <script>
-    (function(){
-        function updatePlaceholderHeight() {
-            var fixedHeader = document.querySelector('.vas-fixed-header');
-            var placeholder = document.querySelector('.vas-header-placeholder');
-            if (fixedHeader && placeholder) {
-                placeholder.style.height = fixedHeader.offsetHeight + 'px';
-            }
-        }
-
-        function initTicker() {
-            var slides = document.querySelectorAll('.vas-top-info-bar .vas-ticker-slide');
-            if (slides.length <= 1) return;
-
-            var currentIndex = 0;
-            setInterval(function() {
-                slides[currentIndex].classList.remove('active');
-                currentIndex = (currentIndex + 1) % slides.length;
-                slides[currentIndex].classList.add('active');
-            }, 4000); // Transitions every 4 seconds
-        }
-
-        function initNav() {
-            initTicker();
-            updatePlaceholderHeight();
-
-            // Recalculate spacer height when window resizes or images finish loading
-            window.addEventListener('resize', updatePlaceholderHeight);
-            window.addEventListener('load', updatePlaceholderHeight);
-
-            var toggle = document.getElementById('vasNavToggle');
-            var nav    = document.getElementById('vasMainNav');
-            if(!toggle || !nav) return;
-
-            // Prevent duplicate event binding
-            if(toggle.getAttribute('data-nav-bound')) return;
-            toggle.setAttribute('data-nav-bound', 'true');
-
-            function openNav(){
-                nav.classList.add('vas-nav--open');
-                toggle.setAttribute('aria-expanded','true');
-            }
-            function closeNav(){
-                nav.classList.remove('vas-nav--open');
-                toggle.setAttribute('aria-expanded','false');
-            }
-
-            // Primary Toggle Interaction
-            toggle.addEventListener('click', function(e){
-                e.preventDefault();
-                nav.classList.contains('vas-nav--open') ? closeNav() : openNav();
-            });
-
-            // Resilient Click-Outside handler
-            document.addEventListener('click', function(e){
-                if(nav.classList.contains('vas-nav--open')) {
-                    var clickInsideNav = nav.contains(e.target);
-                    var clickInsideToggle = toggle.contains(e.target);
-                    if(!clickInsideNav && !clickInsideToggle) {
-                        closeNav();
-                    }
-                }
-            });
-
-            // Mobile dropdown accordion (tap to expand / collapse)
-            var items = nav.querySelectorAll('.vas-nav-item');
-            items.forEach(function(item){
-                var link = item.querySelector('.vas-nav-link');
-                var dropdown = item.querySelector('.vas-dropdown');
-                if(!link || !dropdown) return;
-                
-                link.addEventListener('click', function(e){
-                    if(window.innerWidth > 768) return;
-                    e.preventDefault();
-                    
-                    var isOpen = item.classList.contains('vas-open');
-                    
-                    // close all siblings
-                    items.forEach(function(i){ i.classList.remove('vas-open'); });
-                    
-                    if(!isOpen) {
-                        item.classList.add('vas-open');
-                    } else {
-                        item.classList.remove('vas-open');
-                    }
-                });
-            });
-        }
-
-        // Initialize safely depending on current page loaded state
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initNav);
-        } else {
-            initNav();
-        }
-    })();
-    </script>
-
-    <?php
-    return ob_get_clean();
-});
-
-// Live cart badge update on AJAX add-to-cart
-add_filter('woocommerce_add_to_cart_fragments', function ($fragments) {
-    $cart_count = 0;
-    if ( function_exists('WC') && WC()->cart ) {
-        $cart_count = WC()->cart->get_cart_contents_count();
-    }
-    $fragments['.vas-cart-badge'] = '<span class="vas-cart-badge">' . esc_html( $cart_count ) . '</span>';
-    return $fragments;
-});
+// Live cart badge update after AJAX add-to-cart
+add_filter(
+	'woocommerce_add_to_cart_fragments',
+	function ( $fragments ) {
+		$cart_count                 = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
+		$fragments['.vas-cart-badge'] = '<span class="vas-cart-badge">' . esc_html( $cart_count ) . '</span>';
+		return $fragments;
+	}
+);

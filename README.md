@@ -10,6 +10,8 @@ valence/
 │   └── sections/
 │       ├── _template.php        ← copy this to start a new section
 │       └── home-hero.php …      ← one file per section, named area-section
+│   └── assets/                  ← shared design system (valence.css, valence.js) and web-ready images
+├── design-source/               ← original artwork (logo, hero photo); not uploaded, export web copies into assets/images
 ├── PAGES.md                     ← which page shows which section, cleanup list
 ├── zip.sh                       ← builds valence-sections.zip for upload
 └── README.md

@@ -13,6 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'VALENCE_SECTIONS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VALENCE_SECTIONS_URL', plugin_dir_url( __FILE__ ) );
 
+// Brand logo (white, horizontal, 600x153). Original artwork: design-source/logo-white.png in the repo.
+define( 'VALENCE_LOGO_URL', VALENCE_SECTIONS_URL . 'assets/images/logo-white.png' );
+
 /**
  * Shared design system: fonts, assets/valence.css and assets/valence.js on every page.
  * The file's modified time is the version, so browsers pick up edits straight away.
@@ -20,7 +23,7 @@ define( 'VALENCE_SECTIONS_URL', plugin_dir_url( __FILE__ ) );
 function valence_sections_enqueue_assets() {
 	wp_enqueue_style(
 		'valence-fonts',
-		'https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap',
 		array(),
 		null
 	);
