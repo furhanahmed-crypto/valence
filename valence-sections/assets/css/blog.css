@@ -1,0 +1,81 @@
+/* BLOG – Blog page and articles (sections/blog.php). Banner: components/page-banner.php;
+   closing band: .vx-closing (valence.css). Article column: assets/css/article.css */
+
+/* Article cards */
+.vx-blog-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: clamp(16px, 2.4vw, 28px);
+}
+.vx .vx-blog-card {
+	display: flex;
+	flex-direction: column;
+	padding: 30px 28px 26px;
+	border: 1px solid var(--vx-line);
+	border-radius: 18px;
+	background: #fff;
+	color: var(--vx-text);
+	transition: transform 0.4s var(--vx-ease), box-shadow 0.4s var(--vx-ease), border-color 0.4s var(--vx-ease);
+}
+.vx .vx-blog-card:hover {
+	transform: translateY(-6px);
+	border-color: rgba(201, 162, 90, 0.6);
+	box-shadow: 0 30px 60px -30px rgba(23, 23, 26, 0.35);
+	color: var(--vx-text);
+}
+.vx-blog-card__meta {
+	margin-bottom: 18px;
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--vx-gold);
+}
+.vx .vx-blog-card__title {
+	margin: 0 0 12px;
+	font-size: 1.4rem;
+	line-height: 1.25;
+	color: var(--vx-text);
+}
+.vx-blog-card__text {
+	flex: 1;
+	margin: 0 0 24px;
+	font-size: 0.9rem;
+	line-height: 1.75;
+	color: var(--vx-muted);
+}
+.vx-blog-card__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding-top: 18px;
+	border-top: 1px solid var(--vx-line);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--vx-muted);
+	transition: color 0.3s var(--vx-ease);
+}
+.vx-blog-card__action svg {
+	width: 15px;
+	height: 15px;
+	transition: transform 0.3s var(--vx-ease);
+}
+.vx-blog-card:hover .vx-blog-card__action {
+	color: var(--vx-gold);
+}
+.vx-blog-card:hover .vx-blog-card__action svg {
+	transform: translateX(4px);
+}
+
+@media (max-width: 1000px) {
+	.vx-blog-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 640px) {
+	.vx-blog-grid {
+		grid-template-columns: 1fr;
+	}
+}

@@ -77,6 +77,34 @@ body[class] :is(h1, h2, h3, h4, h5, h6) {
 	font-weight: 400;
 }
 
+/* Hello Elementor's reset paints every link and every <button> pink (#c36) and fills buttons pink on
+   hover and focus. Replace it site-wide with our tokens: ink links with a gold hover; plain buttons get an
+   ink outline and fill with surface-1 (the dark button look) on hover. Same selectors as the theme, loaded
+   later, so any button or link with its own class still wins. */
+a {
+	color: var(--vx-text);
+}
+a:hover,
+a:active {
+	color: var(--vx-gold);
+}
+[type=button],
+[type=submit],
+button {
+	border-color: var(--vx-line);
+	color: var(--vx-text);
+}
+[type=button]:hover,
+[type=button]:focus,
+[type=submit]:hover,
+[type=submit]:focus,
+button:hover,
+button:focus {
+	border-color: var(--vx-surface-1);
+	background-color: var(--vx-surface-1);
+	color: #fff;
+}
+
 /* Remove Elementor's container padding around full-width sections, so they sit edge to edge */
 .e-con:has(.vx-bleed),
 .e-con:has(.vx-bleed) > .e-con-inner {
@@ -425,4 +453,83 @@ body[class] :is(h1, h2, h3, h4, h5, h6) {
 		animation: none !important;
 		transition: none !important;
 	}
+}
+
+/* Closing band: centred statement and actions on surface-2, right above the black footer
+   (About Us philosophy, Services). Title is a <h2> or a <blockquote>. */
+.vx-closing__inner {
+	max-width: 900px;
+	text-align: center;
+}
+.vx-closing .vx-eyebrow::after {
+	content: '';
+	width: 28px;
+	height: 1px;
+	background: currentColor;
+}
+.vx .vx-closing__title {
+	margin: 0 0 40px;
+	padding: 0;
+	border: 0;
+	font-family: var(--vx-font-display);
+	font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+	font-weight: 400;
+	line-height: 1.35;
+	font-style: normal;
+	color: #fff;
+}
+.vx-closing__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px;
+}
+@media (max-width: 560px) {
+	.vx-closing__actions .vx-btn {
+		width: 100%;
+	}
+}
+
+/* Form field: label above an input, select or textarea (custom bat builder, contact form).
+   Add .vx-field--wide to span a full form row and .is-invalid to flag it. */
+.vx-field {
+	grid-column: span 3;
+}
+.vx-field--third {
+	grid-column: span 2;
+}
+.vx-field--wide {
+	grid-column: 1 / -1;
+}
+.vx-field[hidden] {
+	display: none;
+}
+.vx-field span {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--vx-muted);
+}
+.vx .vx-field :is(input, select, textarea) {
+	width: 100%;
+	min-height: 50px;
+	padding: 12px 16px;
+	border: 1px solid var(--vx-line);
+	border-radius: var(--vx-radius-sm);
+	background: #fff;
+	font: inherit;
+	font-size: 0.95rem;
+	color: var(--vx-text);
+}
+.vx .vx-field :is(input, select, textarea):focus {
+	outline: 2px solid var(--vx-gold);
+	outline-offset: 1px;
+	border-color: transparent;
+}
+.vx .vx-field.is-invalid :is(input, select, textarea) {
+	border-color: #b3412e;
+	box-shadow: 0 0 0 3px rgba(179, 65, 46, 0.12);
 }

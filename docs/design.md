@@ -47,13 +47,24 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 
 | Class / component | What |
 |---|---|
-| **Page banner** `valence_page_banner()` | **Standard opening for every inner page.** Dark band with a soft gold glow: eyebrow, the page's `<h1>`, an italic one-line lead, optional stats row. First used on About Us. |
+| **Page banner** `valence_page_banner()` | **Standard opening for every inner page.** Dark band with a soft gold glow: eyebrow, the page's `<h1>` (smaller than the home hero), an italic one-line lead, optional stats row. Used on About, Services, service pages, Cart, Checkout. The product page opens with its gallery instead. |
 | `.vx-stats` | Row of value-over-label stats with thin dividers (hero, page banner) |
 | `.vx-mat` | Photo in a white "print mat": 12px white border, thin outline, soft lift, caption with a gold dot |
 | `.vx-link` | Text link in caps with a gold underline |
 | **Floating icons** `valence_floats()` | Faint bat, ball and wicket outlines drifting behind a section (desktop only); ink on light, gold on dark |
+| **Bat card** `valence_bat_card( $product )` in a `.vx-bat-grid` | Product card: cutout, grade chip, name, price (Shop by grade, You may also like) |
+| `.vx-choice` (custom bat builder) | A radio button styled as a card: title, text, price, gold tick when chosen |
+| **Article page** `valence_article( $page )` | Banner + one readable `.vx-prose` column (720px, `<h2>` titles, lists, tables) + optional closing band. Guide, legal, SEO landing, Our Story; the blog uses `.vx-prose` too |
+| `valence_closing( $cta )` | The `.vx-closing` band with two links (article pages, blog) |
+| `.vx-field` | Form field: label above input/select/textarea; `--wide` spans the row, `.is-invalid` flags it (builder, contact) |
+| `.vx-closing` | Centred closing band on surface-2 right above the footer: eyebrow, `__title` (h2 or quote), `__actions` |
 
 ## Buttons (elevated 3D, ported from eatrrite)
+
+**No pink, ever.** The Hello Elementor theme's reset colours every link and every `<button>` `#c36`
+(pink) and fills buttons pink on hover and focus. `valence.css` overrides it site-wide: links are ink
+with a gold hover; a plain button has an ink outline and fills with `surface-1` on hover/focus. Any
+button we style uses the `.vx-btn` variants below.
 
 Base `.vx-btn` (pill, caps, lifts 1px on hover, presses on click) plus one variant:
 

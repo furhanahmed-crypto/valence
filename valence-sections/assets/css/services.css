@@ -1,0 +1,266 @@
+/* SERVICES – Services page and service pages (sections/services.php).
+   The banner is components/page-banner.php; the closing band is .vx-closing (valence.css). */
+
+/* Service cards: Services page grid and "More services" row */
+.vx-services__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: clamp(16px, 2.4vw, 28px);
+}
+.vx-services--more .vx-services__grid {
+	grid-template-columns: repeat(2, 1fr);
+}
+.vx .vx-service-card {
+	display: flex;
+	flex-direction: column;
+	padding: 32px 30px 28px;
+	border-radius: 18px;
+	background: #fff;
+	border: 1px solid var(--vx-line);
+	color: var(--vx-text);
+	transition: transform 0.4s var(--vx-ease), box-shadow 0.4s var(--vx-ease), border-color 0.4s var(--vx-ease);
+}
+.vx .vx-service-card:hover {
+	transform: translateY(-6px);
+	border-color: rgba(201, 162, 90, 0.6);
+	box-shadow: 0 30px 60px -30px rgba(23, 23, 26, 0.35);
+	color: var(--vx-text);
+}
+.vx-service-card__num {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	margin-bottom: 26px;
+	border-radius: 50%;
+	background: var(--vx-surface-1);
+	color: var(--vx-gold);
+	font-family: var(--vx-font-display);
+	font-size: 1.05rem;
+}
+.vx .vx-service-card__title {
+	margin: 0 0 10px;
+	font-size: 1.45rem;
+	line-height: 1.2;
+	color: var(--vx-text);
+}
+.vx-service-card__text {
+	flex: 1;
+	margin: 0 0 26px;
+	font-size: 0.92rem;
+	line-height: 1.75;
+	color: var(--vx-muted);
+}
+.vx-service-card__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 18px;
+	border-top: 1px solid var(--vx-line);
+}
+.vx-service-card__price {
+	font-size: 0.8rem;
+	color: var(--vx-muted);
+}
+.vx-service-card__price strong {
+	font-family: var(--vx-font-display);
+	font-size: 1.15rem;
+	font-weight: 400;
+	color: var(--vx-text);
+}
+.vx-service-card__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--vx-muted);
+	transition: color 0.3s var(--vx-ease);
+}
+.vx-service-card__action svg {
+	width: 15px;
+	height: 15px;
+	transition: transform 0.3s var(--vx-ease);
+}
+.vx-service-card:hover .vx-service-card__action {
+	color: var(--vx-gold);
+}
+.vx-service-card:hover .vx-service-card__action svg {
+	transform: translateX(4px);
+}
+
+/* Service page: intro and process steps beside the pricing card */
+.vx-service {
+	background: #fff;
+}
+.vx-service__inner {
+	display: grid;
+	grid-template-columns: 1.15fr 0.85fr;
+	gap: clamp(40px, 6vw, 88px);
+	align-items: start;
+}
+.vx-service .vx-h2 {
+	margin-bottom: 20px;
+}
+.vx-service__intro {
+	margin: 0 0 40px;
+	font-size: 1rem;
+	line-height: 1.85;
+	color: var(--vx-muted);
+	max-width: 620px;
+}
+.vx-service__steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 14px;
+}
+.vx-service__steps li {
+	position: relative;
+	display: grid;
+	grid-template-columns: 52px 1fr;
+	gap: 22px;
+	padding: 26px 28px;
+	border-radius: 18px;
+	background: var(--vx-paper);
+	border: 1px solid var(--vx-line);
+}
+/* Line joining each step's number to the next */
+.vx-service__steps li:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	left: 54px;
+	top: 78px;
+	bottom: -40px;
+	width: 1px;
+	background: linear-gradient(180deg, var(--vx-gold), var(--vx-line));
+}
+.vx-service__step-num {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: var(--vx-surface-1);
+	color: var(--vx-gold);
+	font-family: var(--vx-font-display);
+	font-size: 1.05rem;
+}
+.vx .vx-service__steps h3 {
+	margin: 4px 0 8px;
+	font-size: 1.3rem;
+	color: var(--vx-text);
+}
+.vx-service__steps p {
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1.75;
+	color: var(--vx-muted);
+}
+
+/* Pricing card: stays in view beside the steps on desktop */
+.vx-price-card {
+	position: sticky;
+	top: 120px;
+	padding: 34px 32px 32px;
+	border-radius: 22px;
+	background: var(--vx-ivory);
+	border: 1px solid var(--vx-line);
+	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.3);
+}
+.vx .vx-price-card__group {
+	margin: 22px 0 6px;
+	font-size: 1.15rem;
+	color: var(--vx-text);
+}
+.vx-price-card__rows {
+	margin: 0;
+}
+.vx-price-card__rows > div {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 13px 0;
+	border-bottom: 1px solid var(--vx-line);
+}
+.vx-price-card__rows dt {
+	font-size: 0.9rem;
+	color: var(--vx-text);
+}
+.vx-price-card__rows dd {
+	margin: 0;
+	font-family: var(--vx-font-display);
+	font-size: 1.1rem;
+	white-space: nowrap;
+	color: var(--vx-text);
+}
+.vx-price-card__details {
+	list-style: none;
+	margin: 22px 0 28px;
+	padding: 0;
+	display: grid;
+	gap: 10px;
+}
+.vx-price-card__details li {
+	display: flex;
+	gap: 10px;
+	font-size: 0.86rem;
+	line-height: 1.6;
+	color: var(--vx-muted);
+}
+.vx-price-card__details svg {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin-top: 2px;
+	color: var(--vx-gold);
+}
+.vx-price-card__details strong {
+	font-weight: 600;
+	color: var(--vx-text);
+}
+.vx-price-card__actions {
+	display: grid;
+	gap: 12px;
+}
+.vx-price-card__actions .vx-btn {
+	width: 100%;
+}
+
+@media (max-width: 1000px) {
+	.vx-services__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 900px) {
+	.vx-service__inner {
+		grid-template-columns: 1fr;
+	}
+	.vx-price-card {
+		position: static;
+	}
+}
+@media (max-width: 640px) {
+	.vx-services__grid,
+	.vx-services--more .vx-services__grid {
+		grid-template-columns: 1fr;
+	}
+	.vx-service__steps li {
+		grid-template-columns: 1fr;
+		gap: 16px;
+		padding: 24px 22px;
+	}
+	.vx-service__steps li:not(:last-child)::after {
+		display: none;
+	}
+	.vx-price-card {
+		padding: 28px 22px 24px;
+	}
+}

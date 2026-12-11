@@ -1,0 +1,307 @@
+/* SHOP – Custom Bat Builder (sections/shop-custom-bat-builder.php): steps beside a live
+   build summary. Choices are real radio buttons styled as cards. */
+
+.vx-builder {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 360px;
+	gap: clamp(28px, 4vw, 56px);
+	align-items: start;
+}
+
+/* Step */
+.vx-builder__step {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+	animation: vx-step-in 0.45s var(--vx-ease);
+}
+@keyframes vx-step-in {
+	from { opacity: 0; translate: 0 14px; }
+}
+.vx-builder__head {
+	display: block;
+	padding: 0;
+}
+.vx-builder__head .vx-eyebrow {
+	margin-bottom: 14px;
+}
+.vx-builder__title {
+	display: block;
+	font-family: var(--vx-font-display);
+	font-size: clamp(1.7rem, 3vw, 2.5rem);
+	line-height: 1.12;
+	color: var(--vx-text);
+}
+.vx-builder__desc {
+	max-width: 560px;
+	margin: 12px 0 32px;
+	font-size: 0.98rem;
+	line-height: 1.75;
+	color: var(--vx-muted);
+}
+.vx-builder__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+}
+.vx-builder__grid--2 {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+/* Choice card */
+.vx-choice {
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+.vx-choice input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.vx-choice__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	height: 100%;
+	padding: 24px 22px 22px;
+	border: 1px solid var(--vx-line);
+	border-radius: 18px;
+	background: #fff;
+	transition: transform 0.3s var(--vx-ease), border-color 0.3s, box-shadow 0.3s;
+}
+.vx-choice:hover .vx-choice__card {
+	transform: translateY(-3px);
+	box-shadow: 0 24px 48px -30px rgba(23, 23, 26, 0.35);
+}
+.vx-choice input:checked + .vx-choice__card {
+	border-color: var(--vx-gold);
+	box-shadow: inset 0 0 0 1px var(--vx-gold), 0 24px 48px -30px rgba(23, 23, 26, 0.35);
+}
+.vx-choice input:focus-visible + .vx-choice__card {
+	outline: 2px solid var(--vx-gold);
+	outline-offset: 3px;
+}
+.vx-choice__title {
+	padding-right: 30px;
+	font-family: var(--vx-font-display);
+	font-size: 1.2rem;
+	line-height: 1.25;
+	color: var(--vx-text);
+}
+.vx-choice__text {
+	flex: 1;
+	font-size: 0.86rem;
+	line-height: 1.65;
+	color: var(--vx-muted);
+}
+.vx-choice__price {
+	padding-top: 12px;
+	border-top: 1px solid var(--vx-line);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--vx-text);
+}
+.vx-choice__tick {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border: 1px solid var(--vx-line);
+	border-radius: 50%;
+	color: transparent;
+	transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.vx-choice__tick svg {
+	width: 15px;
+	height: 15px;
+}
+.vx-choice input:checked + .vx-choice__card .vx-choice__tick {
+	background: var(--vx-surface-1);
+	border-color: var(--vx-surface-1);
+	color: var(--vx-gold);
+}
+.vx .vx-choice__img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+	margin-bottom: 8px;
+	border-radius: 12px;
+}
+
+/* Model cards: the bat cutout on paper */
+.vx-choice--model .vx-choice__card {
+	padding-top: 14px;
+}
+.vx-choice__media {
+	display: block;
+	margin-bottom: 8px;
+	border-radius: 12px;
+	background: var(--vx-paper);
+}
+.vx .vx-choice__media img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 4.4;
+	object-fit: contain;
+	padding: 8%;
+}
+.vx-choice__grade {
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--vx-gold);
+}
+.vx-choice--model .vx-choice__price {
+	font-family: var(--vx-font-display);
+	font-size: 1.1rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Details step */
+.vx-builder__fields {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 16px;
+}
+/* Back / next / pay */
+.vx-builder__nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 36px;
+	padding-top: 28px;
+	border-top: 1px solid var(--vx-line);
+}
+.vx-builder__nav [data-next],
+.vx-builder__nav [data-pay] {
+	margin-left: auto;
+}
+.vx-builder__nav .vx-btn[hidden] {
+	display: none;
+}
+.vx-builder__status {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: 0.86rem;
+	text-align: right;
+	color: var(--vx-muted);
+}
+
+/* Build summary */
+.vx-build-summary {
+	position: sticky;
+	top: 110px;
+	padding: 30px 28px;
+	border-radius: 22px;
+	background: var(--vx-surface-1);
+	color: #fff;
+	box-shadow: 0 40px 80px -40px rgba(23, 23, 26, 0.5);
+}
+.vx-build-summary__bar {
+	height: 3px;
+	margin: 4px 0 22px;
+	border-radius: 3px;
+	background: var(--vx-line-on-dark);
+	overflow: hidden;
+}
+.vx-build-summary__bar span {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: var(--vx-gold);
+	transition: width 0.5s var(--vx-ease);
+}
+.vx-build-summary__empty {
+	margin: 0 0 18px;
+	font-size: 0.88rem;
+	font-style: italic;
+	color: var(--vx-muted-on-dark);
+}
+.vx-build-summary__rows {
+	margin: 0;
+}
+.vx-build-summary__rows div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--vx-line-on-dark);
+	font-size: 0.82rem;
+}
+.vx-build-summary__rows dt {
+	color: var(--vx-muted-on-dark);
+}
+.vx-build-summary__rows dd {
+	margin: 0;
+	text-align: right;
+	color: #fff;
+}
+.vx-build-summary__total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	margin-top: 18px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--vx-muted-on-dark);
+}
+.vx-build-summary__total strong {
+	font-family: var(--vx-font-display);
+	font-size: 1.9rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	color: var(--vx-gold);
+}
+.vx-build-summary__note {
+	margin: 10px 0 0;
+	font-size: 0.74rem;
+	color: var(--vx-muted-on-dark);
+}
+
+@media (max-width: 1000px) {
+	.vx-builder {
+		grid-template-columns: 1fr;
+	}
+	/* Summary follows the steps on tablets and phones */
+	.vx-build-summary {
+		position: static;
+	}
+	.vx-builder__grid--models {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 640px) {
+	.vx-builder__grid,
+	.vx-builder__grid--2 {
+		grid-template-columns: 1fr;
+	}
+	.vx-builder__grid--models {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 10px;
+	}
+	.vx-choice--model .vx-choice__card {
+		padding: 10px 12px 14px;
+	}
+	.vx-field,
+	.vx-field--third {
+		grid-column: 1 / -1;
+	}
+	.vx-builder__nav .vx-btn {
+		flex: 1;
+	}
+}

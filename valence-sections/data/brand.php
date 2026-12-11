@@ -24,6 +24,7 @@ return array(
 		'display' => '+91 98494 76365',
 		'link'    => 'tel:+919849476365',
 	),
+	'whatsapp'    => 'https://wa.me/919849476365',
 	'email'       => 'ananthvss@gmail.com',
 	'address'     => array(
 		'1st Floor, TreeInn, Plot 1274',

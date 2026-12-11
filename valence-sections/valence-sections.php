@@ -24,7 +24,12 @@ function valence_data( $name ) {
 	static $cache = array();
 	if ( ! isset( $cache[ $name ] ) ) {
 		$file           = VALENCE_SECTIONS_DIR . "data/{$name}.php";
-		$cache[ $name ] = is_readable( $file ) ? require $file : array();
+		$cache[ $name ] = array();
+		try {
+			$cache[ $name ] = is_readable( $file ) ? require $file : array();
+		} catch ( \Throwable $error ) {
+			error_log( "Valence Sections: data/{$name}.php failed (" . $error->getMessage() . ' on line ' . $error->getLine() . ').' );
+		}
 	}
 	return $cache[ $name ];
 }
@@ -51,6 +56,12 @@ function valence_icon( $name, $class = '' ) {
 		'arrow'        => 'M5 12h14M13 6l6 6-6 6',
 		'chevron'      => 'M9 6l6 6-6 6',
 		'chevron-down' => 'M6 9l6 6 6-6',
+		'check'        => 'M5 12.5l4.5 4.5L19 7.5',
+		'plus'         => 'M12 5v14M5 12h14',
+		'minus'        => 'M5 12h14',
+		'close'        => 'M6 6l12 12M18 6L6 18',
+		'zoom'         => 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20M10.5 8v5M8 10.5h5',
+		'chat'         => 'M4 19.5l1.3-3.9A7.5 7.5 0 1 1 8.4 18.7L4 19.5z',
 	);
 	$class_attr = $class ? ' class="' . esc_attr( $class ) . '"' : '';
 	return '<svg' . $class_attr . ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="' . $paths[ $name ] . '"/></svg>';
@@ -130,7 +141,12 @@ add_action( 'wp_head', 'valence_sections_motion_flag', 1 );
  * @param string $file Absolute path to the section file.
  */
 function valence_sections_load_file( $file ) {
-	require_once $file;
+	try {
+		require_once $file;
+	} catch ( \Throwable $error ) {
+		// A broken file (e.g. a typo after an edit) is skipped and logged instead of taking the site down
+		error_log( 'Valence Sections: skipped ' . basename( $file ) . ' (' . $error->getMessage() . ' on line ' . $error->getLine() . ').' );
+	}
 }
 
 /**

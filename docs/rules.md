@@ -50,6 +50,10 @@ and [design.md](design.md) first.
 - Every file starts with the doc header (Section, Shortcode, Used on, Content, Styles, From) and the
   `ABSPATH` guard.
 - Functions under 50 lines, early returns, descriptive names, named constants for magic numbers.
+- **Never trust a price from the browser.** Anything that sets a cart price (the custom bat builder) works it
+  out on the server from the data file and checks every submitted value against it.
+- Front-end AJAX uses WooCommerce's endpoint (`add_action( 'wc_ajax_<name>', … )`, URL from
+  `WC_AJAX::get_endpoint( '<name>' )`), not `admin-ajax.php`. Check a nonce; reply with `wp_send_json_*`.
 - Run `php -l` on changed files and keep the PHP error log empty
   (`~/Local Sites/valence/logs/php/error.log`).
 

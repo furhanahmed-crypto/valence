@@ -1,4 +1,4 @@
-/* ABOUT – About Us: story, journey, philosophy (the banner is components/page-banner.php) */
+/* ABOUT – About Us: story and journey (banner: components/page-banner.php; philosophy band: .vx-closing in valence.css) */
 
 /* Story: text beside the workshop photo */
 .vx-about-story__inner {
@@ -75,34 +75,6 @@
 	color: var(--vx-muted);
 }
 
-/* Philosophy: closing statement on surface-2 (it sits on the black footer) */
-.vx-about-philosophy__inner {
-	max-width: 900px;
-	text-align: center;
-}
-.vx-about-philosophy .vx-eyebrow::after {
-	content: '';
-	width: 28px;
-	height: 1px;
-	background: currentColor;
-}
-.vx .vx-about-philosophy__quote {
-	margin: 0 0 40px;
-	padding: 0;
-	border: 0;
-	font-family: var(--vx-font-display);
-	font-size: clamp(1.5rem, 2.8vw, 2.3rem);
-	line-height: 1.35;
-	font-style: normal;
-	color: #fff;
-}
-.vx-about-philosophy__actions {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 14px;
-}
-
 @media (max-width: 900px) {
 	.vx-about-story__inner {
 		grid-template-columns: 1fr;
@@ -115,10 +87,5 @@
 	}
 	.vx-about-journey__steps li:not(:last-child)::after {
 		display: none;
-	}
-}
-@media (max-width: 560px) {
-	.vx-about-philosophy__actions .vx-btn {
-		width: 100%;
 	}
 }

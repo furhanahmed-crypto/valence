@@ -68,12 +68,12 @@ function premium_bat_about_us_shortcode() {
 		</div>
 	</section>
 
-	<section class="vx vx-bleed vx-section vx-section--dark vx-section--dark-2 vx-about-philosophy">
+	<section class="vx vx-bleed vx-section vx-section--dark vx-section--dark-2 vx-closing">
 		<?php echo valence_floats( 'about-philosophy' ); // phpcs:ignore ?>
-		<div class="vx-container vx-about-philosophy__inner" data-reveal-stagger>
+		<div class="vx-container vx-closing__inner" data-reveal-stagger>
 			<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $philosophy['eyebrow'] ); ?></p>
-			<blockquote class="vx-about-philosophy__quote" data-reveal-text="words"><?php echo esc_html( $philosophy['quote'] ); ?></blockquote>
-			<div class="vx-about-philosophy__actions" data-reveal>
+			<blockquote class="vx-closing__title" data-reveal-text="words"><?php echo esc_html( $philosophy['quote'] ); ?></blockquote>
+			<div class="vx-closing__actions" data-reveal>
 				<a href="<?php echo esc_url( $philosophy['primary_action'][1] ); ?>" class="vx-btn vx-btn--gold"><?php echo esc_html( $philosophy['primary_action'][0] ); ?> <?php echo valence_icon( 'arrow' ); // phpcs:ignore ?></a>
 				<a href="<?php echo esc_url( $philosophy['secondary_action'][1] ); ?>" class="vx-btn vx-btn--ghost-light"><?php echo esc_html( $philosophy['secondary_action'][0] ); ?></a>
 			</div>

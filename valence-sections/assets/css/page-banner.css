@@ -1,16 +1,21 @@
 /* COMPONENT – Page banner (components/page-banner.php): dark band with a soft gold glow
-   that opens every inner page and holds its <h1>. */
+   that opens every inner page and holds its <h1>. A touch shorter and smaller than the home hero. */
 .vx-page-banner {
 	background:
 		radial-gradient(55% 80% at 90% 0%, rgba(201, 162, 90, 0.16), transparent 70%),
 		var(--vx-surface-1);
-	padding-block: clamp(64px, 8vw, 112px);
+	padding-block: clamp(48px, 6vw, 84px);
 }
 .vx-page-banner .vx-h1 {
 	max-width: 760px;
-	margin-bottom: 18px;
+	margin-bottom: 14px;
+	font-size: clamp(2.1rem, 4.6vw, 3.7rem);
+	line-height: 1.06;
 }
 .vx-page-banner__lead {
-	margin-bottom: 44px;
+	margin-bottom: 36px;
 	font-style: italic;
+}
+.vx-page-banner__lead:last-child {
+	margin-bottom: 0;
 }

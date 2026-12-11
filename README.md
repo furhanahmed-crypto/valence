@@ -11,8 +11,9 @@ http://valence.local, then upload the plugin zip to live by hand. No CI/CD.
 | [docs/architecture.md](docs/architecture.md) | How the site is built, folder layout, loading order, local setup, deploying |
 | [docs/design.md](docs/design.md) | Colours, surfaces, type, layout, buttons, shared pieces, motion |
 | [docs/rules.md](docs/rules.md) | Rules for every change (structure, styling, motion, PHP, live site, git) |
-| [docs/tasks.md](docs/tasks.md) | What's done, what's next, go-live steps |
-| [docs/pages.md](docs/pages.md) | Which page shows which section, cleanup log, live checklist |
+| [docs/go-live.md](docs/go-live.md) | **Putting the site live**: owner decisions, step-by-step runbook, checks, undo |
+| [docs/tasks.md](docs/tasks.md) | What's done, what's next |
+| [docs/pages.md](docs/pages.md) | Which page shows which section, page titles, cleanup log |
 
 ## Quick start
 
@@ -20,4 +21,4 @@ http://valence.local, then upload the plugin zip to live by hand. No CI/CD.
 ./zip.sh
 ```
 
-Builds `valence-sections.zip` for upload (see [docs/architecture.md](docs/architecture.md#deploying-manual-no-ci)).
+Builds `valence-sections.zip` for upload. First time live: follow [docs/go-live.md](docs/go-live.md).

@@ -11,40 +11,37 @@
 - [x] Redesigned: header, footer, Home (hero, the craft, shop by grade, happy customers, reviews), About Us
 - [x] Shared page banner component; reusable reveal animations (no library)
 - [x] Floating cricket icons; transparent bat cutouts in product cards; reviews autoplay (3 s)
+- [x] Redesigned: Services + 3 service pages (one data file), product page, cart and checkout (block styling)
+- [x] Shared bat card component; shared closing band (`.vx-closing`); slimmer page banner
+- [x] Redesigned: Custom Bat Builder (server-side pricing), Blog (articles in `data/blog.php`), My Account (banner + design tokens)
+- [x] Redesigned: Contact Us (page + site-wide booking popup), Beginners Guide, legal pages, 4 SEO landing pages, Our Story (shared article component), All Products and English Willow Bats (banner + bat cards)
+- [x] Theme pink (#c36) removed site-wide; plugin skips a broken file instead of crashing
 - [x] Docs: architecture, design, rules, tasks, pages
 
 ## In progress
 
-- [ ] Home reels section: code and homepage placement done; needs the 4 remaining reel videos in
-      `assets/videos/reels/` (named by reel code, see data/home-reels.php)
+- [ ] Home reels section: code and homepage placement done; needs the 3 remaining reel videos in
+      `assets/videos/reels/` (named by reel code, see data/home-reels.php). The 5 source reels, in order:
+      1. https://www.instagram.com/reel/DfuMjUTTMXs/ (done)
+      2. https://www.instagram.com/reel/DgKcSrmTTRL/ (done)
+      3. https://www.instagram.com/reel/DgfYfpjT0i-/
+      4. https://www.instagram.com/reel/Df7NMyJTVCI/
+      5. https://www.instagram.com/reel/DfSMSOAzThm/
 
-## Next: redesign remaining pages
+## Next
 
-Follow [rules.md](rules.md): page banner, data file, per-section CSS, reveal attributes.
-
-- [ ] Services (`services-overview`) and the three service pages (bat repair, handle replacement, weight balancing)
-- [ ] English Willow Bats page (#164): page banner above the shop-by-grade grid
-- [ ] Custom Bat Builder (`shop-custom-bat-builder`, large: split into logical sections)
-- [ ] Product page (`shop-product-page`, large: split into logical sections)
-- [ ] Contact Us (`contact-form`)
-- [ ] Beginners Bat Guide (`guide-beginners-bat`)
-- [ ] Blog (`blog-section`)
-- [ ] My Account (`account-page`, ~100 KB: split into logical sections)
-- [ ] Legal pages (privacy, terms, shipping and returns)
-- [ ] Hyderabad SEO landing pages (4 `seo-*` sections)
-- [ ] Cart styling (`shop-cart-styles`) to match the design system
-- [ ] Our Story (#83, not linked): decide keep (redesign) or trash
+- [ ] Go live: follow [go-live.md](go-live.md) (owner decisions first: legal email/domain, outgoing email)
+- [ ] Home reels: add the 3 remaining videos (links above)
+- [ ] Our Story (#83, not in the menu): link it from About Us, or trash it (About Us tells the same story)
 - [ ] Decide on possible duplicate pages listed in [pages.md](pages.md)
-
-## Go live (first time)
-
-- [ ] Fresh live backup (All-in-One WP Migration + UpdraftPlus)
-- [ ] `./zip.sh` → upload and activate the plugin ([architecture.md](architecture.md#deploying-manual-no-ci))
-- [ ] Work through the live checklist in [pages.md](pages.md)
-- [ ] Remove the 2 empty Elementor banner carousels above the homepage hero, if they show on live
-- [ ] Check every page on desktop and phone; check a test order flow without paying
+- [ ] My Account: move the remaining inline JS to `assets/js/` and split the tabs into smaller files
+- [ ] Elementor → Site Settings → Global Colors still has Elementor's defaults (blue, green); set them to the
+      brand tokens if any Elementor widget starts using them
 
 ## Known limitations
 
 - Reviews slider: on desktop the first and last review can't reach the middle, so they are never the "active" card.
-- Old (not yet redesigned) sections still carry their own inline styles and fonts.
+- Local only: Local's PHP-FPM aborts on every `admin-ajax.php` request (macOS fork safety, `SIGABRT` in
+  `logs/php/php-fpm.log`). New code uses WooCommerce's `?wc-ajax=` endpoints instead. The account wishlist still uses
+  admin-ajax, so it cannot be tested locally until this is fixed.
+- Cart and checkout are WooCommerce blocks: their CSS targets WooCommerce class names, so re-check them after a WooCommerce update.

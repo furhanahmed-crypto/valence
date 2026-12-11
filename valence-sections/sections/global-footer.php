@@ -7,7 +7,6 @@
  * From:      WPCode snippet #279 "Footer shortcode" (redesigned Dec 2026)
  *
  * Call-to-action band, link columns, workshop address and the legal bar.
- * Also prints the contact form ([valance_contact_form]) once per page, as before.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -95,12 +94,3 @@ function valence_custom_footer_shortcode() {
 }
 add_shortcode( 'valence_footer', 'valence_custom_footer_shortcode' );
 
-// Print the contact form once on every page (opened from buttons around the site).
-add_action(
-	'wp_footer',
-	function () {
-		if ( shortcode_exists( 'valance_contact_form' ) ) {
-			echo do_shortcode( '[valance_contact_form]' );
-		}
-	}
-);

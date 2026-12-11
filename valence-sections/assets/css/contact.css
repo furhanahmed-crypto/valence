@@ -1,0 +1,138 @@
+/* CONTACT – Contact Us page and the booking popup (sections/contact.php).
+   Fields: .vx-field (valence.css). */
+
+/* Page: details beside the form */
+.vx-contact__inner {
+	display: grid;
+	grid-template-columns: 0.9fr 1.1fr;
+	gap: clamp(36px, 6vw, 88px);
+	align-items: start;
+}
+.vx-contact .vx-h2 {
+	margin-bottom: 16px;
+}
+.vx-contact__text {
+	max-width: 460px;
+	margin: 0 0 32px;
+	line-height: 1.8;
+	color: var(--vx-muted);
+}
+.vx-contact__details {
+	margin: 0;
+	border-top: 1px solid var(--vx-line);
+}
+.vx-contact__details > div {
+	padding: 18px 0;
+	border-bottom: 1px solid var(--vx-line);
+}
+.vx-contact__details dt {
+	margin-bottom: 6px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--vx-gold);
+}
+.vx-contact__details dd {
+	margin: 0;
+	line-height: 1.7;
+	color: var(--vx-text);
+}
+.vx .vx-contact__details dd > a:not(.vx-link) {
+	color: var(--vx-text);
+	text-decoration: underline;
+	text-decoration-color: var(--vx-gold);
+	text-underline-offset: 3px;
+}
+.vx .vx-contact__details .vx-link {
+	margin-top: 10px;
+}
+.vx-contact__card {
+	padding: clamp(24px, 3.4vw, 40px);
+	border: 1px solid var(--vx-line);
+	border-radius: 22px;
+	background: #fff;
+	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.3);
+}
+
+/* The form (page and popup) */
+.vx-contact-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+.vx-contact-form .vx-field {
+	grid-column: auto;
+}
+.vx-contact-form .vx-field--wide {
+	grid-column: 1 / -1;
+}
+.vx .vx-contact-form__title {
+	grid-column: 1 / -1;
+	margin: 0 0 6px;
+	font-size: clamp(1.5rem, 2.4vw, 2rem);
+	line-height: 1.15;
+	color: var(--vx-text);
+}
+.vx-contact-form__trap {
+	position: absolute;
+	left: -9999px;
+}
+.vx-contact-form__foot {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-top: 6px;
+}
+.vx-contact-form__status {
+	margin: 0;
+	font-size: 0.88rem;
+	color: var(--vx-muted);
+}
+
+/* Booking popup */
+.vx-booking {
+	width: min(640px, calc(100vw - 32px));
+	max-height: calc(100vh - 32px);
+	padding: clamp(28px, 4vw, 44px);
+	border: 1px solid var(--vx-line);
+	border-radius: 22px;
+	background: #fff;
+	box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.5);
+}
+.vx-booking::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+	backdrop-filter: blur(3px);
+}
+.vx-booking[open] {
+	animation: vx-booking-in 0.35s var(--vx-ease);
+}
+@keyframes vx-booking-in {
+	from { opacity: 0; translate: 0 16px; }
+}
+.vx .vx-booking__close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	width: 42px;
+	min-height: 42px;
+}
+.vx-booking .vx-contact-form__title {
+	padding-right: 48px;
+}
+
+@media (max-width: 900px) {
+	.vx-contact__inner {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 560px) {
+	.vx-contact-form {
+		grid-template-columns: 1fr;
+	}
+	.vx-contact-form .vx-btn {
+		width: 100%;
+	}
+}

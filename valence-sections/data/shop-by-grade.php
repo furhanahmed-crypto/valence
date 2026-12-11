@@ -16,12 +16,15 @@ return array(
 	'all_bats_link' => array( 'All English willow bats', '/shop/bats/english-willow/' ), // homepage only
 	'count'         => 9,
 
-	// Transparent bat photos (studio background removed), named by product slug:
-	// assets/<cutouts>/<slug>.webp. A bat without one falls back to its WooCommerce image.
-	'cutouts'       => 'images/bats',
-
-	// Card labels
-	'card_brand'    => 'Valence',
-	'card_action'   => 'View bat',
-	'sale_label'    => 'Sale',
+	// English Willow Bats page only: banner above the grid (its title is the shortcode title)
+	'banner'        => array(
+		'eyebrow' => 'English willow bats',
+		'lead'    => 'Hand-picked English willow, shaped and pressed in Hyderabad.',
+		'stats'   => array(
+			array( '6 grades', 'Grade 5 to Player Edition' ),
+			array( 'England', 'Where every cleft is chosen' ),
+			array( 'Hyderabad', 'Where every bat is made' ),
+		),
+	),
+	'inner_heading' => 'Choose your grade',
 );

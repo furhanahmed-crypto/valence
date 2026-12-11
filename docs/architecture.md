@@ -28,7 +28,7 @@ valence-sections/
 ├── sections/<name>.php         one file per section: markup and logic only
 ├── data/<name>.php             that section's text, links and images (returns an array)
 ├── data/brand.php              brand manifest: name, logo, phone, email, address, socials
-├── components/<name>.php       shared building blocks: page-banner, floating-icons
+├── components/<name>.php       shared building blocks: page-banner, floating-icons, bat-card, article
 └── assets/
     ├── valence.css             design system: tokens, type, buttons, layout, shared pieces
     ├── motion.css / motion.js  reusable reveal animations
@@ -82,10 +82,9 @@ valence-sections/
 
 ## Deploying (manual, no CI)
 
-1. `./zip.sh` builds `valence-sections.zip`.
-2. Live WP Admin → Plugins → Add New → Upload Plugin → the zip → **Replace current with uploaded**.
-3. First upload only: activate the plugin, then deactivate the WPCode snippets (see [pages.md](pages.md)).
-4. Do any database steps from the live checklist in [pages.md](pages.md). Check the live pages.
+`./zip.sh` builds `valence-sections.zip`; upload it in WP Admin → Plugins. The full first-time
+runbook (snippets off, page tidy-up, checks, undo) is [go-live.md](go-live.md).
+Later updates: build the zip, upload, **Replace current with uploaded**, purge caches.
 
-Undo: reactivate the WPCode snippets, deactivate the plugin.
-**Never import the local database or a `.wpress` file into live**: it would erase new orders and customers.
+A section or data file with a PHP error is skipped and logged (`Valence Sections: skipped …`),
+never fatal. **Never import the local database or a `.wpress` file into live**: it would erase new orders and customers.

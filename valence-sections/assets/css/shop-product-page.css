@@ -1,0 +1,434 @@
+/* SHOP – Product Page (sections/shop-product-page.php): gallery and buy box, description with
+   "Ask a question", "You may also like" (bat cards), phone buy bar and the zoom viewer. */
+
+/* Gallery beside the buy box */
+.vx-product {
+	background: #fff;
+	padding-block: clamp(32px, 5vw, 72px) var(--vx-section-y);
+}
+.vx-product__inner {
+	display: grid;
+	grid-template-columns: 1.05fr 0.95fr;
+	gap: clamp(36px, 6vw, 88px);
+	align-items: start;
+}
+.vx-product__gallery {
+	position: sticky;
+	top: 110px;
+}
+.vx .vx-product__stage {
+	position: relative;
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 1px solid var(--vx-line);
+	border-radius: 22px;
+	background: #fff;
+	overflow: hidden;
+	cursor: zoom-in;
+	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.3);
+}
+.vx .vx-product__stage img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: contain;
+	transition: transform 0.6s var(--vx-ease);
+}
+.vx-product__stage:hover img {
+	transform: scale(1.03);
+}
+.vx-product__zoom {
+	position: absolute;
+	right: 16px;
+	bottom: 16px;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	background: var(--vx-surface-1);
+	color: var(--vx-gold);
+}
+.vx-product__zoom svg {
+	width: 20px;
+	height: 20px;
+}
+.vx-product__thumbs {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 12px;
+	margin-top: 14px;
+}
+.vx .vx-product__thumb {
+	padding: 0;
+	border: 1px solid var(--vx-line);
+	border-radius: 12px;
+	background: #fff;
+	overflow: hidden;
+	cursor: pointer;
+	opacity: 0.6;
+	transition: opacity 0.3s, border-color 0.3s;
+}
+.vx .vx-product__thumb:hover,
+.vx .vx-product__thumb.is-active {
+	opacity: 1;
+	border-color: var(--vx-gold);
+}
+.vx .vx-product__thumb img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+/* Buy box */
+.vx-product__crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 26px;
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--vx-muted);
+}
+.vx .vx-product__crumbs a {
+	color: var(--vx-muted);
+}
+.vx .vx-product__crumbs a:hover {
+	color: var(--vx-gold);
+}
+.vx .vx-product__title {
+	margin: 0 0 22px;
+	font-family: var(--vx-font-display);
+	font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+	line-height: 1.12;
+	color: var(--vx-text);
+	text-transform: none;
+}
+.vx-product__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 14px;
+}
+.vx-product__now {
+	font-family: var(--vx-font-display);
+	font-size: 2rem;
+	line-height: 1;
+}
+.vx-product__price del {
+	font-size: 1rem;
+	color: var(--vx-muted);
+}
+.vx-product__save {
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--vx-gold);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.vx-product__tax {
+	margin: 8px 0 26px;
+	font-size: 0.8rem;
+	color: var(--vx-muted);
+}
+.vx-product__summary {
+	margin-bottom: 26px;
+	font-size: 0.95rem;
+	line-height: 1.85;
+	color: var(--vx-muted);
+}
+.vx-product__summary p {
+	margin: 0 0 10px;
+}
+.vx-product__specs {
+	margin: 0 0 24px;
+	border-top: 1px solid var(--vx-line);
+}
+.vx-product__specs > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 13px 0;
+	border-bottom: 1px solid var(--vx-line);
+	font-size: 0.88rem;
+}
+.vx-product__specs dt {
+	color: var(--vx-muted);
+}
+.vx-product__specs dd {
+	margin: 0;
+	text-align: right;
+	color: var(--vx-text);
+}
+.vx-product__stock {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 20px;
+	font-size: 0.86rem;
+	color: var(--vx-text);
+}
+.vx-product__stock::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #3f9b5b;
+	box-shadow: 0 0 0 4px rgba(63, 155, 91, 0.15);
+}
+.vx-product__stock.is-out::before {
+	background: #b3412e;
+	box-shadow: 0 0 0 4px rgba(179, 65, 46, 0.15);
+}
+.vx-product__actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+.vx-product__actions .vx-btn {
+	width: 100%;
+}
+.vx .vx-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none;
+}
+.vx .vx-product__chat {
+	margin-top: 20px;
+}
+.vx-product__chat svg {
+	width: 17px;
+	height: 17px;
+}
+.vx-product__trust {
+	list-style: none;
+	display: grid;
+	gap: 10px;
+	margin: 30px 0 0;
+	padding: 24px 0 0;
+	border-top: 1px solid var(--vx-line);
+}
+.vx-product__trust li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 0.86rem;
+	color: var(--vx-muted);
+}
+.vx-product__trust svg {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	color: var(--vx-gold);
+}
+
+/* Description and Ask a question */
+.vx-product-story__inner {
+	max-width: 820px;
+}
+.vx-product-story .vx-h2 {
+	margin-bottom: 24px;
+}
+.vx-product-story__text {
+	font-size: 1rem;
+	line-height: 1.9;
+	color: var(--vx-muted);
+}
+.vx-product-story__text p {
+	margin: 0 0 18px;
+}
+.vx-product-story__text strong,
+.vx-product-story__text b {
+	font-weight: 600;
+	color: var(--vx-text);
+}
+.vx-ask {
+	margin-top: 40px;
+	border: 1px solid var(--vx-line);
+	border-radius: 18px;
+	background: #fff;
+}
+.vx-ask summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px 26px;
+	font-family: var(--vx-font-display);
+	font-size: 1.2rem;
+	cursor: pointer;
+	list-style: none;
+}
+.vx-ask summary::-webkit-details-marker {
+	display: none;
+}
+.vx-ask summary svg {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	color: var(--vx-gold);
+	transition: transform 0.3s var(--vx-ease);
+}
+.vx-ask[open] summary svg {
+	transform: rotate(45deg);
+}
+.vx-ask__form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	padding: 0 26px 26px;
+}
+.vx-ask__wide {
+	grid-column: 1 / -1;
+}
+.vx-ask__form label span {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--vx-muted);
+}
+.vx .vx-ask__form :is(input, textarea) {
+	width: 100%;
+	padding: 13px 16px;
+	border: 1px solid var(--vx-line);
+	border-radius: var(--vx-radius-sm);
+	background: var(--vx-paper);
+	font: inherit;
+	font-size: 0.92rem;
+	color: var(--vx-text);
+}
+.vx .vx-ask__form :is(input, textarea):focus {
+	outline: 2px solid var(--vx-gold);
+	outline-offset: 1px;
+	border-color: transparent;
+}
+.vx-ask__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+}
+.vx-ask__status {
+	margin: 0;
+	font-size: 0.86rem;
+	color: var(--vx-muted);
+}
+
+.vx-product-related {
+	background: #fff;
+}
+
+/* Phone buy bar: slides up once the main buttons have scrolled away */
+.vx-buy-bar {
+	display: none;
+}
+
+/* Zoom viewer */
+.vx-zoom {
+	width: 100vw;
+	max-width: none;
+	height: 100vh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: rgba(0, 0, 0, 0.94);
+}
+.vx-zoom::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+.vx-zoom__stage {
+	width: 100%;
+	height: 100%;
+	overflow: auto;
+	display: grid;
+	place-items: center;
+	touch-action: pan-x pan-y;
+}
+.vx-zoom__stage.is-zoomed {
+	place-items: start;
+	cursor: grab;
+}
+.vx .vx-zoom__stage img {
+	width: 100%;
+	max-width: none;
+	max-height: 100vh;
+	height: auto;
+	object-fit: contain;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+.vx .vx-zoom__stage.is-zoomed img {
+	max-height: none;
+}
+.vx-zoom__tools {
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	display: flex;
+	gap: 10px;
+}
+
+@media (max-width: 900px) {
+	.vx-product__inner {
+		grid-template-columns: 1fr;
+	}
+	.vx-product__gallery {
+		position: static;
+	}
+	.vx-buy-bar {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 90;
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		align-items: center;
+		gap: 8px;
+		padding: 12px var(--vx-gutter) calc(12px + env(safe-area-inset-bottom));
+		background: var(--vx-surface-2);
+		border-top: 1px solid var(--vx-hairline);
+		transform: translateY(110%);
+		transition: transform 0.4s var(--vx-ease);
+	}
+	.vx-buy-bar.is-visible {
+		transform: none;
+	}
+	/* Room under the footer so the bar never covers it */
+	body:has(.vx-buy-bar) {
+		padding-bottom: 72px;
+	}
+	.vx-buy-bar__price {
+		font-family: var(--vx-font-display);
+		font-size: 1.15rem;
+		color: #fff;
+	}
+	.vx-buy-bar .vx-btn {
+		min-height: 44px;
+		padding-inline: 16px;
+		font-size: 0.68rem;
+	}
+}
+@media (max-width: 560px) {
+	.vx-product__thumbs {
+		grid-template-columns: repeat(4, 1fr);
+		gap: 8px;
+	}
+	.vx-ask__form {
+		grid-template-columns: 1fr;
+		padding: 0 18px 20px;
+	}
+	.vx-ask summary {
+		padding: 18px;
+		font-size: 1.05rem;
+	}
+}
