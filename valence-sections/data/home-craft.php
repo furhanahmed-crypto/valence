@@ -23,12 +23,14 @@ return array(
 	'primary_action'   => array( 'Start your custom bat', '/custom-bat/' ),
 	'secondary_action' => array( 'Our services', '/services/' ),
 
-	// Plugin image (assets/), 4:5: the six bats from the hero, in a cinematic product shot
+	// Plugin image (assets/), 4:5: the six bats and their stone plinth from the hero, cut out on a
+	// transparent background (the frame supplies the light gold). To go back to the dark cinematic
+	// version, set src to 'images/craft-bats-cinematic.jpg' (kept for that).
 	'image'            => array(
-		'src'     => 'images/craft-bats.jpg',
+		'src'     => 'images/craft-bats.webp',
 		'width'   => 960,
 		'height'  => 1200,
-		'alt'     => 'The six Valence Asta English willow bats, Soar to Sirius, standing on a stone plinth under warm stadium light',
+		'alt'     => 'The six Valence Asta English willow bats, Soar to Sirius, standing on a stone plinth',
 		'caption' => 'The range, Soar to Sirius',
 	),
 );

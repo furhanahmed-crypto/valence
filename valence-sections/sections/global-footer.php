@@ -27,6 +27,8 @@ function valence_custom_footer_shortcode() {
 	<footer class="vx vx-bleed vxf">
 		<div class="vx-container">
 
+			<?php // "Made for you" band: every page except Home, which ends with Our Philosophy ?>
+			<?php if ( ! is_front_page() ) : ?>
 			<div class="vxf-cta" data-reveal-stagger>
 				<div>
 					<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $data['cta_eyebrow'] ); ?></p>
@@ -37,6 +39,7 @@ function valence_custom_footer_shortcode() {
 					<a href="<?php echo esc_attr( $brand['phone']['link'] ); ?>" class="vx-btn vx-btn--ghost-light">Call <?php echo esc_html( $brand['phone']['display'] ); ?></a>
 				</div>
 			</div>
+			<?php endif; ?>
 
 			<div class="vxf-grid" data-reveal-stagger>
 				<div class="vxf-brand" data-reveal>

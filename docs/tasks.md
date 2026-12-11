@@ -18,7 +18,8 @@
 - [x] Theme pink (#c36) removed site-wide; plugin skips a broken file instead of crashing
 - [x] Docs: architecture, design, rules, tasks, pages
 - [x] Home: gold marquee above the reels; Our Philosophy band above the footer; new section colours (see design.md);
-      two-tone bat cards; The Craft image is now a 4:5 product shot of the six bats (`assets/images/craft-bats.jpg`, made from the hero image)
+      two-tone bat cards; The Craft image is now a 4:5 cut-out of the six bats on their stone plinth (`assets/images/craft-bats.webp`, from the hero
+      image) on ivory with a fine gold star sky, in a travelling gold ring; the dark cinematic version is kept as `craft-bats-cinematic.jpg` (switch in `data/home-craft.php`)
 - [x] Home reels section: all 5 videos in `assets/videos/reels/` (15 s, 720p, cover image). Sources:
       1. https://www.instagram.com/reel/DfuMjUTTMXs/
       2. https://www.instagram.com/reel/DgKcSrmTTRL/

@@ -41,7 +41,7 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 - Section backgrounds alternate: dark, paper, white, dark, paper… Two white sections may touch when the
   1px `--vx-line` border between them is enough (Home: happy customers, reviews).
 - Homepage order: hero (dark) · the craft (paper) · marquee (light gold) · reels (white) · shop by grade
-  (dark, homepage only) · happy customers (white) · reviews (white) · philosophy (surface-2) · footer with "Made for you" (surface-1).
+  (dark, homepage only) · happy customers (white) · reviews (white) · philosophy (surface-2) · footer (surface-1). The footer's "Made for you" band shows on every page except Home.
 - `.vx-head` section header: title block on the left, an action (link or buttons) on the right.
 - Breakpoints in use: 1200, 1024 (header switches to phone menu), 1000, 900 (two columns stack),
   640, 560 (phone). Short laptops: `max-height: 780px`.
@@ -53,6 +53,7 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 | **Page banner** `valence_page_banner()` | **Standard opening for every inner page.** Dark band with a soft gold glow: eyebrow, the page's `<h1>` (smaller than the home hero), an italic one-line lead, optional stats row. Used on About, Services, service pages, Cart, Checkout. The product page opens with its gallery instead. |
 | `.vx-stats` | Row of value-over-label stats with thin dividers (hero, page banner) |
 | `.vx-mat` | Photo in a white "print mat": 12px white border, thin outline, soft lift, caption with a gold dot |
+| `.vx-craft__frame` (The Craft) | The main product image: a gold ring with a bright streak and glow travelling one way around it (`@property` + `conic-gradient`, 6 s), caption as a dark-glass badge with a gold dot on the bottom-left; behind the cut-out bats, on `--vx-ivory`, a fine gold star sky ported from the essentia hero (tiny painted stars drifting slowly, 24 tiny stars twinkling by opacity only, 6 rare glints with a hairline cross in the margins); ring and stars stay still for reduced motion |
 | `.vx-link` | Text link in caps with a gold underline |
 | **Floating icons** `valence_floats()` | Faint bat, ball and wicket outlines drifting behind a section (desktop only); ink on light, gold on dark |
 | **Bat card** `valence_bat_card( $product )` in a `.vx-bat-grid` | Product card in two tones: the bat on warm ivory with a soft gold glow, name and price on paper (Shop by grade, All Products, You may also like) |
