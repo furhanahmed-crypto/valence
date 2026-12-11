@@ -13,17 +13,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'eyebrow'      => 'Reels',
+	'eyebrow'      => 'Behind the craft',
 	'heading'      => 'Inside the workshop',
 	'lead'         => 'From fresh English willow clefts to the bat in your hands: a look at how every Valence Asta bat is made.',
 	'follow_label' => 'Follow on Instagram',
+	// Sound controls on each reel (all start muted)
+	'sound'        => array(
+		'on'     => 'Turn sound on',
+		'off'    => 'Turn sound off',
+		'volume' => 'Volume',
+		'watch'  => 'Watch %s on Instagram', // %s = reel title
+	),
 	'video_dir'    => 'videos/reels',
 
 	// id: the Instagram reel code (also the file name); title: short caption under the video
 	'reels'        => array(
 		array( 'id' => 'DfuMjUTTMXs', 'title' => 'English willow, hand-picked' ),
-		array( 'id' => 'DgKcSrmTTRL', 'title' => 'Fresh cleft stock' ),
-		array( 'id' => 'DgfYfpjT0i-', 'title' => 'Shaped by hand' ),
+		array( 'id' => 'DgKcSrmTTRL', 'title' => 'Our Jubilee Hills studio' ),
+		array( 'id' => 'DgfYfpjT0i-', 'title' => 'The craft, explained' ),
 		array( 'id' => 'Df7NMyJTVCI', 'title' => 'Pressed for performance' ),
 		array( 'id' => 'DfSMSOAzThm', 'title' => 'Ready for the crease' ),
 	),

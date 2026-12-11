@@ -145,7 +145,9 @@
 	display: block;
 	margin-bottom: 8px;
 	border-radius: 12px;
-	background: var(--vx-paper);
+	background:
+		radial-gradient(60% 50% at 50% 45%, color-mix(in srgb, var(--vx-gold-light) 28%, transparent), transparent 75%),
+		var(--vx-ivory);
 }
 .vx .vx-choice__media img {
 	width: 100%;

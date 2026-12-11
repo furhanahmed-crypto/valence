@@ -23,11 +23,12 @@ return array(
 	'primary_action'   => array( 'Start your custom bat', '/custom-bat/' ),
 	'secondary_action' => array( 'Our services', '/services/' ),
 
+	// Plugin image (assets/), 4:5: the six bats from the hero, in a cinematic product shot
 	'image'            => array(
-		'src'     => '/wp-content/uploads/2026/06/happy-customer-img-12.jpeg',
+		'src'     => 'images/craft-bats.jpg',
 		'width'   => 960,
-		'height'  => 1280,
-		'alt'     => 'A young cricketer with his handcrafted Valence Asta English willow bat at the Hyderabad workshop',
-		'caption' => 'Picked up from the workshop, Hyderabad',
+		'height'  => 1200,
+		'alt'     => 'The six Valence Asta English willow bats, Soar to Sirius, standing on a stone plinth under warm stadium light',
+		'caption' => 'The range, Soar to Sirius',
 	),
 );

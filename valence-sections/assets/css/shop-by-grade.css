@@ -2,6 +2,13 @@
 .vx-grades {
 	background: #fff;
 }
+/* Homepage: the grid sits on the dark band; the bat cards stay light */
+.vx-grades.vx-section--dark {
+	background: var(--vx-surface-1);
+}
+.vx.vx-section--dark .vx-grades__guide {
+	color: #fff;
+}
 .vx .vx-grades__guide {
 	color: var(--vx-text);
 	border-bottom: 1px solid var(--vx-gold);

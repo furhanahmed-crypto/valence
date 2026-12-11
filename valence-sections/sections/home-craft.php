@@ -26,7 +26,7 @@ function vas_h1_banner_section_shortcode() {
 
 			<figure class="vx-mat vx-craft__media" data-reveal="card">
 				<img
-					src="<?php echo esc_url( $image['src'] ); ?>"
+					src="<?php echo esc_url( valence_asset_url( $image['src'] ) ); ?>"
 					width="<?php echo esc_attr( $image['width'] ); ?>" height="<?php echo esc_attr( $image['height'] ); ?>"
 					alt="<?php echo esc_attr( $image['alt'] ); ?>"
 					loading="lazy">

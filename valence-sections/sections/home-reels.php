@@ -6,7 +6,8 @@
  * Content:   data/home-reels.php   Styles: assets/css/home-reels.css   Script: assets/js/home-reels.js
  *
  * Five short workshop videos from Instagram, muted and looping, playing only while on screen.
- * Each card opens the reel on Instagram.
+ * Each has a sound button (and a volume slider once sound is on); turning one on mutes the others.
+ * The caption opens the reel on Instagram.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -29,10 +30,11 @@ function valence_home_reels_shortcode() {
 	}
 
 	$instagram = $brand['social']['Instagram'];
+	$sound     = $data['sound'];
 
 	ob_start();
 	?>
-	<section class="vx vx-bleed vx-section vx-section--dark vx-reels" data-vx-reels>
+	<section class="vx vx-bleed vx-section vx-reels" data-vx-reels>
 		<?php echo valence_floats( 'home-reels' ); // phpcs:ignore ?>
 		<div class="vx-container">
 
@@ -42,20 +44,33 @@ function valence_home_reels_shortcode() {
 					<h2 class="vx-h2" data-reveal-text><?php echo esc_html( $data['heading'] ); ?></h2>
 					<p class="vx-lead" data-reveal="blur"><?php echo esc_html( $data['lead'] ); ?></p>
 				</div>
-				<a href="<?php echo esc_url( $instagram ); ?>" class="vx-btn vx-btn--ghost-light" target="_blank" rel="noopener noreferrer" data-reveal="blur"><?php echo esc_html( $data['follow_label'] ); ?></a>
+				<a href="<?php echo esc_url( $instagram ); ?>" class="vx-btn vx-btn--outline" target="_blank" rel="noopener noreferrer" data-reveal="blur"><?php echo esc_html( $data['follow_label'] ); ?></a>
 			</div>
 
 			<div class="vx-reels__row" data-reveal-stagger>
 				<?php foreach ( $reels as $reel ) : ?>
 					<?php $base = $data['video_dir'] . '/' . $reel['id']; ?>
-					<a class="vx-reels__card" data-reveal="card" target="_blank" rel="noopener noreferrer"
-						href="<?php echo esc_url( 'https://www.instagram.com/reel/' . $reel['id'] . '/' ); ?>"
-						aria-label="<?php echo esc_attr( $reel['title'] . ' (opens on Instagram)' ); ?>">
+					<div class="vx-reels__card" data-reveal="card" data-reel>
 						<video muted loop playsinline preload="none"
 							poster="<?php echo esc_url( valence_asset_url( $base . '.jpg' ) ); ?>"
 							src="<?php echo esc_url( valence_asset_url( $base . '.mp4' ) ); ?>"></video>
-						<span class="vx-reels__caption"><?php echo esc_html( $reel['title'] ); ?></span>
-					</a>
+						<div class="vx-reels__sound">
+							<input type="range" class="vx-reels__volume" min="0" max="1" step="0.05" value="0.8" aria-label="<?php echo esc_attr( $sound['volume'] . ': ' . $reel['title'] ); ?>" data-reel-volume hidden>
+							<button type="button" class="vx-reels__mute" aria-pressed="false" data-reel-mute
+								data-label-on="<?php echo esc_attr( $sound['on'] . ': ' . $reel['title'] ); ?>"
+								data-label-off="<?php echo esc_attr( $sound['off'] . ': ' . $reel['title'] ); ?>"
+								aria-label="<?php echo esc_attr( $sound['on'] . ': ' . $reel['title'] ); ?>">
+								<?php echo valence_icon( 'sound-off', 'vx-reels__icon-off' ); // phpcs:ignore ?>
+								<?php echo valence_icon( 'sound-on', 'vx-reels__icon-on' ); // phpcs:ignore ?>
+							</button>
+						</div>
+						<a class="vx-reels__caption" target="_blank" rel="noopener noreferrer"
+							href="<?php echo esc_url( 'https://www.instagram.com/reel/' . $reel['id'] . '/' ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( $sound['watch'], $reel['title'] ) ); ?>">
+							<span><?php echo esc_html( $reel['title'] ); ?></span>
+							<?php echo valence_icon( 'external' ); // phpcs:ignore ?>
+						</a>
+					</div>
 				<?php endforeach; ?>
 			</div>
 

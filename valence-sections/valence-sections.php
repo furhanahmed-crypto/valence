@@ -62,6 +62,9 @@ function valence_icon( $name, $class = '' ) {
 		'close'        => 'M6 6l12 12M18 6L6 18',
 		'zoom'         => 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20M10.5 8v5M8 10.5h5',
 		'chat'         => 'M4 19.5l1.3-3.9A7.5 7.5 0 1 1 8.4 18.7L4 19.5z',
+		'sound-on'     => 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11',
+		'sound-off'    => 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5',
+		'external'     => 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
 	);
 	$class_attr = $class ? ' class="' . esc_attr( $class ) . '"' : '';
 	return '<svg' . $class_attr . ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="' . $paths[ $name ] . '"/></svg>';

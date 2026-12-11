@@ -1,4 +1,8 @@
-/* HOME – Reels: five portrait videos on a dark band */
+/* HOME – Reels: five portrait videos on a white band */
+
+.vx-reels {
+	background: #fff;
+}
 
 .vx-reels__row {
 	display: grid;
@@ -12,13 +16,13 @@
 	border-radius: 18px;
 	overflow: hidden;
 	background: var(--vx-surface-2);
-	box-shadow: 0 0 0 1px var(--vx-line-on-dark), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+	box-shadow: 0 0 0 1px var(--vx-line), 0 30px 60px -30px rgba(23, 23, 26, 0.45);
 	color: #fff;
 	transition: transform 0.4s var(--vx-ease), box-shadow 0.4s var(--vx-ease);
 }
 .vx .vx-reels__card:hover {
 	transform: translateY(-6px);
-	box-shadow: 0 0 0 1px var(--vx-gold), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+	box-shadow: 0 0 0 1px var(--vx-gold), 0 30px 60px -30px rgba(23, 23, 26, 0.45);
 	color: #fff;
 }
 .vx .vx-reels__card video {
@@ -27,18 +31,99 @@
 	height: 100%;
 	object-fit: cover;
 }
-/* Caption over a dark fade at the bottom of the video */
-.vx-reels__caption {
+/* Caption over a dark fade at the bottom: opens the reel on Instagram */
+.vx .vx-reels__caption {
 	position: absolute;
 	left: 0;
 	right: 0;
 	bottom: 0;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 10px;
 	padding: 48px 16px 16px;
 	background: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent);
 	font-size: 0.72rem;
 	font-weight: 600;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
+	color: #fff;
+}
+.vx .vx-reels__caption:hover {
+	color: var(--vx-gold);
+}
+.vx-reels__caption svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+
+/* Sound: round button top-right; the volume slider slides out beside it once sound is on */
+.vx-reels__sound {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px;
+	border-radius: 999px;
+	transition: background 0.3s var(--vx-ease);
+}
+.is-sound-on .vx-reels__sound:has(.vx-reels__volume:not([hidden])) {
+	padding-left: 14px;
+	background: rgba(0, 0, 0, 0.55);
+	backdrop-filter: blur(6px);
+}
+.vx .vx-reels__mute {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55);
+	backdrop-filter: blur(6px);
+	color: #fff;
+	cursor: pointer;
+	transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.vx .vx-reels__mute:hover,
+.vx .vx-reels__mute:focus {
+	background: rgba(0, 0, 0, 0.75);
+	border-color: var(--vx-gold);
+	color: var(--vx-gold);
+}
+.vx .vx-reels__mute:focus-visible {
+	outline: 2px solid var(--vx-gold);
+	outline-offset: 2px;
+}
+.is-sound-on .vx-reels__mute {
+	border-color: var(--vx-gold);
+	color: var(--vx-gold);
+}
+.vx-reels__mute svg {
+	width: 18px;
+	height: 18px;
+}
+.vx-reels__icon-on,
+.is-sound-on .vx-reels__icon-off {
+	display: none;
+}
+.is-sound-on .vx-reels__icon-on {
+	display: block;
+}
+.vx-reels__volume {
+	width: 72px;
+	height: 4px;
+	margin: 0;
+	accent-color: var(--vx-gold);
+	cursor: pointer;
+}
+.vx-reels__volume[hidden] {
+	display: none;
 }
 
 /* Tablet and phone: a swipeable row */

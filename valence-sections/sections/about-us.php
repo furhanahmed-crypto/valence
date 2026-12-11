@@ -8,7 +8,7 @@
  *
  * Four bands in one shortcode, so the page needs no Elementor changes:
  * page banner (components/page-banner.php, the page's only <h1>), story, journey steps and philosophy.
- * The philosophy band sits right above the black footer, so it uses surface-2.
+ * The philosophy band is also its own shortcode, [valence_philosophy], used on the homepage.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,7 +19,6 @@ function premium_bat_about_us_shortcode() {
 	$data       = valence_data( 'about-us' );
 	$story      = $data['story'];
 	$journey    = $data['journey'];
-	$philosophy = $data['philosophy'];
 	$image      = $story['image'];
 
 	ob_start();
@@ -68,6 +67,22 @@ function premium_bat_about_us_shortcode() {
 		</div>
 	</section>
 
+	<?php echo valence_philosophy(); // phpcs:ignore ?>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'premium_bat_about', 'premium_bat_about_us_shortcode' );
+
+/**
+ * [valence_philosophy]: the "Our philosophy" closing band. Ends About Us and the homepage,
+ * right above the footer's "Made for you" band. Content: data/about-us.php ('philosophy').
+ *
+ * @return string
+ */
+function valence_philosophy() {
+	$philosophy = valence_data( 'about-us' )['philosophy'];
+	ob_start();
+	?>
 	<section class="vx vx-bleed vx-section vx-section--dark vx-section--dark-2 vx-closing">
 		<?php echo valence_floats( 'about-philosophy' ); // phpcs:ignore ?>
 		<div class="vx-container vx-closing__inner" data-reveal-stagger>
@@ -82,4 +97,4 @@ function premium_bat_about_us_shortcode() {
 	<?php
 	return ob_get_clean();
 }
-add_shortcode( 'premium_bat_about', 'premium_bat_about_us_shortcode' );
+add_shortcode( 'valence_philosophy', 'valence_philosophy' );

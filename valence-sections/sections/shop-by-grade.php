@@ -50,7 +50,7 @@ function valance_product_list_shortcode_fn( $atts ) {
 		echo valence_page_banner( array_merge( $data['banner'], array( 'title' => $atts['title'] ) ) ); // phpcs:ignore
 	}
 	?>
-	<section class="vx vx-bleed vx-section vx-grades">
+	<section class="vx vx-bleed vx-section vx-grades<?php echo $is_home ? ' vx-section--dark' : ''; ?>">
 		<?php echo valence_floats( 'shop-by-grade' ); // phpcs:ignore ?>
 		<div class="vx-container">
 

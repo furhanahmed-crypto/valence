@@ -1,0 +1,53 @@
+/* HOME – Marquee (sections/home-marquee.php): gold phrases sliding right to left on a light gold
+   band with gold lines above and below. Ported from the eatrrite Marquee. */
+
+.vx-marquee {
+	--vx-marquee-speed: 32s;
+	overflow: hidden;
+	padding-block: 22px;
+	background: color-mix(in srgb, var(--vx-gold-light) 26%, var(--vx-paper));
+	border-block: 1px solid var(--vx-gold);
+	white-space: nowrap;
+}
+.vx-marquee__track {
+	display: flex;
+	width: max-content;
+	animation: vx-marquee var(--vx-marquee-speed) linear infinite;
+}
+.vx-marquee:hover .vx-marquee__track {
+	animation-play-state: paused;
+}
+.vx-marquee__group {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.vx-marquee__group li {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: 36px 0;
+	font-family: var(--vx-font-display);
+	font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+	line-height: 1.4;
+	/* Deep gold so the words stay readable on the light gold band */
+	color: color-mix(in srgb, var(--vx-gold) 72%, var(--vx-text));
+}
+.vx-marquee__group li::after {
+	content: '✦';
+	margin-left: 36px;
+	font-size: 0.7em;
+	color: var(--vx-gold);
+}
+@keyframes vx-marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.vx-marquee__track {
+		animation: none;
+	}
+}

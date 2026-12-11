@@ -17,8 +17,6 @@ Allow about an hour, at a quiet time. Steps 3 and 4 go back to back.
       (e.g. WP Mail SMTP) with a real mailbox.
 - [ ] **Prices.** Extra grip in the custom bat builder is ₹300 (it showed ₹300 but used to charge ₹200).
       Handle Replacement shows "From ₹300" (the grip). Both are in `data/`; change if needed.
-- [ ] **Home reels.** 2 of 5 videos are in; the section works with any number. Add the other 3 later
-      (links in [tasks.md](tasks.md)) or go live with 2.
 
 ## Steps
 
@@ -38,9 +36,13 @@ Allow about an hour, at a quiet time. Steps 3 and 4 go back to back.
    - Templates → Saved Templates → Header → trash the **draft** "Elementor Header #64" (keep #66).
    - Rename the page titles in [pages.md](pages.md#page-titles-renamed-locally-on-10-dec-2026-repeat-on-live)
      (Quick Edit → Title only, never the slug). Do this after the trash step so the two "Home" pages are not confused.
-7. **Homepage reels.** Pages → Home Updated → Edit with Elementor → duplicate the container holding
-   `[vas_home_intro]`, change its Shortcode widget to `[valence_home_reels]`, keep it right below → Update.
-   If two empty image carousels show above the hero, delete them too.
+7. **Homepage: 3 new sections.** Pages → Home Updated → Edit with Elementor. For each, duplicate the
+   container holding `[vas_home_intro]` (right-click → Duplicate), change its Shortcode widget, and drag it into place:
+   - `[valence_home_marquee]` right below `[vas_home_intro]`
+   - `[valence_home_reels]` right below the marquee
+   - `[valence_philosophy]` at the very end, below `[testimonials_section]`
+
+   Then **Update**. If two empty image carousels show above the hero, delete them too.
 8. **Refresh caches.** Elementor → Tools → **Regenerate Files & Data**. Settings → Permalinks → **Save**
    (refreshes the `/blog/<article>/` addresses). Purge any cache plugin (Hostinger / LiteSpeed) and the browser.
 9. **Check the site** on desktop and phone (a private window, not logged in):
@@ -66,5 +68,5 @@ Allow about an hour, at a quiet time. Steps 3 and 4 go back to back.
 
 ## After go-live
 
-See [tasks.md](tasks.md) for follow-ups (remaining reels, decisions on duplicate pages).
+See [tasks.md](tasks.md) for follow-ups (decisions on duplicate pages, Our Story).
 After a week with no problems, delete the deactivated WPCode snippets and the WPCode plugin.

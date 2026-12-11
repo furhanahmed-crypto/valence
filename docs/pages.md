@@ -21,7 +21,7 @@ Front page: **Home (#95)** (was titled "Home Updated"), served at `/`.
 
 | ID | Page | Address | Sections, in order | Section files |
 |---|---|---|---|---|
-| 95 | Home | `/` | `[valence_hero_section]` `[vas_home_intro]` `[valence_home_reels]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` + 2 Elementor image carousels | `home-hero`, `home-craft`, `home-reels`, `shop-by-grade`, `home-happy-customers`, `home-reviews` |
+| 95 | Home | `/` | `[valence_hero_section]` `[vas_home_intro]` `[valence_home_marquee]` `[valence_home_reels]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` `[valence_philosophy]` + 2 Elementor image carousels | `home-hero`, `home-craft`, `home-marquee`, `home-reels`, `shop-by-grade`, `home-happy-customers`, `home-reviews`, `about-us` |
 | 33 | Shop | `/shop/` | WooCommerce | – |
 | 604 | Bats | `/shop/bats/` | empty (parent of English Willow Bats) | – |
 | 164 | English Willow Bats | `/shop/bats/english-willow/` | `[product_list_shortcode]` (banner, then the grade grid) | `shop-by-grade` |

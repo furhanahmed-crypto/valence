@@ -17,13 +17,11 @@
 - [x] Redesigned: Contact Us (page + site-wide booking popup), Beginners Guide, legal pages, 4 SEO landing pages, Our Story (shared article component), All Products and English Willow Bats (banner + bat cards)
 - [x] Theme pink (#c36) removed site-wide; plugin skips a broken file instead of crashing
 - [x] Docs: architecture, design, rules, tasks, pages
-
-## In progress
-
-- [ ] Home reels section: code and homepage placement done; needs the 3 remaining reel videos in
-      `assets/videos/reels/` (named by reel code, see data/home-reels.php). The 5 source reels, in order:
-      1. https://www.instagram.com/reel/DfuMjUTTMXs/ (done)
-      2. https://www.instagram.com/reel/DgKcSrmTTRL/ (done)
+- [x] Home: gold marquee above the reels; Our Philosophy band above the footer; new section colours (see design.md);
+      two-tone bat cards; The Craft image is now a 4:5 product shot of the six bats (`assets/images/craft-bats.jpg`, made from the hero image)
+- [x] Home reels section: all 5 videos in `assets/videos/reels/` (15 s, 720p, cover image). Sources:
+      1. https://www.instagram.com/reel/DfuMjUTTMXs/
+      2. https://www.instagram.com/reel/DgKcSrmTTRL/
       3. https://www.instagram.com/reel/DgfYfpjT0i-/
       4. https://www.instagram.com/reel/Df7NMyJTVCI/
       5. https://www.instagram.com/reel/DfSMSOAzThm/
@@ -31,7 +29,6 @@
 ## Next
 
 - [ ] Go live: follow [go-live.md](go-live.md) (owner decisions first: legal email/domain, outgoing email)
-- [ ] Home reels: add the 3 remaining videos (links above)
 - [ ] Our Story (#83, not in the menu): link it from About Us, or trash it (About Us tells the same story)
 - [ ] Decide on possible duplicate pages listed in [pages.md](pages.md)
 - [ ] My Account: move the remaining inline JS to `assets/js/` and split the tabs into smaller files

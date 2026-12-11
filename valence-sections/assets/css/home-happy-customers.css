@@ -1,5 +1,6 @@
 .vx-customers {
 	overflow: hidden;
+	background: #fff;
 }
 .vx-customers__note {
 	max-width: 360px;
@@ -25,7 +26,7 @@
 	border-radius: 18px;
 	overflow: hidden;
 	flex-shrink: 0;
-	box-shadow: 0 0 0 1px var(--vx-line-on-dark);
+	box-shadow: 0 0 0 1px var(--vx-line);
 }
 .vx-customers__photo img {
 	width: 100%;

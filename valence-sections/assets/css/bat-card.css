@@ -21,8 +21,12 @@
 	box-shadow: 0 30px 60px -30px rgba(23, 23, 26, 0.35);
 	color: var(--vx-text);
 }
+/* Two tones: the bat sits on warm ivory with a soft gold glow, the text below on paper */
 .vx-bat-card__img {
 	position: relative;
+	background:
+		radial-gradient(60% 50% at 50% 45%, color-mix(in srgb, var(--vx-gold-light) 28%, transparent), transparent 75%),
+		var(--vx-ivory);
 	border-bottom: 1px solid var(--vx-line);
 	aspect-ratio: 4 / 4.4;
 	overflow: hidden;

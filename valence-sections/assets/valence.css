@@ -365,6 +365,14 @@ button:focus {
 	color: var(--vx-gold);
 }
 
+.vx.vx-section--dark .vx-link {
+	color: #fff;
+}
+
+.vx.vx-section--dark .vx-link:hover {
+	color: var(--vx-gold);
+}
+
 /* Stats row on dark bands: value over label, thin dividers (hero, about intro) */
 .vx-stats {
 	display: grid;

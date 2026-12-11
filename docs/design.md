@@ -9,7 +9,7 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 | Token | Value | Use |
 |---|---|---|
 | `--vx-surface-1` | `#000000` | **Default dark background** (hero, dark sections, footer, chips, dark buttons) |
-| `--vx-surface-2` | `#111113` | The **smaller** of two touching dark areas (header, dropdowns, phone menu, a dark band above the footer) |
+| `--vx-surface-2` | `#111113` | The **smaller** of two touching dark areas (header, dropdowns, phone menu, the closing band above the footer) |
 | `--vx-hairline` | grey, 1px | Line between dark areas and under dark sections |
 | `--vx-hover-on-dark` | white 6% | Hover tint on dark (not a new colour) |
 | `--vx-paper` / `--vx-ivory` | warm off-whites | Light section backgrounds, card fills |
@@ -38,7 +38,10 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 - The page canvas (`<html>`) is `surface-1` so the overscroll bounce above the header and below the
   footer is black; `<body>` stays white. Never give `<body>` a dark background (old pages rely on it).
 - **Every section ends with a 1px bottom border** (`--vx-line` on light, `--vx-hairline` on dark).
-- Section backgrounds alternate so neighbours never match: dark, paper, white, dark, paper…
+- Section backgrounds alternate: dark, paper, white, dark, paper… Two white sections may touch when the
+  1px `--vx-line` border between them is enough (Home: happy customers, reviews).
+- Homepage order: hero (dark) · the craft (paper) · marquee (light gold) · reels (white) · shop by grade
+  (dark, homepage only) · happy customers (white) · reviews (white) · philosophy (surface-2) · footer with "Made for you" (surface-1).
 - `.vx-head` section header: title block on the left, an action (link or buttons) on the right.
 - Breakpoints in use: 1200, 1024 (header switches to phone menu), 1000, 900 (two columns stack),
   640, 560 (phone). Short laptops: `max-height: 780px`.
@@ -52,12 +55,13 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 | `.vx-mat` | Photo in a white "print mat": 12px white border, thin outline, soft lift, caption with a gold dot |
 | `.vx-link` | Text link in caps with a gold underline |
 | **Floating icons** `valence_floats()` | Faint bat, ball and wicket outlines drifting behind a section (desktop only); ink on light, gold on dark |
-| **Bat card** `valence_bat_card( $product )` in a `.vx-bat-grid` | Product card: cutout, grade chip, name, price (Shop by grade, You may also like) |
+| **Bat card** `valence_bat_card( $product )` in a `.vx-bat-grid` | Product card in two tones: the bat on warm ivory with a soft gold glow, name and price on paper (Shop by grade, All Products, You may also like) |
 | `.vx-choice` (custom bat builder) | A radio button styled as a card: title, text, price, gold tick when chosen |
 | **Article page** `valence_article( $page )` | Banner + one readable `.vx-prose` column (720px, `<h2>` titles, lists, tables) + optional closing band. Guide, legal, SEO landing, Our Story; the blog uses `.vx-prose` too |
 | `valence_closing( $cta )` | The `.vx-closing` band with two links (article pages, blog) |
 | `.vx-field` | Form field: label above input/select/textarea; `--wide` spans the row, `.is-invalid` flags it (builder, contact) |
-| `.vx-closing` | Centred closing band on surface-2 right above the footer: eyebrow, `__title` (h2 or quote), `__actions` |
+| `.vx-closing` | Centred closing band on surface-2 right above the black footer (whose top is the "Made for you" band): eyebrow, `__title` (h2 or quote), `__actions`. Our Philosophy is one: `[valence_philosophy]` (Home, About) |
+| **Marquee** `[valence_home_marquee]` | Gold phrases sliding right to left on a light gold band (`--vx-gold-light` mixed into paper) with gold lines above and below; pauses on hover, still for reduced motion |
 
 ## Buttons (elevated 3D, ported from eatrrite)
 
@@ -101,7 +105,8 @@ elements whose own hover changes `filter`. Reduced-motion visitors see everythin
 
 - Web-ready copies only (JPEG/WebP ~1600px max, PNG for the logo) in `assets/images/`; keep large originals out of the repo.
 - Product photos in cards use transparent cutouts (`assets/images/bats/<product-slug>.webp`); the card supplies the background.
-- Videos: short muted loops in `assets/videos/`, 720p, about 15 s, each with a `.jpg` poster frame; play only while on screen.
+- Videos: short loops in `assets/videos/`, 720p, about 15 s, each with a `.jpg` poster frame; play only while on screen.
+  They start muted; each has a sound button (volume slider once on, where the device allows) and only one plays sound at a time.
 - Every image has `width`, `height` and a descriptive `alt`. Below-the-fold images use `loading="lazy"`.
 - Photos that must show whole use `object-fit: contain`. Elementor's `.elementor img { height: auto }`
   overrides plain image sizing: prefix such rules with `.vx` (see rules.md).
