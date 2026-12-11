@@ -51,6 +51,7 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 | `.vx-stats` | Row of value-over-label stats with thin dividers (hero, page banner) |
 | `.vx-mat` | Photo in a white "print mat": 12px white border, thin outline, soft lift, caption with a gold dot |
 | `.vx-link` | Text link in caps with a gold underline |
+| **Floating icons** `valence_floats()` | Faint bat, ball and wicket outlines drifting behind a section (desktop only); ink on light, gold on dark |
 
 ## Buttons (elevated 3D, ported from eatrrite)
 
@@ -87,7 +88,9 @@ elements whose own hover changes `filter`. Reduced-motion visitors see everythin
 
 ## Imagery
 
-- Originals go in `/design-source`; web copies (JPEG, ~1600px max, or PNG for the logo) in `assets/images/`.
+- Web-ready copies only (JPEG/WebP ~1600px max, PNG for the logo) in `assets/images/`; keep large originals out of the repo.
+- Product photos in cards use transparent cutouts (`assets/images/bats/<product-slug>.webp`); the card supplies the background.
+- Videos: short muted loops in `assets/videos/`, 720p, about 15 s, each with a `.jpg` poster frame; play only while on screen.
 - Every image has `width`, `height` and a descriptive `alt`. Below-the-fold images use `loading="lazy"`.
 - Photos that must show whole use `object-fit: contain`. Elementor's `.elementor img { height: auto }`
   overrides plain image sizing: prefix such rules with `.vx` (see rules.md).
@@ -96,4 +99,4 @@ elements whose own hover changes `filter`. Reduced-motion visitors see everythin
 
 - One `<h1>` per page; headings in order. Split headings keep the full text in `aria-label`.
 - Visible focus (gold outline) on buttons. Icon buttons have `aria-label`.
-- Animations and auto-scrolling strips stop for `prefers-reduced-motion`.
+- Animations, auto-scrolling strips, video autoplay and slider autoplay stop for `prefers-reduced-motion`.

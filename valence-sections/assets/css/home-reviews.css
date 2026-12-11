@@ -124,16 +124,19 @@
 	.vx-reviews__track {
 		grid-auto-columns: calc((100% - 24px) / 2);
 	}
+	/* Scale grows outside the layout box; overflow-x:auto on the track clips it. */
+	.vx-reviews__card,
+	.vx-reviews__card.is-active {
+		scale: 1;
+	}
 }
 @media (max-width: 640px) {
+	/* Full-width slides: the old 86% + snap-start peek read as a cut-off card. */
 	.vx-reviews__track {
-		grid-auto-columns: 86%;
+		grid-auto-columns: 100%;
+		gap: 16px;
 	}
 	.vx-reviews__nav {
 		display: none;
-	}
-	/* One card at a time: the active card keeps full size so its edge is not clipped */
-	.vx-reviews__card.is-active {
-		scale: 1;
 	}
 }

@@ -20,7 +20,7 @@ Front page: **Home (#95)** (was titled "Home Updated"), served at `/`.
 
 | ID | Page | Address | Sections, in order | Section files |
 |---|---|---|---|---|
-| 95 | Home | `/` | `[valence_hero_section]` `[vas_home_intro]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` + 2 Elementor image carousels | `home-hero`, `home-craft`, `shop-by-grade`, `home-happy-customers`, `home-reviews` |
+| 95 | Home | `/` | `[valence_hero_section]` `[vas_home_intro]` `[valence_home_reels]` `[product_list_shortcode]` `[happy_customers]` `[testimonials_section]` + 2 Elementor image carousels | `home-hero`, `home-craft`, `home-reels`, `shop-by-grade`, `home-happy-customers`, `home-reviews` |
 | 33 | Shop | `/shop/` | WooCommerce | – |
 | 604 | Bats | `/shop/bats/` | empty (parent of English Willow Bats) | – |
 | 164 | English Willow Bats | `/shop/bats/english-willow/` | `[product_list_shortcode]` | `shop-by-grade` |
@@ -33,7 +33,7 @@ Front page: **Home (#95)** (was titled "Home Updated"), served at `/`.
 | 380 | Bat Repair | `/bat-repair/` | `[service_bat_repairs]` | `services-bat-repair` |
 | 385 | Handle Replacement | `/handle-replacement/` | `[service_handle_replacement]` | `services-handle-replacement` |
 | 366 | Weight Balancing | `/weight-balancing/` | `[service_weight_balancing]` | `services-weight-balancing` |
-| 357 | About Us | `/about-us/` | `[premium_bat_about]` (redesigned: intro, story, journey, philosophy) | `about-us` |
+| 357 | About Us | `/about-us/` | `[premium_bat_about]` (banner, story, journey, philosophy) | `about-us` |
 | 83 | Our Story | `/our-story/` | `[vas_our_story]` | `about-our-story` |
 | 455 | Beginners Bat Guide | `/beginners-bat-guide/` | `[valance_bat_guide]` | `guide-beginners-bat` |
 | 477 | Contact Us | `/contact-us/` | `[valance_contact_form]` | `contact-form` |
@@ -84,16 +84,18 @@ Moved to Trash (can be restored from Pages → Trash):
 - Pages #253, 258, 282, 287, 313, 321, 324, 345, 542: empty Elementor drafts.
 - Template #64 Header (draft): unused, live header is #66.
 
-### Live checklist (do in WP Admin on vascricket.com)
+### Live checklist (do in WP Admin on vascricket.com, after uploading the plugin)
 
-0. Appearance → Customize → **Additional CSS**: delete everything in the box → Publish.
-   (It forced Cinzel capitals on every heading; the plugin now sets the heading font. A copy is in design-source/old-additional-css.css.)
-
-1. Pages → Trash these: **Home** (the one at `/home/`; do this BEFORE renaming "Home Updated" to "Home", so the two are not confused), **Refund and Returns Policy**,
-   **Blog Details Page**, and the 9 drafts named **Elementor #253, #258, #282, #287, #313, #321, #324, #345, #542**.
-2. Templates → Saved Templates → Header tab → trash the **draft** "Elementor Header #64" (keep #66).
-3. Code Snippets: when the plugin goes live, deactivate all published snippets (see architecture.md, "Deploying").
+1. Code Snippets: deactivate all published snippets (see [architecture.md](architecture.md#deploying-manual-no-ci)).
    #133 Video Showcase and #180 English willow bats are not in the plugin, so they simply go off with the rest.
+2. Appearance → Customize → **Additional CSS**: delete everything in the box → Publish.
+   (It forced Cinzel capitals on every heading; the plugin now sets the heading font.)
+3. Pages → Trash: **Home** (the one at `/home/`, NOT "Home Updated"), **Refund and Returns Policy**,
+   **Blog Details Page**, and the 9 drafts **Elementor #253, #258, #282, #287, #313, #321, #324, #345, #542**.
+4. Templates → Saved Templates → Header → trash the **draft** "Elementor Header #64" (keep #66).
+5. Rename page titles from the table above (after step 3, so the two "Home" pages are not confused).
+6. Home (#95) in Elementor: add a container with a Shortcode widget `[valence_home_reels]` right below
+   the one holding `[vas_home_intro]` (same settings as that container).
 
 Possible duplicates (probably separate SEO pages on purpose, keep unless decided otherwise):
 Bat Repair (#380) vs cricket-bat-repair-hyderabad (#576), Custom Bat Builder (#57) vs custom-cricket-bat-hyderabad (#556),

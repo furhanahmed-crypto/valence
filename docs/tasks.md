@@ -10,7 +10,13 @@
 - [x] Content separated into `data/` files with a brand manifest (`data/brand.php`)
 - [x] Redesigned: header, footer, Home (hero, the craft, shop by grade, happy customers, reviews), About Us
 - [x] Shared page banner component; reusable reveal animations (no library)
+- [x] Floating cricket icons; transparent bat cutouts in product cards; reviews autoplay (3 s)
 - [x] Docs: architecture, design, rules, tasks, pages
+
+## In progress
+
+- [ ] Home reels section: code and homepage placement done; needs the 4 remaining reel videos in
+      `assets/videos/reels/` (named by reel code, see data/home-reels.php)
 
 ## Next: redesign remaining pages
 
@@ -33,9 +39,8 @@ Follow [rules.md](rules.md): page banner, data file, per-section CSS, reveal att
 ## Go live (first time)
 
 - [ ] Fresh live backup (All-in-One WP Migration + UpdraftPlus)
-- [ ] `./zip.sh` → upload and activate the plugin on live
-- [ ] Deactivate all published WPCode snippets
-- [ ] Live checklist in [pages.md](pages.md): clear Customizer Additional CSS, trash pages, rename titles
+- [ ] `./zip.sh` → upload and activate the plugin ([architecture.md](architecture.md#deploying-manual-no-ci))
+- [ ] Work through the live checklist in [pages.md](pages.md)
 - [ ] Remove the 2 empty Elementor banner carousels above the homepage hero, if they show on live
 - [ ] Check every page on desktop and phone; check a test order flow without paying
 

@@ -14,6 +14,10 @@ return array(
 		array( 'icon' => 'ball', 'side' => 'left', 'offset' => '12%', 'rotate' => -14 ),
 		array( 'icon' => 'wicket', 'side' => 'right', 'offset' => '10%', 'rotate' => 10 ),
 	),
+	'home-reels'           => array(
+		array( 'icon' => 'bat', 'side' => 'left', 'offset' => '20%', 'rotate' => 16 ),
+		array( 'icon' => 'ball', 'side' => 'right', 'offset' => '12%', 'rotate' => -10 ),
+	),
 	'shop-by-grade'        => array(
 		array( 'icon' => 'bat', 'side' => 'left', 'offset' => '30%', 'rotate' => -18 ),
 		array( 'icon' => 'ball', 'side' => 'right', 'offset' => '14%', 'rotate' => 12 ),

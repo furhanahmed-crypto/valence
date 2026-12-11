@@ -27,7 +27,7 @@ return array(
 	'badge_label'     => 'From',
 	'badge_ring'      => 'English willow · Hand-carved in Hyderabad', // runs round the badge after the bat name
 
-	// Background photo: web copies of design-source/hero-bg.png
+	// Background photo (full size and a 900px copy for phones)
 	'background'      => array(
 		'src'    => 'images/hero-bg.jpg',
 		'small'  => 'images/hero-bg-900.jpg',

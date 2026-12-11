@@ -28,13 +28,14 @@ valence-sections/
 ├── sections/<name>.php         one file per section: markup and logic only
 ├── data/<name>.php             that section's text, links and images (returns an array)
 ├── data/brand.php              brand manifest: name, logo, phone, email, address, socials
-├── components/<name>.php       shared building blocks used by several sections (e.g. page-banner)
+├── components/<name>.php       shared building blocks: page-banner, floating-icons
 └── assets/
     ├── valence.css             design system: tokens, type, buttons, layout, shared pieces
     ├── motion.css / motion.js  reusable reveal animations
     ├── css/<name>.css          one stylesheet per section or component
     ├── js/<name>.js            one script per section, only where needed
-    └── images/                 web-ready images (originals in /design-source, not uploaded)
+    ├── images/                 web-ready images (logo, hero background, transparent bat photos)
+    └── videos/                 short videos (homepage reels)
 ```
 
 **One name ties a section together**, taken from its heading on the page:
@@ -67,6 +68,7 @@ valence-sections/
 | `valence_icon( 'arrow' \| 'chevron' \| 'chevron-down', $class )` | Inline SVG icon |
 | `valence_split_bat_name( $name )` | "VALENCE VICEROY (Grade 1)" → model "Viceroy", grade "Grade 1" |
 | `valence_page_banner( $banner )` | Component: the dark page banner (see [design.md](design.md)) |
+| `valence_floats( 'home-craft' )` | Component: drifting bat/ball/wicket icons for a section, set in `data/floating-icons.php` |
 
 ## Local development
 

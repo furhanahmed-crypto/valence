@@ -27,7 +27,7 @@ and [design.md](design.md) first.
 
 - Use tokens (`var(--vx-…)`); never hard-code colours, fonts or radii.
 - Scope every selector under `.vx` or a `vx-` class. Never style bare elements globally (exceptions are
-  documented in `valence.css`: body font, heading font).
+  documented in `valence.css`: page canvas, body font, heading font).
 - **Elementor beats plain selectors** like `.vx-hero__bg` (e.g. `.elementor img { height: auto }`).
   If a style is ignored, raise specificity with a `.vx` prefix (`.vx .vx-hero__bg`); never `!important`
   unless overriding Elementor's container padding.
@@ -63,5 +63,5 @@ and [design.md](design.md) first.
 ## Git
 
 - Commit format: `<type>: <description>` (feat, fix, refactor, docs, style, chore, perf).
-- No secrets, `.wpress`, `.sql` or zips in the repo (`.gitignore` blocks them).
+- No secrets, backups (`.wpress`, `.sql`, `.gz`) or zips in the repo (`.gitignore` blocks them).
 - Update [tasks.md](tasks.md) and, when pages change, [pages.md](pages.md) in the same commit.

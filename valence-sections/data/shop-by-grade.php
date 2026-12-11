@@ -16,7 +16,7 @@ return array(
 	'all_bats_link' => array( 'All English willow bats', '/shop/bats/english-willow/' ), // homepage only
 	'count'         => 9,
 
-	// Transparent bat photos (made with design-source/tools/cutout-bats.py), named by product slug:
+	// Transparent bat photos (studio background removed), named by product slug:
 	// assets/<cutouts>/<slug>.webp. A bat without one falls back to its WooCommerce image.
 	'cutouts'       => 'images/bats',
 

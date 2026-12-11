@@ -13,7 +13,7 @@ return array(
 	'legal_name'  => 'Valence Asta Sports Pvt Ltd',
 	'description' => 'Handcrafted English willow cricket bats, built for players who demand precision, power and performance at every level of the game.',
 
-	// White horizontal logo for dark backgrounds. Original artwork: design-source/logo-white.png.
+	// White horizontal logo for dark backgrounds
 	'logo'        => array(
 		'src'    => 'images/logo-white.png',
 		'width'  => 600,

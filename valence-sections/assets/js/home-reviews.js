@@ -1,10 +1,14 @@
 /*
  * HOME – Reviews: previous/next buttons and the "active" review.
  * The card nearest the middle of the row gets .is-active (larger, gold focus);
- * it moves as the row slides.
+ * it moves as the row slides. The row advances by itself every 3 seconds, looping back
+ * to the start. Using the buttons or swiping restarts the 3 seconds; a hidden tab pauses it.
  */
 (function () {
 	'use strict';
+
+	var AUTOPLAY_MS = 3000;
+	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	document.querySelectorAll('[data-vx-reviews]').forEach(function (section) {
 		var track = section.querySelector('.vx-reviews__track');
@@ -42,15 +46,42 @@
 			});
 		}
 
+		function slide(direction) {
+			var step = cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+			track.scrollBy({ left: step * direction, behavior: 'smooth' });
+		}
+
+		// Autoplay: next card every 3 s; at the end, back to the first
+		var timer = 0;
+		function restart() {
+			clearInterval(timer);
+			if (reduceMotion) {
+				return;
+			}
+			timer = setInterval(function () {
+				if (document.hidden) {
+					return;
+				}
+				var atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+				if (atEnd) {
+					track.scrollTo({ left: 0, behavior: 'smooth' });
+				} else {
+					slide(1);
+				}
+			}, AUTOPLAY_MS);
+		}
+		track.addEventListener('touchstart', restart, { passive: true });
+
 		buttons.forEach(function (button) {
 			button.addEventListener('click', function () {
-				var step = cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
-				track.scrollBy({ left: step * Number(button.dataset.vxDir), behavior: 'smooth' });
+				slide(Number(button.dataset.vxDir));
+				restart(); // a full 3 s after the visitor's own move
 			});
 		});
 
 		track.addEventListener('scroll', update, { passive: true });
 		window.addEventListener('resize', update);
 		update();
+		restart();
 	});
 })();
