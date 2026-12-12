@@ -204,13 +204,36 @@
 	transform: translateX(2px) rotate(-45deg);
 }
 
+/* WooCommerce product grid blocks (cart "New in store") laid out like .vx-bat-grid */
+.wc-block-grid .wc-block-grid__products {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: clamp(16px, 2.4vw, 28px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+/* [class][class] lifts this above WooCommerce's ".wc-block-grid.has-4-columns:not(.alignwide)…" rules */
+.wc-block-grid[class][class] .wc-block-grid__products .wc-block-grid__product.vx {
+	flex: none;
+	width: auto;
+	max-width: none;
+	font-size: 1rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	text-align: left;
+	background: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.vx-bat-card::before {
 		animation: none;
 	}
 }
 @media (max-width: 1000px) {
-	.vx-bat-grid {
+	.vx-bat-grid,
+	.wc-block-grid .wc-block-grid__products {
 		grid-template-columns: repeat(2, 1fr);
 	}
 }

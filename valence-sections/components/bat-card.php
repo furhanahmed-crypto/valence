@@ -65,3 +65,17 @@ function valence_bat_card( $product, $heading = 'h3' ) {
 	<?php
 	return ob_get_clean();
 }
+
+/**
+ * WooCommerce's product grid blocks (e.g. "New in store" on the empty cart) show our bat card too,
+ * so every product tile on the site looks the same. Keeps the block's <li> wrapper.
+ *
+ * @param string     $html    Block's own tile markup.
+ * @param object     $data    Block data (unused).
+ * @param WC_Product $product Product.
+ * @return string
+ */
+function valence_bat_card_in_blocks( $html, $data, $product ) {
+	return $product instanceof WC_Product ? '<li class="wc-block-grid__product vx">' . valence_bat_card( $product ) . '</li>' : $html;
+}
+add_filter( 'woocommerce_blocks_product_grid_item_html', 'valence_bat_card_in_blocks', 10, 3 );

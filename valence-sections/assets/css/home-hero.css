@@ -106,37 +106,28 @@
 
 /* Tablet and phone: text on top, the bats photo shown in full underneath */
 @media (max-width: 900px) {
+	/* Tablet and phone: the hero fills the first screen with the photo behind everything (cropped to fill,
+	   bats kept in view at the bottom). A dark wash from the top keeps the copy readable. */
 	.vx-hero {
-		display: flex;
-		flex-direction: column;
-		align-items: stretch;
-		min-height: 0;
-	}
-	.vx-hero::before {
-		display: none;
+		align-items: flex-start;
+		min-height: calc(100svh - 70px);
 	}
 	.vx .vx-hero__bg {
-		position: relative;
-		order: 2;
-		z-index: 0;
-		height: auto;
-		aspect-ratio: 1671 / 941; /* the photo's own shape: shown whole */
-		-webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
-		mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
-		margin-top: -40px;
+		object-fit: cover;
+		object-position: 80% 100%;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+	.vx-hero::before {
+		background: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.9) 42%, rgba(0, 0, 0, 0.74) 62%, rgba(0, 0, 0, 0.3) 86%, rgba(0, 0, 0, 0.1) 100%);
 	}
 	.vx-hero__inner {
-		order: 1;
-		padding-bottom: 0;
+		padding-bottom: 230px; /* leaves the bottom of the screen to the bats */
 	}
-	/* On phones the seal sits on the left, over the empty stadium at the top of the photo */
 	.vx .vx-hero__badge {
-		--ball-size: 140px;
-		position: relative;
-		z-index: 1;
-		right: auto;
-		bottom: auto;
-		margin: 32px auto -84px 0;
+		--ball-size: 130px;
+		right: 16px;
+		bottom: 16px;
 	}
 	.vx-hero__badge .vx-ball__ring text {
 		font-size: 11.5px;

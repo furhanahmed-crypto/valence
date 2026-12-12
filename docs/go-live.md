@@ -41,9 +41,12 @@ Allow about an hour, at a quiet time. Steps 3 and 4 go back to back.
      (Quick Edit → Title only, never the slug). Do this after the trash step so the two "Home" pages are not confused.
 7. **Homepage: 3 new sections.** Pages → Home Updated → Edit with Elementor. For each, duplicate the
    container holding `[vas_home_intro]` (right-click → Duplicate), change its Shortcode widget, and drag it into place:
-   - `[valence_home_marquee]` right below `[vas_home_intro]`
-   - `[valence_home_reels]` right below the marquee
-   - `[valence_philosophy]` at the very end, below `[testimonials_section]`
+   - `[va_home_marquee]` right below `[vas_home_intro]`
+   - `[va_home_reels]` right below the marquee
+   - `[va_philosophy]` at the very end, below `[testimonials_section]`
+
+   New sections use the clean `va_` names (all listed in `valence-sections/data/shortcodes.php`).
+   The shortcodes already on live pages keep their old names; both names work.
 
    Then **Update**. If two empty image carousels show above the hero, delete them too.
 8. **Refresh caches.** Elementor → Tools → **Regenerate Files & Data**. Settings → Permalinks → **Save**

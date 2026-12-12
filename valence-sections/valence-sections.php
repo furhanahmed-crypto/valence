@@ -196,3 +196,18 @@ function valence_sections_load_all() {
 	}
 }
 add_action( 'plugins_loaded', 'valence_sections_load_all', 6 );
+
+/**
+ * Registers the clean "va_" shortcode names from data/shortcodes.php as aliases of the originals,
+ * so [va_home_hero] and [valence_hero_section] render the same section. An original that is missing
+ * (its file was skipped) is left out.
+ */
+function valence_sections_register_va_shortcodes() {
+	global $shortcode_tags;
+	foreach ( valence_data( 'shortcodes' ) as $va_name => $original ) {
+		if ( isset( $shortcode_tags[ $original ] ) ) {
+			add_shortcode( $va_name, $shortcode_tags[ $original ] );
+		}
+	}
+}
+add_action( 'init', 'valence_sections_register_va_shortcodes', 20 );

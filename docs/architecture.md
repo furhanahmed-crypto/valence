@@ -45,6 +45,8 @@ valence-sections/
 `guide-`, `contact-`, `blog-`, `legal-`, `seo-`.
 
 **Shortcode names never change.** Live pages use them. A file can be renamed; its `add_shortcode()` tag cannot.
+Each shortcode also answers to a clean `va_` name (e.g. `[va_home_hero]`), mapped in `data/shortcodes.php`
+and registered on `init`; use the `va_` names on new pages.
 
 ## Loading order
 

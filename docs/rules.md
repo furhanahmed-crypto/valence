@@ -17,7 +17,8 @@ and [design.md](design.md) first.
 2. **Content lives in `data/`**: text, links, image paths, labels. Section files contain no copy.
    Business details (phone, email, address, socials, logo) come from `data/brand.php` only.
 3. **No `<style>` or `<script>` in section files.** No inline `style=""` except a one-off `--reveal-delay` and the photo wheel's starting `--s`/`--d`/`z-index`.
-4. **Never rename a shortcode tag.** Live pages use it. Keep the original callback function name too
+4. **Never rename a shortcode tag.** Live pages use it. Every shortcode also has a clean `va_` name
+   (`data/shortcodes.php`); new pages use that. A new section adds its `va_` name there. Keep the original callback function name too
    (the loader uses it to detect a still-active WPCode snippet).
 5. Shared building blocks go in `components/<name>.php` with styles in `assets/css/<name>.css`.
 6. New inner pages open with `valence_page_banner()`.
