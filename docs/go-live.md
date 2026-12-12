@@ -21,7 +21,10 @@ Allow about an hour, at a quiet time. Steps 3 and 4 go back to back.
 ## Steps
 
 1. **Back up live.** All-in-One WP Migration export and UpdraftPlus backup; download both.
-2. **Build the zip** on this Mac: `./zip.sh` → `valence-sections.zip` (about 3 MB).
+2. **Build the zip** on this Mac: `./zip.sh` → `valence-sections.zip` (about 14 MB, mostly the 5 reel videos).
+   If the upload is refused for size, raise the limit (Hostinger hPanel → PHP Configuration →
+   `upload_max_filesize` and `post_max_size` to 64M) or upload the unzipped folder to
+   `wp-content/plugins/` with the File Manager / SFTP.
 3. **Upload and activate.** WP Admin → Plugins → Add New → Upload Plugin → choose the zip → Install →
    **Activate**. (Later updates: same, then **Replace current with uploaded**.)
    Nothing crashes while the old snippets are still on (a clashing file is skipped and logged), but some

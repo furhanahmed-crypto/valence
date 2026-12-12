@@ -22,6 +22,8 @@ and [design.md](design.md) first.
 5. Shared building blocks go in `components/<name>.php` with styles in `assets/css/<name>.css`.
 6. New inner pages open with `valence_page_banner()`.
 7. Start a new section from `sections/_template.php`.
+8. Keep files under about 400 lines. A section that grows past that is split into numbered parts in
+   `sections/<name>/NN-<part>.php`, loaded by `sections/<name>.php` (see `account-page.php`).
 
 ## Styling
 

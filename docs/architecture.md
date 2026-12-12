@@ -26,6 +26,7 @@ are done by hand on live, from the checklist in [pages.md](pages.md).
 valence-sections/
 ├── valence-sections.php        loader + shared helpers + asset loading
 ├── sections/<name>.php         one file per section: markup and logic only
+├── sections/account/NN-*.php   My Account split into numbered parts (loaded by sections/account-page.php)
 ├── data/<name>.php             that section's text, links and images (returns an array)
 ├── data/brand.php              brand manifest: name, logo, phone, email, address, socials
 ├── components/<name>.php       shared building blocks: page-banner, floating-icons, bat-card, article
