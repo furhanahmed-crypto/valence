@@ -65,7 +65,7 @@ function valence_services_overview() {
 	ob_start();
 	echo valence_page_banner( $overview['banner'] ); // phpcs:ignore
 	?>
-	<section class="vx vx-bleed vx-section vx-section--paper vx-services">
+	<section class="vx vx-bleed vx-section vx-section--paper vx-stadium vx-stadium--floodlights vx-services">
 		<?php echo valence_floats( 'services-list' ); // phpcs:ignore ?>
 		<div class="vx-container">
 			<div class="vx-head" data-reveal-stagger>
@@ -83,7 +83,7 @@ function valence_services_overview() {
 		</div>
 	</section>
 
-	<section class="vx vx-bleed vx-section vx-section--dark vx-section--dark-2 vx-closing">
+	<section class="vx vx-bleed vx-section vx-section--dark vx-section--dark-2 vx-stadium vx-stadium--floodlights vx-closing">
 		<?php echo valence_floats( 'services-cta' ); // phpcs:ignore ?>
 		<div class="vx-container vx-closing__inner" data-reveal-stagger>
 			<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $cta['eyebrow'] ); ?></p>
@@ -170,7 +170,7 @@ function valence_service_page( $slug ) {
 		</div>
 	</section>
 
-	<section class="vx vx-bleed vx-section vx-section--paper vx-services vx-services--more">
+	<section class="vx vx-bleed vx-section vx-section--paper vx-stadium vx-stadium--floodlights vx-services vx-services--more">
 		<?php echo valence_floats( 'services-more' ); // phpcs:ignore ?>
 		<div class="vx-container">
 			<div class="vx-head" data-reveal-stagger>

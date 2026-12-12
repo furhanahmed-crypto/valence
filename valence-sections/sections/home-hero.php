@@ -78,17 +78,19 @@ function valence_hero_section_shortcode() {
 			</div>
 
 			<?php if ( $cheapest ) : ?>
-				<a class="vx-hero__badge" data-reveal="card" style="--reveal-delay: 700ms" href="<?php echo esc_url( $cheapest->get_permalink() ); ?>"
-					aria-label="<?php echo esc_attr( $data['badge_label'] . ' ' . wp_strip_all_tags( wc_price( $cheapest->get_price(), array( 'decimals' => 0 ) ) ) . ', ' . $cheapest->get_name() ); ?>">
-					<svg class="vx-hero__badge-ring" viewBox="0 0 200 200" aria-hidden="true">
-						<path id="vx-hero-badge-circle" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0" fill="none"/>
-						<text><textPath href="#vx-hero-badge-circle" textLength="512" lengthAdjust="spacing"><?php echo esc_html( $ring_text ); ?></textPath></text>
-					</svg>
-					<span class="vx-hero__badge-core" aria-hidden="true">
-						<span class="vx-hero__badge-label"><?php echo esc_html( $data['badge_label'] ); ?></span>
-						<span class="vx-hero__badge-price"><?php echo wp_kses_post( wc_price( $cheapest->get_price(), array( 'decimals' => 0 ) ) ); ?></span>
-					</span>
-				</a>
+				<?php
+				echo valence_ball_badge( // phpcs:ignore
+					array(
+						'ring'  => $ring_text,
+						'label' => $data['badge_label'],
+						'value' => wc_price( $cheapest->get_price(), array( 'decimals' => 0 ) ),
+						'href'  => $cheapest->get_permalink(),
+						'aria'  => $data['badge_label'] . ' ' . wp_strip_all_tags( wc_price( $cheapest->get_price(), array( 'decimals' => 0 ) ) ) . ', ' . $cheapest->get_name(),
+						'class' => 'vx-hero__badge',
+						'reveal_delay' => 700,
+					)
+				);
+				?>
 			<?php endif; ?>
 		</div>
 	</section>

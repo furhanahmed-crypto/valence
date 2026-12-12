@@ -23,6 +23,11 @@ return array(
 	'chat_label'   => 'Order on WhatsApp',
 	'chat_message' => 'Hi, I want to buy: %s %s', // product name, link
 	'zoom_label'   => 'Zoom image',
+	// Round badge on the main photo (components/ball-badge.php); the grade goes in front of the ring text
+	'ball'         => array(
+		'ring'  => 'English willow · Hand-carved in Hyderabad',
+		'label' => 'Valence',
+	),
 	'specs'        => 'Specifications',
 
 	// Short reasons to trust, under the buttons

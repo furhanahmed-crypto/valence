@@ -39,7 +39,7 @@ function valence_all_products() {
 	}
 
 	return valence_page_banner( $data['banner'] )
-		. '<section class="vx vx-bleed vx-section vx-grades"><div class="vx-container">'
+		. '<section class="vx vx-bleed vx-section vx-stadium vx-stadium--floodlights vx-grades"><div class="vx-container">'
 		. ( $cards ? '<div class="vx-bat-grid" data-reveal-stagger>' . $cards . '</div>' : '<p class="vx-lead">' . esc_html( $data['empty'] ) . '</p>' )
 		. '</div></section>';
 }

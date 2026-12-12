@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function valence_page_banner( $banner ) {
 	ob_start();
 	?>
-	<section class="vx vx-bleed vx-section vx-section--dark vx-page-banner">
+	<section class="vx vx-bleed vx-section vx-section--dark vx-stadium vx-stadium--floodlights vx-page-banner">
 		<div class="vx-container" data-reveal-stagger>
 			<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $banner['eyebrow'] ); ?></p>
 			<h1 class="vx-h1" data-reveal-text><?php echo esc_html( $banner['title'] ); ?></h1>

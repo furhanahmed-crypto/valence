@@ -1,6 +1,7 @@
 # Tasks
 
 ## Done
+- [x] Stadium photo backgrounds (page banners, happy customers, closing bands); the hero's ball badge is now a component, also on The Craft image and product photos
 - [x] Home: happy customers is a fanned card stack with a 3 s intro spin (essentia style, plain JS)
 - [x] Home: hero accent font (Brier on two key words), happy customers as a no-gap 6-column grid under "Delivered over 5000 smiles across India", reviews and reels on dark surfaces, active review uses The Craft ring
 

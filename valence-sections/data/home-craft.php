@@ -33,4 +33,10 @@ return array(
 		'alt'     => 'The six Valence Asta English willow bats, Soar to Sirius, standing on a stone plinth',
 		'caption' => 'The range, Soar to Sirius',
 	),
+	// The round badge on the image (components/ball-badge.php): text circling the edge, label and value in the middle
+	'ball'             => array(
+		'ring'  => 'The range · Soar · Alpha · Spectre · Aura · Viceroy · Sirius · ',
+		'label' => 'The range',
+		'value' => '6 bats',
+	),
 );

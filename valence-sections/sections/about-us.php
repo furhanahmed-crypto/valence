@@ -83,7 +83,7 @@ function valence_philosophy() {
 	$philosophy = valence_data( 'about-us' )['philosophy'];
 	ob_start();
 	?>
-	<section class="vx vx-bleed vx-section vx-section--dark vx-section--dark-2 vx-closing">
+	<section class="vx vx-bleed vx-section vx-section--dark vx-section--dark-2 vx-stadium vx-stadium--floodlights vx-closing">
 		<?php echo valence_floats( 'about-philosophy' ); // phpcs:ignore ?>
 		<div class="vx-container vx-closing__inner" data-reveal-stagger>
 			<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $philosophy['eyebrow'] ); ?></p>

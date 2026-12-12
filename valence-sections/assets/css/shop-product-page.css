@@ -28,6 +28,12 @@
 	cursor: zoom-in;
 	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.3);
 }
+/* Ball badge (components/ball-badge.php) on the main photo's bottom-left; the zoom icon is bottom-right */
+.vx .vx-product__ball {
+	--ball-size: 140px;
+	left: 18px;
+	bottom: 18px;
+}
 .vx .vx-product__stage img {
 	width: 100%;
 	height: auto;
@@ -432,5 +438,13 @@
 	.vx-ask summary {
 		padding: 18px;
 		font-size: 1.05rem;
+	}
+}
+
+@media (max-width: 560px) {
+	.vx .vx-product__ball {
+		--ball-size: 104px;
+		left: 12px;
+		bottom: 12px;
 	}
 }

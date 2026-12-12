@@ -75,81 +75,10 @@
    circle the edge and turn slowly; the price sits in the centre.
    Fixed size and offsets from the hero's bottom-right corner, so it never moves with screen size. */
 .vx .vx-hero__badge {
-	--badge-size: 200px;
-	position: absolute;
+	--ball-size: 200px;
 	right: 40px;
 	bottom: 24px;
-	display: grid;
-	place-items: center;
-	width: var(--badge-size);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	color: #fff;
-	background: radial-gradient(circle at 50% 30%, var(--vx-surface-2) 0%, var(--vx-surface-1) 72%);
-	box-shadow:
-		0 0 0 1px var(--vx-hairline),
-		0 0 0 6px var(--vx-surface-1),
-		0 0 0 7px var(--vx-hairline),
-		0 30px 60px -18px rgba(0, 0, 0, 0.9);
-	transition: scale 0.4s var(--vx-ease);
-}
-.vx .vx-hero__badge:hover {
-	scale: 1.05;
-	color: #fff;
-}
-.vx-hero__badge-ring {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	animation: vx-badge-spin 28s linear infinite;
-}
-.vx-hero__badge:hover .vx-hero__badge-ring {
-	animation-play-state: paused;
-}
-.vx-hero__badge-ring text {
-	fill: var(--vx-gold);
-	font-family: var(--vx-font-body);
-	font-size: 10.5px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-}
-@keyframes vx-badge-spin {
-	to {
-		rotate: 360deg;
-	}
-}
-/* Gold inner ring separating the circling text from the price */
-.vx-hero__badge-core {
-	display: grid;
-	place-items: center;
-	align-content: center;
-	gap: 2px;
-	width: 68%;
-	aspect-ratio: 1;
-	border-radius: 50%;
-	border: 1px solid var(--vx-hairline);
-	background: radial-gradient(circle at 50% 25%, rgba(201, 162, 90, 0.16), transparent 70%);
-}
-.vx-hero__badge-label {
-	font-size: 0.6rem;
-	font-weight: 700;
-	letter-spacing: 0.32em;
-	text-transform: uppercase;
-	color: var(--vx-gold);
-}
-.vx-hero__badge-price {
-	font-family: var(--vx-font-display);
-	font-size: calc(var(--badge-size) * 0.15);
-	line-height: 1.1;
-	background: linear-gradient(180deg, #fff 0%, var(--vx-gold-light) 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-}
-.vx-hero__badge-price .woocommerce-Price-amount,
-.vx-hero__badge-price bdi {
-	color: transparent;
+	z-index: auto;
 }
 
 /* Short laptop screens: tighter vertical spacing so the hero fits the first view */
@@ -202,14 +131,14 @@
 	}
 	/* On phones the seal sits on the left, over the empty stadium at the top of the photo */
 	.vx .vx-hero__badge {
-		--badge-size: 140px;
+		--ball-size: 140px;
 		position: relative;
 		z-index: 1;
 		right: auto;
 		bottom: auto;
 		margin: 32px auto -84px 0;
 	}
-	.vx-hero__badge-ring text {
+	.vx-hero__badge .vx-ball__ring text {
 		font-size: 11.5px;
 	}
 }

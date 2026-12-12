@@ -34,7 +34,7 @@ function valence_home_reels_shortcode() {
 
 	ob_start();
 	?>
-	<section class="vx vx-bleed vx-section vx-reels" data-vx-reels>
+	<section class="vx vx-bleed vx-section vx-stadium vx-stadium--evening vx-reels" data-vx-reels>
 		<?php echo valence_floats( 'home-reels' ); // phpcs:ignore ?>
 		<div class="vx-container">
 

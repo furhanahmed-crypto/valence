@@ -146,6 +146,17 @@ function valence_product_page( $atts ) {
 					<button type="button" class="vx-product__stage" data-zoom aria-label="<?php echo esc_attr( $data['zoom_label'] ); ?>">
 						<img src="<?php echo esc_url( $images[0][0] ); ?>" alt="<?php echo esc_attr( $h1 ); ?>" data-main fetchpriority="high">
 						<span class="vx-product__zoom"><?php echo valence_icon( 'zoom' ); // phpcs:ignore ?></span>
+						<?php
+						echo valence_ball_badge( // phpcs:ignore
+							array(
+								'ring'  => trim( $name['grade'] . ' · ' . $data['ball']['ring'], ' ·' ) . ' · ',
+								'label' => $data['ball']['label'],
+								'value' => $name['model'],
+								'tag'   => 'span', // inside the zoom button
+								'class' => 'vx-product__ball',
+							)
+						);
+						?>
 					</button>
 					<?php if ( count( $images ) > 1 ) : ?>
 						<div class="vx-product__thumbs">
@@ -232,7 +243,7 @@ function valence_product_page( $atts ) {
 		</section>
 
 		<?php if ( $related ) : ?>
-			<section class="vx-bleed vx-section vx-product-related">
+			<section class="vx vx-bleed vx-section vx-stadium vx-stadium--night vx-product-related">
 				<?php echo valence_floats( 'product-related' ); // phpcs:ignore ?>
 				<div class="vx-container">
 					<div class="vx-head" data-reveal-stagger>

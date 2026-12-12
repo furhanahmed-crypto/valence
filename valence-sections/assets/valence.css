@@ -556,3 +556,32 @@ button:focus {
 	font-size-adjust: 0.48;
 	letter-spacing: 0;
 }
+
+/* Stadium photo behind a section (free Unsplash photos, assets/images/stadium/, credits in docs/design.md).
+   Reverse vignette: the middle, where the content sits, stays near black; the photo shows faintly towards
+   the edges, so the section feels like a floodlit ground. Add .vx-stadium plus one photo modifier. */
+.vx.vx-stadium {
+	--vx-stadium-base: var(--vx-surface-1);
+	background:
+		radial-gradient(ellipse 62% 68% at 50% 50%, var(--vx-stadium-base) 30%, color-mix(in srgb, var(--vx-stadium-base) 72%, transparent) 72%, color-mix(in srgb, var(--vx-stadium-base) 50%, transparent) 100%),
+		linear-gradient(color-mix(in srgb, var(--vx-stadium-base) var(--vx-stadium-veil, 35%), transparent), color-mix(in srgb, var(--vx-stadium-base) var(--vx-stadium-veil, 35%), transparent)),
+		var(--vx-stadium-photo) center / cover no-repeat,
+		var(--vx-stadium-base);
+}
+.vx.vx-stadium.vx-section--paper,
+.vx.vx-stadium.vx-section--dark-2 {
+	--vx-stadium-base: var(--vx-surface-2);
+}
+/* Closing bands (Our Philosophy, CTAs): the photo stays faint so the statement leads */
+.vx.vx-stadium.vx-closing {
+	--vx-stadium-veil: 72%;
+}
+.vx-stadium--evening {
+	--vx-stadium-photo: url('images/stadium/stadium-evening.webp');
+}
+.vx-stadium--floodlights {
+	--vx-stadium-photo: url('images/stadium/stadium-floodlights.webp');
+}
+.vx-stadium--night {
+	--vx-stadium-photo: url('images/stadium/stadium-night.webp');
+}

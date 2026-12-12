@@ -166,7 +166,7 @@ function valence_blog() {
 				<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="vx-link vx-article__back"><?php echo esc_html( $data['labels']['back'] ); ?></a>
 			</div>
 		</section>
-		<section class="vx vx-bleed vx-section vx-section--paper vx-blog">
+		<section class="vx vx-bleed vx-section vx-section--paper vx-stadium vx-stadium--night vx-blog">
 			<?php echo valence_floats( 'blog-list' ); // phpcs:ignore ?>
 			<div class="vx-container">
 				<?php echo valence_blog_head( $data['more'], array( $data['labels']['back'], home_url( '/blog/' ) ) ); // phpcs:ignore ?>
@@ -177,7 +177,7 @@ function valence_blog() {
 	else :
 		echo valence_page_banner( $data['banner'] ); // phpcs:ignore
 		?>
-		<section class="vx vx-bleed vx-section vx-section--paper vx-blog">
+		<section class="vx vx-bleed vx-section vx-section--paper vx-stadium vx-stadium--night vx-blog">
 			<?php echo valence_floats( 'blog-list' ); // phpcs:ignore ?>
 			<div class="vx-container">
 				<?php echo valence_blog_head( $data['list'] ); // phpcs:ignore ?>

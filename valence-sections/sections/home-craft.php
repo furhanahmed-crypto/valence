@@ -85,7 +85,7 @@ function vas_h1_banner_section_shortcode() {
 
 	ob_start();
 	?>
-	<section class="vx vx-bleed vx-section vx-section--dark vx-craft">
+	<section class="vx vx-bleed vx-section vx-section--dark vx-stadium vx-stadium--night vx-craft">
 		<?php echo valence_floats( 'home-craft' ); // phpcs:ignore ?>
 		<div class="vx-container vx-craft__inner">
 
@@ -99,7 +99,19 @@ function vas_h1_banner_section_shortcode() {
 							alt="<?php echo esc_attr( $image['alt'] ); ?>"
 							loading="lazy">
 					</div>
-					<figcaption class="vx-craft__badge"><?php echo esc_html( $image['caption'] ); ?></figcaption>
+					<figcaption>
+						<?php
+						echo valence_ball_badge( // phpcs:ignore
+							array(
+								'ring'  => $data['ball']['ring'],
+								'label' => $data['ball']['label'],
+								'value' => $data['ball']['value'],
+								'aria'  => $image['caption'],
+								'class' => 'vx-craft__ball',
+							)
+						);
+						?>
+					</figcaption>
 				</div>
 			</figure>
 

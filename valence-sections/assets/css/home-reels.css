@@ -1,6 +1,7 @@
 /* HOME – Reels: five portrait videos on a dark band */
 
 .vx-reels {
+	--vx-stadium-base: var(--vx-surface-2);
 	background: var(--vx-surface-2);
 	color: #fff;
 }
