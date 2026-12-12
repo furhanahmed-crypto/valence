@@ -16,7 +16,7 @@ and [design.md](design.md) first.
    (+ `assets/js/<name>.js` only if it needs JavaScript). `<name>` comes from the section's heading.
 2. **Content lives in `data/`**: text, links, image paths, labels. Section files contain no copy.
    Business details (phone, email, address, socials, logo) come from `data/brand.php` only.
-3. **No `<style>` or `<script>` in section files.** No inline `style=""` except a one-off `--reveal-delay`.
+3. **No `<style>` or `<script>` in section files.** No inline `style=""` except a one-off `--reveal-delay` and the photo wheel's starting `--s`/`--d`/`z-index`.
 4. **Never rename a shortcode tag.** Live pages use it. Keep the original callback function name too
    (the loader uses it to detect a still-active WPCode snippet).
 5. Shared building blocks go in `components/<name>.php` with styles in `assets/css/<name>.css`.

@@ -130,26 +130,21 @@
 	display: none;
 }
 
-/* Tablet and phone: a swipeable row */
+/* Tablet and phone: no sideways scrolling. Reels wrap into rows (3 then 2 on tablet, 2-2-1 on phone)
+   and the last row is centred. */
 @media (max-width: 1000px) {
 	.vx-reels__row {
-		grid-template-columns: none;
-		grid-auto-flow: column;
-		grid-auto-columns: 40%;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-		padding-bottom: 4px;
-	}
-	.vx-reels__row::-webkit-scrollbar {
-		display: none;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
 	}
 	.vx .vx-reels__card {
-		scroll-snap-align: start;
+		width: calc((100% - 2 * clamp(12px, 1.6vw, 20px)) / 3);
 	}
 }
 @media (max-width: 560px) {
-	.vx-reels__row {
-		grid-auto-columns: 70%;
+	.vx .vx-reels__card {
+		width: calc((100% - 12px) / 2);
 	}
 }
+

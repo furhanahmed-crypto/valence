@@ -1,6 +1,7 @@
 # Tasks
 
 ## Done
+- [x] Home: happy customers is a fanned card stack with a 3 s intro spin (essentia style, plain JS)
 - [x] Home: hero accent font (Brier on two key words), happy customers as a no-gap 6-column grid under "Delivered over 5000 smiles across India", reviews and reels on dark surfaces, active review uses The Craft ring
 
 - [x] Audit of all WPCode snippets and pages; backups (All-in-One WP Migration + UpdraftPlus), 10 Dec 2026
@@ -47,5 +48,5 @@
 - Cart and checkout are WooCommerce blocks: their CSS targets WooCommerce class names, so re-check them after a WooCommerce update.
 
 ## Next
-- [ ] Add 6 more customer photos to `data/home-happy-customers.php` (grid is 3 rows of 6)
+- [ ] More customer photos in `data/home-happy-customers.php` make the stack feel bigger (12 now)
 - [ ] Dark-only surfaces on inner pages (white `#fff` and `vx-section--paper` sections on Services, Blog, Contact, Product, Cart, Builder, About)

@@ -1,4 +1,8 @@
-/* HOME – Happy customers (sections/home-happy-customers.php): photo grid on a dark band, no gaps */
+/* HOME – Happy customers (sections/home-happy-customers.php): photo cards spaced out along a wheel
+   arc, the front photo in the middle (Gemini's version). assets/js/home-happy-customers.js sets --s
+   (signed distance from the front) and --d (unsigned) on each card; this file turns them into the arc.
+   Neighbours overlap a little: the card on the right is always on top of the one on its left (z-index
+   follows --s, set by the script), for every card including the front one, so the order never flips. */
 
 .vx-customers {
 	overflow: hidden;
@@ -12,35 +16,85 @@
 	max-width: 360px;
 	font-size: 0.92rem;
 }
-.vx-customers__grid {
-	display: grid;
-	grid-template-columns: repeat(6, 1fr);
-	gap: 0;
-}
-.vx-customers__photo {
-	margin: 0;
-	aspect-ratio: 3 / 4;
+
+.vx-stack {
+	--card-w: clamp(220px, 21vw, 300px);
+	--fan-step: 10deg; /* neighbours overlap a little, so more photos fit in view */
+	--fan-radius: calc(var(--card-w) * 4.2);
+	position: relative;
+	height: calc(var(--card-w) * 4 / 3 + 120px);
 	overflow: hidden;
+	touch-action: pan-y;
+	outline: none;
 }
-.vx-customers__photo img {
+/* Set by the script until the wheel is in view (hidden at once), then removed: it fades in while the
+   intro spin runs */
+.vx-stack.is-waiting {
+	opacity: 0;
+}
+.vx-stack:not(.is-waiting) {
+	transition: opacity 0.9s var(--vx-ease);
+}
+
+.vx .vx-stack__card {
+	position: absolute;
+	left: 50%;
+	top: 24px;
+	width: var(--card-w);
+	aspect-ratio: 3 / 4;
+	margin-left: calc(var(--card-w) / -2);
+	padding: 0;
+	border: 0;
+	border-radius: 18px;
+	overflow: hidden;
+	background: var(--vx-surface-1);
+	cursor: pointer;
+	--angle: calc(var(--s, 0) * var(--fan-step));
+	transform:
+		translateX(calc(sin(var(--angle)) * var(--fan-radius)))
+		translateY(calc((1 - cos(var(--angle))) * var(--fan-radius)))
+		rotate(var(--angle))
+		scale(calc(1 - min(var(--d, 0), 3) * 0.06));
+	opacity: calc(max(0, 1 - max(0, var(--d, 0) - 3.2) * 0.8));
+	will-change: transform, opacity;
+	/* The theme gives every <button> "transition: all .3s". A transform transition would cut straight
+	   across the arc between frames (and fly the cards in on load); the JS moves every frame itself. */
+	transition: none;
+}
+.vx .vx-stack__card img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	filter: saturate(0.85);
-	transition: filter 0.5s var(--vx-ease), transform 0.8s var(--vx-ease);
 }
-.vx-customers__photo:hover img {
-	filter: saturate(1.1);
-	transform: scale(1.04);
+
+.vx .vx-stack__card.is-front {
+	box-shadow: 0 0 0 2px var(--vx-gold), 0 24px 50px -20px rgba(0, 0, 0, 0.85);
 }
-/* Smaller screens keep the same no-gap grid with fewer columns */
-@media (max-width: 900px) {
-	.vx-customers__grid {
-		grid-template-columns: repeat(3, 1fr);
-	}
+
+.vx .vx-stack__card.is-away {
+	visibility: hidden;
 }
-@media (max-width: 560px) {
-	.vx-customers__grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
+.vx .vx-stack__card:focus-visible {
+	outline: 2px solid var(--vx-gold);
+	outline-offset: 4px;
+}
+
+.vx-stack-nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	margin-top: 8px;
+}
+.vx-stack-nav__prev svg {
+	rotate: 180deg;
+}
+.vx-stack-nav__count {
+	min-width: 76px;
+	margin: 0;
+	text-align: center;
+	font-family: var(--vx-font-display);
+	font-size: 0.85rem;
+	letter-spacing: 0.18em;
+	color: var(--vx-muted-on-dark);
 }

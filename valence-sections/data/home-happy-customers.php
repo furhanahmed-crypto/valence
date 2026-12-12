@@ -14,8 +14,11 @@ return array(
 	'note'      => 'Every bat is collected from, or shipped out of, our Jubilee Hills workshop.',
 	'strip_label' => 'Photos of Valence Asta customers with their bats',
 	'photo_alt' => 'Valence Asta customer %d with a new English willow bat', // %d = photo number
+	'show_label' => 'Show photo %d', // %d = photo number
+	'prev_label' => 'Previous photo',
+	'next_label' => 'Next photo',
 
-	// Grid: six photos per row. Add photos in multiples of six (3 rows = 18).
+	// The stack: seven cards show at once, so use at least 8 photos (more photos = a longer intro spin feel).
 	'photos'    => array(
 		'/wp-content/uploads/2026/06/happy-customer-img-1.jpeg',
 		'/wp-content/uploads/2026/06/happy-customer-img-2.jpeg',
