@@ -15,7 +15,7 @@
 	flex-direction: column;
 	padding: 32px 30px 28px;
 	border-radius: 18px;
-	background: #fff;
+	background: var(--vx-surface-2);
 	border: 1px solid var(--vx-line);
 	color: var(--vx-text);
 	transition: transform 0.4s var(--vx-ease), box-shadow 0.4s var(--vx-ease), border-color 0.4s var(--vx-ease);
@@ -94,7 +94,7 @@
 
 /* Service page: intro and process steps beside the pricing card */
 .vx-service {
-	background: #fff;
+	background: var(--vx-surface-1);
 }
 .vx-service__inner {
 	display: grid;
@@ -136,12 +136,13 @@
 	left: 54px;
 	top: 78px;
 	bottom: -40px;
+	z-index: 2; /* over the next card, so it reaches that card's number */
 	width: 1px;
-	background: linear-gradient(180deg, var(--vx-gold), var(--vx-line));
+	background: linear-gradient(180deg, var(--vx-gold), color-mix(in srgb, var(--vx-gold) 25%, transparent));
 }
 .vx-service__step-num {
 	position: relative;
-	z-index: 1;
+	z-index: 3;
 	display: grid;
 	place-items: center;
 	width: 52px;
@@ -170,7 +171,7 @@
 	top: 120px;
 	padding: 34px 32px 32px;
 	border-radius: 22px;
-	background: var(--vx-ivory);
+	background: var(--vx-surface-2);
 	border: 1px solid var(--vx-line);
 	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.3);
 }

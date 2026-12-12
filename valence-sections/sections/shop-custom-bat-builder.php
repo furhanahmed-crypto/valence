@@ -173,7 +173,7 @@ function valence_custom_bat_builder() {
 
 				<div class="vx-builder__nav">
 					<button type="button" class="vx-btn vx-btn--outline" data-back hidden><?php echo esc_html( $labels['back'] ); ?></button>
-					<button type="button" class="vx-btn vx-btn--dark" data-next disabled><?php echo esc_html( $labels['next'] ); ?> <?php echo valence_icon( 'arrow' ); // phpcs:ignore ?></button>
+					<button type="button" class="vx-btn vx-btn--gold" data-next disabled><?php echo esc_html( $labels['next'] ); ?> <?php echo valence_icon( 'arrow' ); // phpcs:ignore ?></button>
 					<button type="submit" class="vx-btn vx-btn--gold" data-pay hidden><?php echo esc_html( $labels['pay'] ); ?> <?php echo valence_icon( 'arrow' ); // phpcs:ignore ?></button>
 					<p class="vx-builder__status" role="alert" data-status></p>
 				</div>

@@ -51,7 +51,7 @@
 	padding: clamp(24px, 3.4vw, 40px);
 	border: 1px solid var(--vx-line);
 	border-radius: 22px;
-	background: #fff;
+	background: var(--vx-surface-2);
 	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.3);
 }
 
@@ -99,7 +99,7 @@
 	padding: clamp(28px, 4vw, 44px);
 	border: 1px solid var(--vx-line);
 	border-radius: 22px;
-	background: #fff;
+	background: var(--vx-surface-2);
 	box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.5);
 }
 .vx-booking::backdrop {

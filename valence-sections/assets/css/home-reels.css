@@ -1,7 +1,11 @@
-/* HOME – Reels: five portrait videos on a white band */
+/* HOME – Reels: five portrait videos on a dark band */
 
 .vx-reels {
-	background: #fff;
+	background: var(--vx-surface-2);
+	color: #fff;
+}
+.vx-reels .vx-lead {
+	color: var(--vx-muted-on-dark);
 }
 
 .vx-reels__row {

@@ -3,11 +3,37 @@
 
 .vx-marquee {
 	--vx-marquee-speed: 32s;
+	position: relative;
 	overflow: hidden;
-	padding-block: 22px;
-	background: color-mix(in srgb, var(--vx-gold-light) 26%, var(--vx-paper));
-	border-block: 1px solid var(--vx-gold);
+	padding-block: 24px;
+	background: var(--vx-gold-wash);
 	white-space: nowrap;
+}
+/* Top and bottom borders: gold lines with two bright streaks, half the width apart (like the craft
+   image's ring). The top flows right, the bottom flows left. */
+.vx-marquee::before,
+.vx-marquee::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background:
+		linear-gradient(90deg, transparent 0 45%, var(--vx-gold-light) 80%, #f6e7c4 93%, transparent) 0 0 / 50% 100% repeat-x,
+		var(--vx-gold);
+	animation: vx-marquee-shine 3s linear infinite;
+}
+.vx-marquee::before {
+	top: 0;
+}
+.vx-marquee::after {
+	bottom: 0;
+	animation-direction: reverse;
+}
+@keyframes vx-marquee-shine {
+	to {
+		background-position: 100% 0;
+	}
 }
 .vx-marquee__track {
 	display: flex;
@@ -29,11 +55,14 @@
 	display: inline-flex;
 	align-items: center;
 	padding-inline: 36px 0;
-	font-family: var(--vx-font-display);
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-weight: 600;
+	font-size-adjust: 0.48;
 	font-size: clamp(1.35rem, 2.2vw, 1.75rem);
 	line-height: 1.4;
 	/* Deep gold so the words stay readable on the light gold band */
-	color: color-mix(in srgb, var(--vx-gold) 72%, var(--vx-text));
+	color: var(--vx-gold-ink);
 }
 .vx-marquee__group li::after {
 	content: '✦';
@@ -47,7 +76,9 @@
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.vx-marquee__track {
+	.vx-marquee__track,
+	.vx-marquee::before,
+	.vx-marquee::after {
 		animation: none;
 	}
 }

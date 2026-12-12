@@ -10,17 +10,21 @@
 	--vx-surface-2: #111113;
 	--vx-hairline: rgba(53, 53, 53, 0.599);
 	--vx-hover-on-dark: rgba(255, 255, 255, 0.06);
-	--vx-paper: #faf7f1;
+	--vx-paper: #111113; /* card / panel surface (same as surface-2: the site is dark only) */
+	--vx-ink: #17171a; /* dark text, only on light image backgrounds and gold */
 	--vx-ivory: #f3ede2;
+	--vx-gold-wash: color-mix(in srgb, #e4c88d 26%, #faf7f1); /* light gold band and bat cards */
+	--vx-gold-ink: color-mix(in srgb, #c9a25a 72%, #17171a); /* deep gold text on the wash */
 	--vx-gold: #c9a25a;
 	--vx-gold-light: #e4c88d;
-	--vx-text: #17171a;
-	--vx-muted: #6b665d;
+	--vx-text: #f3efe7;
+	--vx-muted: #a8a297;
 	--vx-muted-on-dark: #a8a297;
-	--vx-line: rgba(23, 23, 26, 0.1);
+	--vx-line: rgba(255, 255, 255, 0.12);
 	--vx-line-on-dark: rgba(255, 255, 255, 0.12);
 
-	--vx-font-display: 'Young Serif', Georgia, serif; /* one weight (400) only */
+	--vx-font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif; /* headings: the simple font */
+	--vx-font-heading: 'Cormorant Garamond', Georgia, serif; /* every heading, always italic */
 	--vx-font-body: 'Merriweather', Georgia, 'Times New Roman', serif;
 
 	--vx-radius: 14px;
@@ -65,15 +69,18 @@ html {
 body,
 body[class*="elementor-kit-"] {
 	overflow-x: clip;
-	background: #fff;
+	background: var(--vx-surface-1);
+	color: var(--vx-text);
 	font-family: var(--vx-font-body);
-	font-synthesis: none; /* never fake bold/italic: Young Serif has one weight */
+	font-synthesis: none; /* never fake bold/italic */
 }
 
 /* Every heading on the site uses the display font (replaces the old Customizer
    "Additional CSS" that forced Cinzel in capitals). body[class] beats Elementor's kit rules. */
 body[class] :is(h1, h2, h3, h4, h5, h6) {
-	font-family: var(--vx-font-display);
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-size-adjust: 0.48; /* Cormorant runs small: match the x-height of the old heading font */
 	font-weight: 400;
 }
 
@@ -100,9 +107,9 @@ button {
 [type=submit]:focus,
 button:hover,
 button:focus {
-	border-color: var(--vx-surface-1);
-	background-color: var(--vx-surface-1);
-	color: #fff;
+	border-color: var(--vx-gold);
+	background-color: transparent;
+	color: var(--vx-gold);
 }
 
 /* Remove Elementor's container padding around full-width sections, so they sit edge to edge */
@@ -116,14 +123,17 @@ button:focus {
 	padding: var(--vx-section-y) 0;
 }
 
-/* 1px line under every section: light line on light sections, hairline on dark ones */
+/* 1px line under every section: dark-ink line on light sections, light line on dark ones */
 .vx-section,
 .vx-hero {
 	border-bottom: 1px solid var(--vx-line);
 }
 .vx-section--dark,
-.vx-hero {
-	border-bottom-color: var(--vx-hairline);
+.vx-hero,
+.vx-reels,
+.vx-customers,
+.vx-reviews {
+	border-bottom-color: var(--vx-line-on-dark);
 }
 
 .vx-section--dark {
@@ -137,7 +147,7 @@ button:focus {
 }
 
 .vx-section--paper {
-	background: var(--vx-paper);
+	background: var(--vx-surface-2);
 }
 
 .vx-container {
@@ -283,25 +293,6 @@ button:focus {
 	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Dark: main action on light sections */
-.vx .vx-btn--dark,
-.vx .vx-btn--dark:hover {
-	color: #fff;
-}
-.vx .vx-btn--dark {
-	background-image:
-		linear-gradient(to bottom, color-mix(in srgb, var(--vx-surface-2) 85%, white), var(--vx-surface-1)),
-		linear-gradient(to bottom, color-mix(in srgb, var(--vx-surface-2) 70%, white), var(--vx-surface-1));
-	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.18),
-		inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-		0 1px 2px rgba(0, 0, 0, 0.3),
-		0 6px 14px rgba(0, 0, 0, 0.22);
-}
-.vx .vx-btn--dark:active {
-	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
 /* Ghost on dark: second action on dark sections. Clear face (the section shows through) and a real
    1px border, brighter on top. No gradient layers: behind a clear face they would tint the whole button. */
 .vx .vx-btn--ghost-light,
@@ -323,29 +314,41 @@ button:focus {
 	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Outline on light: secondary and icon buttons on light sections */
+/* Outline: second action and icon buttons. Clear face with a real 1px border (same look as ghost-light) */
 .vx .vx-btn--outline,
 .vx .vx-btn--outline:hover {
-	color: var(--vx-text);
+	color: #fff;
 }
 .vx .vx-btn--outline {
-	background-image:
-		linear-gradient(to bottom, #fff, color-mix(in srgb, var(--vx-paper) 96%, black)),
-		linear-gradient(to bottom, color-mix(in srgb, var(--vx-text) 12%, white), color-mix(in srgb, var(--vx-text) 30%, white));
-	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.8),
-		inset 0 -1px 0 rgba(0, 0, 0, 0.04),
-		0 1px 2px rgba(23, 23, 26, 0.1),
-		0 6px 14px rgba(23, 23, 26, 0.08);
+	background: transparent;
+	border-color: rgba(255, 255, 255, 0.24);
+	border-top-color: rgba(255, 255, 255, 0.42);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.vx .vx-btn--outline:active {
-	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(23, 23, 26, 0.08);
+.vx .vx-btn--outline:hover {
+	border-color: var(--vx-gold);
+	color: var(--vx-gold);
 }
 
-/* Round icon-only button */
+/* Round icon-only button (slider arrows): white glossy face, dark icon */
 .vx .vx-btn--icon {
 	width: 52px;
 	padding: 0;
+}
+.vx .vx-btn--outline.vx-btn--icon,
+.vx .vx-btn--outline.vx-btn--icon:hover {
+	color: var(--vx-ink);
+}
+.vx .vx-btn--outline.vx-btn--icon {
+	border-color: transparent;
+	background-image:
+		linear-gradient(to bottom, #fff, color-mix(in srgb, #faf7f1 96%, black)),
+		linear-gradient(to bottom, color-mix(in srgb, var(--vx-ink) 12%, white), color-mix(in srgb, var(--vx-ink) 30%, white));
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.8),
+		inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+		0 1px 2px rgba(0, 0, 0, 0.3),
+		0 6px 14px rgba(0, 0, 0, 0.25);
 }
 
 .vx .vx-link {
@@ -421,14 +424,14 @@ button:focus {
 	}
 }
 
-/* Photo in a white "print mat": thin border, soft lift, caption inside the mat with a gold dot */
+/* Photo in a dark "print mat": thin border, soft lift, caption inside the mat with a gold dot */
 .vx-mat {
 	margin: 0;
 	padding: 12px 12px 0;
 	border-radius: 26px;
-	background: #fff;
+	background: var(--vx-surface-2);
 	border: 1px solid var(--vx-line);
-	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.35);
+	box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
 }
 .vx-mat img {
 	width: 100%;
@@ -527,7 +530,8 @@ button:focus {
 	padding: 12px 16px;
 	border: 1px solid var(--vx-line);
 	border-radius: var(--vx-radius-sm);
-	background: #fff;
+	background: var(--vx-surface-1);
+	color: var(--vx-text);
 	font: inherit;
 	font-size: 0.95rem;
 	color: var(--vx-text);
@@ -540,4 +544,15 @@ button:focus {
 .vx .vx-field.is-invalid :is(input, select, textarea) {
 	border-color: #b3412e;
 	box-shadow: 0 0 0 3px rgba(179, 65, 46, 0.12);
+}
+
+/* Every heading: Cormorant Garamond italic (audemarspiguet.com style). Main headings stay weight 600. */
+.vx .vx-h1,
+.vx .vx-h2,
+.vx .vx-closing__title {
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-weight: 600;
+	font-size-adjust: 0.48;
+	letter-spacing: 0;
 }

@@ -3,7 +3,7 @@
 
 /* Article text: one readable column */
 .vx-article {
-	background: #fff;
+	background: var(--vx-surface-1);
 }
 .vx-prose {
 	max-width: 720px;
@@ -90,7 +90,7 @@
 	color: var(--vx-muted);
 }
 .vx-prose tbody tr:nth-child(odd) > td {
-	background: var(--vx-paper);
+	background: rgba(255, 255, 255, 0.04);
 }
 
 @media (max-width: 640px) {

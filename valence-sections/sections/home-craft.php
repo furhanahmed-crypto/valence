@@ -85,7 +85,7 @@ function vas_h1_banner_section_shortcode() {
 
 	ob_start();
 	?>
-	<section class="vx vx-bleed vx-section vx-section--paper vx-craft">
+	<section class="vx vx-bleed vx-section vx-section--dark vx-craft">
 		<?php echo valence_floats( 'home-craft' ); // phpcs:ignore ?>
 		<div class="vx-container vx-craft__inner">
 
@@ -121,7 +121,7 @@ function vas_h1_banner_section_shortcode() {
 				</ol>
 
 				<div class="vx-craft__actions" data-reveal>
-					<a href="<?php echo esc_url( $data['primary_action'][1] ); ?>" class="vx-btn vx-btn--dark"><?php echo esc_html( $data['primary_action'][0] ); ?></a>
+					<a href="<?php echo esc_url( $data['primary_action'][1] ); ?>" class="vx-btn vx-btn--gold"><?php echo esc_html( $data['primary_action'][0] ); ?></a>
 					<a href="<?php echo esc_url( $data['secondary_action'][1] ); ?>" class="vx-link"><?php echo esc_html( $data['secondary_action'][0] ); ?></a>
 				</div>
 			</div>

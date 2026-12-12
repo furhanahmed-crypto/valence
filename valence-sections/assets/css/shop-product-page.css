@@ -3,7 +3,7 @@
 
 /* Gallery beside the buy box */
 .vx-product {
-	background: #fff;
+	background: var(--vx-surface-1);
 	padding-block: clamp(32px, 5vw, 72px) var(--vx-section-y);
 }
 .vx-product__inner {
@@ -23,7 +23,7 @@
 	padding: 0;
 	border: 1px solid var(--vx-line);
 	border-radius: 22px;
-	background: #fff;
+	background: var(--vx-ivory);
 	overflow: hidden;
 	cursor: zoom-in;
 	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -40px rgba(23, 23, 26, 0.3);
@@ -64,7 +64,7 @@
 	padding: 0;
 	border: 1px solid var(--vx-line);
 	border-radius: 12px;
-	background: #fff;
+	background: var(--vx-ivory);
 	overflow: hidden;
 	cursor: pointer;
 	opacity: 0.6;
@@ -101,7 +101,9 @@
 }
 .vx .vx-product__title {
 	margin: 0 0 22px;
-	font-family: var(--vx-font-display);
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-size-adjust: 0.48;
 	font-size: clamp(1.9rem, 3.2vw, 2.7rem);
 	line-height: 1.12;
 	color: var(--vx-text);
@@ -251,7 +253,7 @@
 	margin-top: 40px;
 	border: 1px solid var(--vx-line);
 	border-radius: 18px;
-	background: #fff;
+	background: var(--vx-surface-2);
 }
 .vx-ask summary {
 	display: flex;
@@ -300,7 +302,7 @@
 	padding: 13px 16px;
 	border: 1px solid var(--vx-line);
 	border-radius: var(--vx-radius-sm);
-	background: var(--vx-paper);
+	background: var(--vx-surface-1);
 	font: inherit;
 	font-size: 0.92rem;
 	color: var(--vx-text);
@@ -323,7 +325,7 @@
 }
 
 .vx-product-related {
-	background: #fff;
+	background: var(--vx-surface-1);
 }
 
 /* Phone buy bar: slides up once the main buttons have scrolled away */

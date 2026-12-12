@@ -72,6 +72,22 @@
 .vx-motion [data-reveal-text].is-revealed .vx-split {
 	animation: vx-reveal-letter 0.6s var(--vx-reveal-ease) calc(var(--reveal-delay, 0s) + var(--split-delay, 0s)) both;
 }
+/* The same reveal played backwards, last letter first (rotating hero headlines) */
+.vx-motion [data-reveal-text].is-leaving .vx-split {
+	animation: vx-leave-letter 0.5s cubic-bezier(0.64, 0, 0.78, 0) var(--split-out, 0s) both;
+}
+@keyframes vx-leave-letter {
+	from {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+	to {
+		opacity: 0;
+		transform: translateY(0.35em);
+		filter: blur(8px);
+	}
+}
 @keyframes vx-reveal-letter {
 	from {
 		opacity: 0;

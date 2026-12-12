@@ -1,6 +1,6 @@
 /* SHOP – Shop by grade (sections/shop-by-grade.php). Cards and grid: components/bat-card.php */
 .vx-grades {
-	background: #fff;
+	background: var(--vx-surface-1);
 }
 /* Homepage: the grid sits on the dark band; the bat cards stay light */
 .vx-grades.vx-section--dark {

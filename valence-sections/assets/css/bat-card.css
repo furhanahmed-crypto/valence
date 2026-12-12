@@ -1,45 +1,82 @@
-/* COMPONENT – Bat card (components/bat-card.php): product card with the transparent cutout,
-   grade chip, name, price. .vx-bat-grid lays them out (Shop by grade, You may also like). */
+/* COMPONENT – Bat card (components/bat-card.php): the bat on a light gold stage with its name written
+   large behind it, then a dark band where the name leads in big italic, price and a round arrow below.
+   .vx-bat-grid lays them out (Shop by grade, all products, You may also like). */
 .vx-bat-grid {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: clamp(16px, 2.4vw, 28px);
 }
 .vx .vx-bat-card {
+	position: relative;
 	display: flex;
 	flex-direction: column;
-	border-radius: 18px;
-	background: var(--vx-paper);
-	border: 1px solid var(--vx-line);
+	border-radius: 20px;
+	background: var(--vx-surface-2);
 	overflow: hidden;
 	color: var(--vx-text);
-	transition: transform 0.4s var(--vx-ease), box-shadow 0.4s var(--vx-ease), border-color 0.4s var(--vx-ease);
+	transition: transform 0.5s var(--vx-ease), box-shadow 0.5s var(--vx-ease);
 }
 .vx .vx-bat-card:hover {
 	transform: translateY(-6px);
-	border-color: rgba(201, 162, 90, 0.6);
-	box-shadow: 0 30px 60px -30px rgba(23, 23, 26, 0.35);
+	box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--vx-gold) 55%, transparent);
 	color: var(--vx-text);
 }
-/* Two tones: the bat sits on warm ivory with a soft gold glow, the text below on paper */
+/* Gold border with the two travelling streaks (ring defined in home-craft.css). On a pseudo-element:
+   the card's own animation belongs to the scroll reveal. */
+.vx-bat-card::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	padding: 2px;
+	border-radius: inherit;
+	background: var(--vx-ring), linear-gradient(rgba(201, 162, 90, 0.35), rgba(201, 162, 90, 0.35));
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	animation: vx-ring 6s linear infinite;
+	pointer-events: none;
+}
+
+/* Stage: light gold, soft spotlight, the model name as a large faint watermark behind the bat */
 .vx-bat-card__img {
 	position: relative;
-	background:
-		radial-gradient(60% 50% at 50% 45%, color-mix(in srgb, var(--vx-gold-light) 28%, transparent), transparent 75%),
-		var(--vx-ivory);
-	border-bottom: 1px solid var(--vx-line);
-	aspect-ratio: 4 / 4.4;
+	isolation: isolate;
+	aspect-ratio: 4 / 4.2;
 	overflow: hidden;
+	background:
+		radial-gradient(55% 45% at 50% 42%, rgba(255, 255, 255, 0.9), transparent 75%),
+		var(--vx-gold-wash);
+}
+.vx-bat-card__mark {
+	position: absolute;
+	left: 50%;
+	top: 52%;
+	z-index: -1;
+	translate: -50% -50%;
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-weight: 600;
+	font-size: clamp(4rem, 9vw, 7.5rem);
+	line-height: 1;
+	white-space: nowrap;
+	color: color-mix(in srgb, var(--vx-gold) 22%, transparent);
+	transition: color 0.6s var(--vx-ease), letter-spacing 0.8s var(--vx-ease);
+}
+.vx-bat-card:hover .vx-bat-card__mark {
+	color: color-mix(in srgb, var(--vx-gold) 34%, transparent);
+	letter-spacing: 0.04em;
 }
 .vx-bat-card__img img {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
-	padding: 8%;
-	transition: transform 0.6s var(--vx-ease);
+	padding: 9% 8% 6%;
+	filter: drop-shadow(0 18px 18px rgba(23, 23, 26, 0.18));
+	transition: transform 0.7s var(--vx-ease);
 }
 .vx-bat-card:hover .vx-bat-card__img img {
-	transform: scale(1.05);
+	transform: translateY(-6px) scale(1.04);
 }
 .vx-bat-card__chip,
 .vx-bat-card__sale {
@@ -48,50 +85,76 @@
 	z-index: 1;
 	padding: 6px 12px;
 	border-radius: 999px;
-	font-size: 0.68rem;
+	font-size: 0.66rem;
 	font-weight: 600;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
 }
 .vx-bat-card__chip {
 	left: 16px;
 	background: var(--vx-surface-1);
-	color: #fff;
+	color: var(--vx-gold-light);
 }
 .vx-bat-card__sale {
 	right: 16px;
 	background: var(--vx-gold);
-	color: var(--vx-surface-1);
+	color: var(--vx-ink);
 }
+
+/* Dark band: brand, the name large in italic, then price and the arrow */
 .vx-bat-card__info {
 	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 12px;
-	padding: 22px 24px 8px;
+	flex-direction: column;
+	flex: 1;
+	padding: 24px 26px 24px;
+	border-top: 1px solid color-mix(in srgb, var(--vx-gold) 45%, transparent);
 }
 .vx-bat-card__brand {
-	margin: 0 0 2px;
-	font-size: 0.68rem;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 6px;
+	font-size: 0.66rem;
 	font-weight: 600;
-	letter-spacing: 0.22em;
+	letter-spacing: 0.28em;
 	text-transform: uppercase;
-	color: var(--vx-muted);
+	color: var(--vx-gold);
+}
+.vx-bat-card__brand::before {
+	content: '';
+	width: 22px;
+	height: 1px;
+	background: var(--vx-gold);
 }
 .vx .vx-bat-card__model {
-	margin: 0;
-	font-family: var(--vx-font-display);
-	font-size: 1.45rem;
-	font-weight: 400;
-	line-height: 1.2;
-	color: var(--vx-text);
+	margin: 0 0 20px;
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-size-adjust: 0.48;
+	font-size: clamp(2rem, 2.6vw, 2.5rem);
+	font-weight: 600;
+	line-height: 1.05;
+	color: #fff;
 	text-transform: none;
+	transition: color 0.4s var(--vx-ease);
+}
+.vx-bat-card:hover .vx-bat-card__model {
+	color: var(--vx-gold-light);
+}
+.vx-bat-card__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: auto;
+	padding-top: 18px;
+	border-top: 1px solid var(--vx-line);
 }
 .vx-bat-card__price {
-	text-align: right;
-	font-size: 1rem;
-	font-weight: 600;
-	color: var(--vx-text);
+	font-family: var(--vx-font-display);
+	font-size: 1.15rem;
+	font-weight: 500;
+	color: var(--vx-gold-light);
 	white-space: nowrap;
 }
 .vx-bat-card__price del {
@@ -106,27 +169,46 @@
 .vx-bat-card__cta {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	margin: 10px 24px 24px;
-	font-size: 0.74rem;
+	gap: 12px;
+	font-size: 0.68rem;
 	font-weight: 600;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
 	color: var(--vx-muted);
 	transition: color 0.3s var(--vx-ease);
 }
-.vx-bat-card__cta svg {
-	width: 15px;
-	height: 15px;
-	transition: transform 0.3s var(--vx-ease);
+.vx-bat-card__arrow {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	border: 1px solid color-mix(in srgb, var(--vx-gold) 60%, transparent);
+	color: var(--vx-gold);
+	transition: background 0.4s var(--vx-ease), color 0.4s var(--vx-ease), border-color 0.4s var(--vx-ease);
+}
+.vx-bat-card__arrow svg {
+	width: 16px;
+	height: 16px;
+	transition: transform 0.4s var(--vx-ease);
 }
 .vx-bat-card:hover .vx-bat-card__cta {
-	color: var(--vx-gold);
+	color: #fff;
 }
-.vx-bat-card:hover .vx-bat-card__cta svg {
-	transform: translateX(4px);
+.vx-bat-card:hover .vx-bat-card__arrow {
+	border-color: var(--vx-gold);
+	background: var(--vx-gold);
+	color: var(--vx-ink);
+}
+.vx-bat-card:hover .vx-bat-card__arrow svg {
+	transform: translateX(2px) rotate(-45deg);
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.vx-bat-card::before {
+		animation: none;
+	}
+}
 @media (max-width: 1000px) {
 	.vx-bat-grid {
 		grid-template-columns: repeat(2, 1fr);
@@ -140,24 +222,35 @@
 		top: 10px;
 		left: 10px;
 		padding: 4px 9px;
-		font-size: 0.6rem;
+		font-size: 0.58rem;
 		letter-spacing: 0.08em;
 	}
 	.vx-bat-card__info {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 4px;
-		padding: 14px 14px 4px;
+		padding: 14px 14px 14px;
+	}
+	.vx-bat-card__brand {
+		font-size: 0.58rem;
+		letter-spacing: 0.2em;
+	}
+	.vx-bat-card__brand::before {
+		width: 12px;
 	}
 	.vx .vx-bat-card__model {
-		font-size: 1.1rem;
+		margin-bottom: 12px;
+		font-size: 1.5rem;
+	}
+	.vx-bat-card__foot {
+		padding-top: 12px;
 	}
 	.vx-bat-card__price {
-		text-align: left;
-		font-size: 0.88rem;
+		font-size: 0.9rem;
 	}
 	.vx-bat-card__cta {
-		margin: 6px 14px 16px;
-		font-size: 0.66rem;
+		font-size: 0;
+		gap: 0;
+	}
+	.vx-bat-card__arrow {
+		width: 32px;
+		height: 32px;
 	}
 }

@@ -1,32 +1,26 @@
+/* HOME – Happy customers (sections/home-happy-customers.php): photo grid on a dark band, no gaps */
+
 .vx-customers {
 	overflow: hidden;
-	background: #fff;
+	background: var(--vx-surface-2);
+	color: #fff;
+}
+.vx-customers .vx-lead {
+	color: var(--vx-muted-on-dark);
 }
 .vx-customers__note {
 	max-width: 360px;
 	font-size: 0.92rem;
 }
-.vx-customers__strip {
-	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.vx-customers__track {
-	display: flex;
-	gap: 20px;
-	width: max-content;
-	animation: vx-customers-scroll 70s linear infinite;
-}
-.vx-customers__strip:hover .vx-customers__track {
-	animation-play-state: paused;
+.vx-customers__grid {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 0;
 }
 .vx-customers__photo {
 	margin: 0;
-	width: clamp(200px, 20vw, 280px);
 	aspect-ratio: 3 / 4;
-	border-radius: 18px;
 	overflow: hidden;
-	flex-shrink: 0;
-	box-shadow: 0 0 0 1px var(--vx-line);
 }
 .vx-customers__photo img {
 	width: 100%;
@@ -39,22 +33,14 @@
 	filter: saturate(1.1);
 	transform: scale(1.04);
 }
-@keyframes vx-customers-scroll {
-	to {
-		transform: translateX(calc(-50% - 10px));
+/* Smaller screens keep the same no-gap grid with fewer columns */
+@media (max-width: 900px) {
+	.vx-customers__grid {
+		grid-template-columns: repeat(3, 1fr);
 	}
 }
-@media (prefers-reduced-motion: reduce) {
-	.vx-customers__track {
-		width: auto;
-		overflow-x: auto;
-		padding: 0 var(--vx-gutter);
-		scroll-snap-type: x mandatory;
-	}
-	.vx-customers__photo {
-		scroll-snap-align: start;
-	}
-	.vx-customers__photo[aria-hidden="true"] {
-		display: none;
+@media (max-width: 560px) {
+	.vx-customers__grid {
+		grid-template-columns: repeat(2, 1fr);
 	}
 }

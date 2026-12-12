@@ -95,6 +95,7 @@
 		});
 	});
 
+	window.vxSplitText = splitText; // used by the hero headline rotation (assets/js/home-hero.js)
 	document.querySelectorAll('[data-reveal-text]').forEach(splitText);
 
 	var waiting = Array.prototype.slice.call(document.querySelectorAll('[data-reveal], [data-reveal-text]'));

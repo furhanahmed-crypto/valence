@@ -28,7 +28,9 @@
 }
 .vx-builder__title {
 	display: block;
-	font-family: var(--vx-font-display);
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-size-adjust: 0.48;
 	font-size: clamp(1.7rem, 3vw, 2.5rem);
 	line-height: 1.12;
 	color: var(--vx-text);
@@ -69,7 +71,7 @@
 	padding: 24px 22px 22px;
 	border: 1px solid var(--vx-line);
 	border-radius: 18px;
-	background: #fff;
+	background: var(--vx-surface-2);
 	transition: transform 0.3s var(--vx-ease), border-color 0.3s, box-shadow 0.3s;
 }
 .vx-choice:hover .vx-choice__card {
@@ -86,7 +88,9 @@
 }
 .vx-choice__title {
 	padding-right: 30px;
-	font-family: var(--vx-font-display);
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-size-adjust: 0.48;
 	font-size: 1.2rem;
 	line-height: 1.25;
 	color: var(--vx-text);

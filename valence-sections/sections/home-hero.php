@@ -59,9 +59,9 @@ function valence_hero_section_shortcode() {
 		<div class="vx-container vx-hero__inner">
 			<div class="vx-hero__copy" data-reveal-stagger>
 				<p class="vx-eyebrow" data-reveal="blur"><?php echo esc_html( $data['eyebrow'] ); ?></p>
-				<h1 class="vx-h1 vx-hero__title" data-reveal-text>
-					<?php echo esc_html( $data['title'] ); ?>
-					<span class="vx-gold"><?php echo esc_html( $data['title_highlight'] ); ?></span>
+				<h1 class="vx-h1 vx-hero__title" data-reveal-text data-hero-titles="<?php echo esc_attr( wp_json_encode( $data['titles'] ) ); ?>">
+					<?php echo esc_html( $data['titles'][0][0] ); ?>
+					<span class="vx-gold"><?php echo esc_html( $data['titles'][0][1] ); ?></span>
 				</h1>
 				<p class="vx-lead vx-hero__lead" data-reveal="blur"><?php echo esc_html( $data['lead'] ); ?></p>
 

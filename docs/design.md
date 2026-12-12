@@ -12,19 +12,21 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 | `--vx-surface-2` | `#111113` | The **smaller** of two touching dark areas (header, dropdowns, phone menu, the closing band above the footer) |
 | `--vx-hairline` | grey, 1px | Line between dark areas and under dark sections |
 | `--vx-hover-on-dark` | white 6% | Hover tint on dark (not a new colour) |
-| `--vx-paper` / `--vx-ivory` | warm off-whites | Light section backgrounds, card fills |
+| `--vx-paper` / `--vx-ivory` | `#111113` / warm off-white | `paper` = card and panel fill (same as surface-2); `ivory` = light backdrop behind product images only |
 | `--vx-gold` / `--vx-gold-light` | brand gold | Eyebrows, accents, main buttons, focus |
-| `--vx-text` / `--vx-muted` | ink / grey-brown | Body text on light |
+| `--vx-text` / `--vx-muted` / `--vx-ink` | light / warm grey / dark ink | Text on dark; `--vx-ink` only on light image backdrops and gold |
 | `--vx-muted-on-dark` | warm grey | Secondary text on dark |
-| `--vx-line` / `--vx-line-on-dark` | 10% ink / 12% white | Borders inside sections |
+| `--vx-line` / `--vx-line-on-dark` | 12% white | Borders inside sections |
 
 **Dark surface rule:** use `surface-1` everywhere. When two dark areas touch, the smaller one takes
 `surface-2` and a 1px `--vx-hairline` separates them (`.vx-section--dark-2` for a section).
 
 ## Typography
 
-- **Headings: Young Serif** (`--vx-font-display`), weight 400 only, normal case. Applied to every
-  `h1–h6` site-wide. Fake bold is turned off (`font-synthesis: none`).
+- **Headings: Cormorant Garamond italic** (`--vx-font-heading`), every h1–h6, in the style of
+  audemarspiguet.com's italic headings (they use the licensed Times Now; Cormorant Garamond is their own
+  fallback). `font-size-adjust: 0.48` keeps it as large as the old heading font. Main headings stay weight 600.
+- **Display (non-heading) text: Inter** (`--vx-font-display`): stats, prices, the marquee, step numbers.
 - **Body: Merriweather** (`--vx-font-body`), weights 400–700 (variable font).
 - **One `<h1>` per page.** Section titles are `<h2>`.
 - `.vx-eyebrow` small gold caps label with a leading line, above every section title.
@@ -36,12 +38,12 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 - `.vx-container` max 1240px, side gutter `--vx-gutter`. `.vx-section` vertical rhythm `--vx-section-y`.
 - `.vx-bleed` makes a section full width even inside a boxed Elementor container.
 - The page canvas (`<html>`) is `surface-1` so the overscroll bounce above the header and below the
-  footer is black; `<body>` stays white. Never give `<body>` a dark background (old pages rely on it).
-- **Every section ends with a 1px bottom border** (`--vx-line` on light, `--vx-hairline` on dark).
-- Section backgrounds alternate: dark, paper, white, dark, paper… Two white sections may touch when the
-  1px `--vx-line` border between them is enough (Home: happy customers, reviews).
-- Homepage order: hero (dark) · the craft (paper) · marquee (light gold) · reels (white) · shop by grade
-  (dark, homepage only) · happy customers (white) · reviews (white) · philosophy (surface-2) · footer (surface-1). The footer's "Made for you" band shows on every page except Home.
+  footer is black, and so is `<body>`: **the site is dark only**. White or light gold appears only behind product images, on the marquee and on bat cards.
+- **Every section ends with a 1px bottom border** (`--vx-line-on-dark`).
+- Section backgrounds alternate `surface-1` / `surface-2` (`.vx-section--dark`, `.vx-section--paper` = surface-2).
+  Cards on a section use `surface-2` with a 12% white border.
+- Homepage order: hero (surface-1) · marquee (gold wash) · the craft (surface-1) · reels (surface-2) · shop by grade
+  (surface-1) · happy customers (surface-2) · reviews (surface-1) · philosophy (surface-2) · footer (surface-1). The footer's "Made for you" band shows on every page except Home.
 - `.vx-head` section header: title block on the left, an action (link or buttons) on the right.
 - Breakpoints in use: 1200, 1024 (header switches to phone menu), 1000, 900 (two columns stack),
   640, 560 (phone). Short laptops: `max-height: 780px`.
@@ -52,8 +54,9 @@ All classes are prefixed `vx-` and scoped under `.vx`, so they never touch Eleme
 |---|---|
 | **Page banner** `valence_page_banner()` | **Standard opening for every inner page.** Dark band with a soft gold glow: eyebrow, the page's `<h1>` (smaller than the home hero), an italic one-line lead, optional stats row. Used on About, Services, service pages, Cart, Checkout. The product page opens with its gallery instead. |
 | `.vx-stats` | Row of value-over-label stats with thin dividers (hero, page banner) |
-| `.vx-mat` | Photo in a white "print mat": 12px white border, thin outline, soft lift, caption with a gold dot |
-| `.vx-craft__frame` (The Craft) | The main product image: a gold ring with a bright streak and glow travelling one way around it (`@property` + `conic-gradient`, 6 s), caption as a dark-glass badge with a gold dot on the bottom-left; behind the cut-out bats, on `--vx-ivory`, a fine gold star sky ported from the essentia hero (tiny painted stars drifting slowly, 24 tiny stars twinkling by opacity only, 6 rare glints with a hairline cross in the margins); ring and stars stay still for reduced motion |
+| `.vx-mat` | Photo in a dark "print mat": surface-2 frame, hairline, deep shadow, caption with a gold dot |
+| `.vx-reviews__card.is-active` | The active review's border is the same travelling gold ring as The Craft (`--vx-ring`, defined in `home-craft.css` for both) |
+| `.vx-craft__frame` (The Craft) | The main product image: a 2px gold ring with two soft streaks and glows, half a lap apart (same ring on the active review and bat cards), travelling one way around it (`@property` + `conic-gradient`, 6 s), caption as a dark-glass badge with a gold dot on the bottom-left; behind the cut-out bats, on `--vx-ivory`, a fine gold star sky ported from the essentia hero (tiny painted stars drifting slowly, 24 tiny stars twinkling by opacity only, 6 rare glints with a hairline cross in the margins); ring and stars stay still for reduced motion |
 | `.vx-link` | Text link in caps with a gold underline |
 | **Floating icons** `valence_floats()` | Faint bat, ball and wicket outlines drifting behind a section (desktop only); ink on light, gold on dark |
 | **Bat card** `valence_bat_card( $product )` in a `.vx-bat-grid` | Product card in two tones: the bat on warm ivory with a soft gold glow, name and price on paper (Shop by grade, All Products, You may also like) |
@@ -76,7 +79,6 @@ Base `.vx-btn` (pill, caps, lifts 1px on hover, presses on click) plus one varia
 | Variant | Use |
 |---|---|
 | `vx-btn--gold` | The main call to action, on any background |
-| `vx-btn--dark` | Main action on light sections |
 | `vx-btn--ghost-light` | Second action on dark sections (clear face, real 1px border) |
 | `vx-btn--outline` | Second action on light sections |
 | `vx-btn--icon` | Add to make a round icon-only button (e.g. slider arrows) |
@@ -98,6 +100,10 @@ Content reveals once as it scrolls into view. Add attributes in markup; no JavaS
 | `data-reveal-text` | Letters write in one by one | Every `h1`/`h2` section title |
 | `data-reveal-text="words"` | Words write in one by one | Long statements (quotes) |
 | `data-reveal-stagger` (on a parent) | Children follow one another (90ms apart) | Section heads, grids, step lists |
+| `.vx-marquee` | Gold wash (`--vx-gold-wash`), deep gold text (`--vx-gold-ink`), top and bottom gold lines with travelling streaks |
+| `.vx-bat-card` | Bat on a gold-wash stage with its model name as a large faint italic watermark behind it; dark band below with a gold brand line, the name large in Cormorant italic, then price and a round gold arrow; 2px travelling gold ring |
+| `.vx-customers__grid` | Happy customers: static grid, no gaps, 6 per row (3 on tablet, 2 on phone) |
+| `data-hero-titles` (hero `<h1>` only) | Headlines take turns every 3 s: each writes in letter by letter, holds, then leaves in reverse (last letter first); the heading keeps the tallest one's height | The homepage hero (`assets/js/home-hero.js`, headlines in `data/home-hero.php`) |
 
 Optional `style="--reveal-delay: 700ms"` for a one-off delay. Put reveals on wrappers, not on
 elements whose own hover changes `filter`. Reduced-motion visitors see everything at once.

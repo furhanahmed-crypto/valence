@@ -187,7 +187,7 @@ function valence_product_page( $atts ) {
 					<p class="vx-product__stock<?php echo $in_stock ? '' : ' is-out'; ?>" data-reveal><?php echo esc_html( $in_stock ? $data['in_stock'] : $data['out_of_stock'] ); ?></p>
 
 					<div class="vx-product__actions" data-buy-actions data-reveal>
-						<button type="button" class="vx-btn vx-btn--dark" data-add-to-cart="<?php echo esc_attr( $id ); ?>" <?php disabled( ! $in_stock ); ?>><?php echo esc_html( $data['add_label'] ); ?></button>
+						<button type="button" class="vx-btn vx-btn--outline" data-add-to-cart="<?php echo esc_attr( $id ); ?>" <?php disabled( ! $in_stock ); ?>><?php echo esc_html( $data['add_label'] ); ?></button>
 						<?php if ( $in_stock ) : ?>
 							<a href="<?php echo esc_url( $buy_url ); ?>" class="vx-btn vx-btn--gold"><?php echo esc_html( $data['buy_label'] ); ?> <?php echo valence_icon( 'arrow' ); // phpcs:ignore ?></a>
 						<?php endif; ?>
@@ -223,7 +223,7 @@ function valence_product_page( $atts ) {
 						<label><span><?php echo esc_html( $data['ask']['email'] ); ?></span><input type="email" name="customer_email" autocomplete="email" required></label>
 						<label class="vx-ask__wide"><span><?php echo esc_html( $data['ask']['message'] ); ?></span><textarea name="question" rows="4" required></textarea></label>
 						<div class="vx-ask__foot vx-ask__wide">
-							<button type="submit" class="vx-btn vx-btn--dark"><?php echo esc_html( $data['ask']['submit'] ); ?></button>
+							<button type="submit" class="vx-btn vx-btn--gold"><?php echo esc_html( $data['ask']['submit'] ); ?></button>
 							<p class="vx-ask__status" role="status"></p>
 						</div>
 					</form>

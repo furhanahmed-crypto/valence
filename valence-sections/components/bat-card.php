@@ -46,6 +46,7 @@ function valence_bat_card( $product, $heading = 'h3' ) {
 			<?php if ( $product->is_on_sale() ) : ?>
 				<span class="vx-bat-card__sale"><?php echo esc_html( $data['sale'] ); ?></span>
 			<?php endif; ?>
+			<span class="vx-bat-card__mark" aria-hidden="true"><?php echo esc_html( $name['model'] ); ?></span>
 			<?php if ( $cutout ) : ?>
 				<img src="<?php echo esc_url( $cutout ); ?>" width="800" height="1000" loading="lazy" alt="<?php echo esc_attr( $product->get_name() ); ?>">
 			<?php else : ?>
@@ -53,13 +54,13 @@ function valence_bat_card( $product, $heading = 'h3' ) {
 			<?php endif; ?>
 		</div>
 		<div class="vx-bat-card__info">
-			<div>
-				<p class="vx-bat-card__brand"><?php echo esc_html( $data['brand'] ); ?></p>
-				<<?php echo tag_escape( $heading ); ?> class="vx-bat-card__model"><?php echo esc_html( $name['model'] ); ?></<?php echo tag_escape( $heading ); ?>>
+			<p class="vx-bat-card__brand"><?php echo esc_html( $data['brand'] ); ?></p>
+			<<?php echo tag_escape( $heading ); ?> class="vx-bat-card__model"><?php echo esc_html( $name['model'] ); ?></<?php echo tag_escape( $heading ); ?>>
+			<div class="vx-bat-card__foot">
+				<div class="vx-bat-card__price"><?php echo wp_kses_post( $product->get_price_html() ); ?></div>
+				<span class="vx-bat-card__cta"><?php echo esc_html( $data['action'] ); ?> <span class="vx-bat-card__arrow"><?php echo valence_icon( 'arrow' ); // phpcs:ignore ?></span></span>
 			</div>
-			<div class="vx-bat-card__price"><?php echo wp_kses_post( $product->get_price_html() ); ?></div>
 		</div>
-		<span class="vx-bat-card__cta"><?php echo esc_html( $data['action'] ); ?> <?php echo valence_icon( 'arrow' ); // phpcs:ignore ?></span>
 	</a>
 	<?php
 	return ob_get_clean();

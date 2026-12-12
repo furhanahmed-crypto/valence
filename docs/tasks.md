@@ -1,6 +1,7 @@
 # Tasks
 
 ## Done
+- [x] Home: hero accent font (Brier on two key words), happy customers as a no-gap 6-column grid under "Delivered over 5000 smiles across India", reviews and reels on dark surfaces, active review uses The Craft ring
 
 - [x] Audit of all WPCode snippets and pages; backups (All-in-One WP Migration + UpdraftPlus), 10 Dec 2026
 - [x] Local site in LocalWP (http://valence.local) restored from backup
@@ -17,7 +18,8 @@
 - [x] Redesigned: Contact Us (page + site-wide booking popup), Beginners Guide, legal pages, 4 SEO landing pages, Our Story (shared article component), All Products and English Willow Bats (banner + bat cards)
 - [x] Theme pink (#c36) removed site-wide; plugin skips a broken file instead of crashing
 - [x] Docs: architecture, design, rules, tasks, pages
-- [x] Home: gold marquee above the reels; Our Philosophy band above the footer; new section colours (see design.md);
+- [x] Home: three rotating hero headlines (3 s each, letters write in and leave in reverse);
+      gold marquee above the reels; Our Philosophy band above the footer; new section colours (see design.md);
       two-tone bat cards; The Craft image is now a 4:5 cut-out of the six bats on their stone plinth (`assets/images/craft-bats.webp`, from the hero
       image) on ivory with a fine gold star sky, in a travelling gold ring; the dark cinematic version is kept as `craft-bats-cinematic.jpg` (switch in `data/home-craft.php`)
 - [x] Home reels section: all 5 videos in `assets/videos/reels/` (15 s, 720p, cover image). Sources:
@@ -43,3 +45,7 @@
   `logs/php/php-fpm.log`). New code uses WooCommerce's `?wc-ajax=` endpoints instead. The account wishlist still uses
   admin-ajax, so it cannot be tested locally until this is fixed.
 - Cart and checkout are WooCommerce blocks: their CSS targets WooCommerce class names, so re-check them after a WooCommerce update.
+
+## Next
+- [ ] Add 6 more customer photos to `data/home-happy-customers.php` (grid is 3 rows of 6)
+- [ ] Dark-only surfaces on inner pages (white `#fff` and `vx-section--paper` sections on Services, Blog, Contact, Product, Cart, Builder, About)

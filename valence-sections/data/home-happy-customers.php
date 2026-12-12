@@ -10,11 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'eyebrow'   => 'Happy customers',
-	'title'     => 'Picked up by players across Hyderabad', // default; the shortcode's title="" overrides it
+	'title'     => 'Delivered over 5000 smiles across India', // default; the shortcode's title="" overrides it
 	'note'      => 'Every bat is collected from, or shipped out of, our Jubilee Hills workshop.',
 	'strip_label' => 'Photos of Valence Asta customers with their bats',
 	'photo_alt' => 'Valence Asta customer %d with a new English willow bat', // %d = photo number
 
+	// Grid: six photos per row. Add photos in multiples of six (3 rows = 18).
 	'photos'    => array(
 		'/wp-content/uploads/2026/06/happy-customer-img-1.jpeg',
 		'/wp-content/uploads/2026/06/happy-customer-img-2.jpeg',

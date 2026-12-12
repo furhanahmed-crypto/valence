@@ -1,7 +1,11 @@
 /* HOME – Reviews (sections/home-reviews.php): review slider on a white band */
 
 .vx-reviews {
-	background: #fff;
+	background: var(--vx-surface-1);
+	color: #fff;
+}
+.vx-reviews .vx-lead {
+	color: var(--vx-muted-on-dark);
 }
 .vx-reviews__nav {
 	display: flex;
@@ -51,21 +55,51 @@
 	margin: 0;
 	padding: 40px 34px 32px;
 	border-radius: 18px;
-	background: #fff;
-	border: 1px solid var(--vx-line);
+	background: var(--vx-surface-2);
+	border: 1px solid var(--vx-line-on-dark);
 	scroll-snap-align: start;
 	scale: 0.94;
 	opacity: 0.7;
 	transition: scale 0.5s var(--vx-ease), opacity 0.5s var(--vx-ease), border-color 0.5s var(--vx-ease), box-shadow 0.5s var(--vx-ease);
 }
-/* The review in the middle of the row (set by home-reviews.js) is the main one */
+/* The review in the middle of the row (set by home-reviews.js) is the main one.
+   Its border is the same travelling gold ring as the craft image (home-craft.css). */
 .vx-reviews__card.is-active {
 	scale: 1.04;
 	opacity: 1;
-	border-color: var(--vx-gold);
-	box-shadow:
-		0 0 0 4px color-mix(in srgb, var(--vx-gold) 14%, transparent),
-		0 30px 60px -30px rgba(23, 23, 26, 0.35);
+	border: 2px solid transparent;
+	background:
+		linear-gradient(var(--vx-surface-2), var(--vx-surface-2)) padding-box,
+		var(--vx-ring) border-box,
+		linear-gradient(rgba(201, 162, 90, 0.35), rgba(201, 162, 90, 0.35)) border-box;
+	animation: vx-ring 6s linear infinite;
+	box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+/* Glow that travels with the two streaks. Not masked (a mask cuts the blur into a hard edge): it sits
+   behind a surface-2 panel (::after) that hides it inside the card, so outside it fades out freely. */
+.vx-reviews__card.is-active::before,
+.vx-reviews__card.is-active::after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	pointer-events: none;
+}
+.vx-reviews__card.is-active::before {
+	inset: -2px;
+	border-radius: 18px;
+	background: var(--vx-ring);
+	filter: blur(16px);
+	opacity: 0.45;
+}
+.vx-reviews__card.is-active::after {
+	inset: 0;
+	border-radius: 16px;
+	background: var(--vx-surface-2);
+}
+@media (prefers-reduced-motion: reduce) {
+	.vx-reviews__card.is-active {
+		animation: none;
+	}
 }
 .vx-reviews__card.is-active .vx-reviews__mark {
 	opacity: 0.8;
@@ -74,7 +108,8 @@
 	position: absolute;
 	top: 6px;
 	right: 26px;
-	font-family: var(--vx-font-display);
+	font-family: var(--vx-font-heading);
+	font-style: italic;
 	font-size: 6rem;
 	line-height: 1;
 	color: var(--vx-gold);
@@ -90,7 +125,7 @@
 	margin: 0;
 	font-size: 1rem;
 	line-height: 1.75;
-	color: var(--vx-text);
+	color: rgba(255, 255, 255, 0.86);
 	font-style: normal;
 }
 .vx .vx-reviews__card figcaption {
@@ -99,7 +134,7 @@
 	align-items: center;
 	gap: 14px;
 	padding-top: 22px;
-	border-top: 1px solid var(--vx-line);
+	border-top: 1px solid var(--vx-line-on-dark);
 }
 .vx-reviews__avatar {
 	display: grid;
@@ -113,6 +148,7 @@
 	font-weight: 400;
 }
 .vx-reviews__card strong {
+	color: #fff;
 	display: block;
 	font-size: 0.95rem;
 	font-weight: 600;
@@ -122,7 +158,7 @@
 	font-weight: 600;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	color: var(--vx-muted);
+	color: var(--vx-muted-on-dark);
 }
 
 @media (max-width: 1000px) {

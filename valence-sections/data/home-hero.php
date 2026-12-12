@@ -10,8 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'eyebrow'         => 'English Willow · Hand-carved in Hyderabad',
-	'title'           => 'Carved To Your Hands,',
-	'title_highlight' => 'Not Off A Shelf.',
+	// Headlines (8 words each): [ white line, gold line ]. The first is the page's <h1> as served;
+	// on screen they take turns every 3 s (assets/js/home-hero.js). Keep each line short enough to
+	// fit on one line once split into letters (about 21 letters), or the headline grows to three lines.
+	'titles'          => array(
+		array( 'Carved To Your Hands,', 'Not Off A Shelf.' ),
+		array( 'The Willow Is English,', 'The Craft Is Ours.' ),
+		array( 'Your Pickup, Your Feel,', 'Built For Your Game.' ),
+	),
 	'lead'            => 'Every Valence Asta bat starts as an English willow cleft handpicked in England, then is hand-carved by our craftsmen in Hyderabad to the weight, pickup and profile you play with.',
 
 	'primary_action'   => array( 'Build your custom bat', '/custom-bat/' ),

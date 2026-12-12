@@ -44,7 +44,7 @@ function valence_home_reels_shortcode() {
 					<h2 class="vx-h2" data-reveal-text><?php echo esc_html( $data['heading'] ); ?></h2>
 					<p class="vx-lead" data-reveal="blur"><?php echo esc_html( $data['lead'] ); ?></p>
 				</div>
-				<a href="<?php echo esc_url( $instagram ); ?>" class="vx-btn vx-btn--outline" target="_blank" rel="noopener noreferrer" data-reveal="blur"><?php echo esc_html( $data['follow_label'] ); ?></a>
+				<a href="<?php echo esc_url( $instagram ); ?>" class="vx-btn vx-btn--ghost-light" target="_blank" rel="noopener noreferrer" data-reveal="blur"><?php echo esc_html( $data['follow_label'] ); ?></a>
 			</div>
 
 			<div class="vx-reels__row" data-reveal-stagger>

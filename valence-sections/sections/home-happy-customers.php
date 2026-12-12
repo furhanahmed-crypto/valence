@@ -6,8 +6,7 @@
  * Content:   data/home-happy-customers.php   Styles: assets/css/home-happy-customers.css
  * From:      WPCode snippet #332 "happy customers shortcode" (redesigned Dec 2026)
  *
- * A slow, endless strip of customer photos. Pauses on hover; stands still
- * for visitors who turn off motion.
+ * A static grid of customer photos, no gaps, six to a row on desktop.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,22 +31,13 @@ function happy_customers_carousel_shortcode( $atts ) {
 			</div>
 		</div>
 
-		<div class="vx-customers__strip" data-reveal="fade" aria-label="<?php echo esc_attr( $data['strip_label'] ); ?>">
-			<div class="vx-customers__track">
-				<?php
-				// Printed twice so the strip loops without a gap; the copy is hidden from screen readers.
-				foreach ( array( false, true ) as $is_copy ) :
-					foreach ( $data['photos'] as $index => $photo ) :
-						?>
-						<figure class="vx-customers__photo" <?php echo $is_copy ? 'aria-hidden="true"' : ''; ?>>
-							<img src="<?php echo esc_url( $photo ); ?>" width="960" height="1280" loading="lazy"
-								alt="<?php echo $is_copy ? '' : esc_attr( sprintf( $data['photo_alt'], $index + 1 ) ); ?>">
-						</figure>
-						<?php
-					endforeach;
-				endforeach;
-				?>
-			</div>
+		<div class="vx-customers__grid" data-reveal="fade" role="list" aria-label="<?php echo esc_attr( $data['strip_label'] ); ?>">
+			<?php foreach ( $data['photos'] as $index => $photo ) : ?>
+				<figure class="vx-customers__photo" role="listitem">
+					<img src="<?php echo esc_url( $photo ); ?>" width="960" height="1280" loading="lazy"
+						alt="<?php echo esc_attr( sprintf( $data['photo_alt'], $index + 1 ) ); ?>">
+				</figure>
+			<?php endforeach; ?>
 		</div>
 	</section>
 	<?php

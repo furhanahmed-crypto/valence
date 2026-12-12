@@ -26,7 +26,7 @@
 	padding: var(--vx-flow-card-pad);
 	border: 1px solid var(--vx-line);
 	border-radius: 22px;
-	background: #fff;
+	background: var(--vx-surface-2);
 	box-shadow: 0 2px 4px rgba(23, 23, 26, 0.04), 0 40px 80px -48px rgba(23, 23, 26, 0.3);
 }
 .vx-shop-flow .wc-block-components-main {
@@ -72,7 +72,9 @@
 }
 .vx-shop-flow .wc-block-components-checkout-step__title,
 .vx-shop-flow .wc-block-components-title {
-	font-family: var(--vx-font-display);
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-size-adjust: 0.48;
 	font-size: 1.4rem;
 	font-weight: 400;
 	text-transform: none;
@@ -113,7 +115,7 @@
 .vx-shop-flow .wc-block-cart-item__image img,
 .vx-shop-flow .wc-block-components-order-summary-item__image img {
 	border-radius: 10px;
-	background: var(--vx-paper);
+	background: var(--vx-ivory);
 }
 .vx-shop-flow .wc-block-components-order-summary-item__quantity {
 	background: var(--vx-surface-1);
@@ -141,13 +143,13 @@
 .vx-shop-flow .wc-block-components-combobox .components-form-token-field__input {
 	border: 1px solid var(--vx-line) !important;
 	border-radius: var(--vx-radius-sm) !important;
-	background: var(--vx-paper) !important;
+	background: var(--vx-surface-1) !important;
 	font-family: var(--vx-font-body);
 	color: var(--vx-text);
 }
 .vx-shop-flow .wc-blocks-components-select__container {
 	border-radius: var(--vx-radius-sm);
-	background: var(--vx-paper);
+	background: var(--vx-surface-1);
 }
 .vx-shop-flow .wc-block-components-text-input input:focus,
 .vx-shop-flow .wc-blocks-components-select__select:focus,
@@ -234,7 +236,9 @@
 /* Empty cart and order received */
 .vx-shop-flow .wc-block-cart__empty-cart__title,
 .vx-shop-flow .woocommerce-order h2 {
-	font-family: var(--vx-font-display);
+	font-family: var(--vx-font-heading);
+	font-style: italic;
+	font-size-adjust: 0.48;
 	font-weight: 400;
 	color: var(--vx-text);
 }

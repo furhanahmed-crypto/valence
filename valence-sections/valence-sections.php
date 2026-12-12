@@ -99,7 +99,7 @@ function valence_split_bat_name( $name ) {
 function valence_sections_enqueue_assets() {
 	wp_enqueue_style(
 		'valence-fonts',
-		'https://fonts.googleapis.com/css2?family=Young+Serif&family=Merriweather:wght@400..700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Merriweather:wght@400..700&family=Inter:wght@400..800&family=Cormorant+Garamond:ital,wght@1,300..700&display=swap',
 		array(),
 		null
 	);

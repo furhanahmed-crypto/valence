@@ -23,7 +23,7 @@
 
 /* Journey: three numbered steps joined by a line */
 .vx-about-journey {
-	background: #fff;
+	background: var(--vx-surface-1);
 }
 .vx-about-journey__steps {
 	list-style: none;
