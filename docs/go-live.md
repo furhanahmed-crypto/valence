@@ -75,20 +75,39 @@ Allow about an hour, at a quiet time. Steps 3 and 4 go back to back.
 ## Updating the live plugin
 
 For every change after go-live (the plugin is already active on live; WPCode snippets stay off).
+The code lives on GitHub (`origin`, branch `main`); every release that goes live is a git tag `vX.Y.Z`,
+matching `Version:` in `valence-sections/valence-sections.php`.
 
-1. **Back up live** (UpdraftPlus → Backup Now) before a release that touches checkout or account.
-2. **Check locally** on http://valence.local (Local app running): the changed pages, desktop and phone.
-3. **Bump the version** in `valence-sections/valence-sections.php` (`Version:`), e.g. 1.1.0 → 1.2.0.
+1. **Check locally** on http://valence.local (Local app running): the changed pages, desktop and phone.
+   Database things made on live (coupons, products, pages) do not exist locally: create them on local too to test.
+2. **Bump the version** in `valence-sections/valence-sections.php` (`Version:`), e.g. 1.1.0 → 1.2.0.
+3. **Commit, push and tag** (the tag marks exactly what went live):
+   `git push origin main`, then `git tag v1.2.0 && git push origin v1.2.0`.
 4. **Build the zip:** `./zip.sh` → `valence-sections.zip`.
 5. **Upload:** WP Admin → Plugins → Add New → Upload Plugin → choose the zip → Install Now →
-   **Replace current with uploaded**. Do not deactivate or delete the plugin first (nothing is lost
-   either way: content lives in the database and in the zip, but the site would show raw shortcodes meanwhile).
+   **Replace current with uploaded**. Do not deactivate or delete the plugin first (the site would show
+   raw shortcodes meanwhile).
 6. **Check** Plugins shows Valence Sections with the new version, still Active.
 7. **Purge caches:** LiteSpeed Cache → Purge All (or Hostinger → Clear cache), then a hard refresh / private window.
    CSS and JS carry their file time as version, so browsers fetch the new files once the page cache is cleared.
-8. **Check live** in a private window (see the release's checks in [tasks.md](tasks.md)).
+8. **Check live** in a private window (the release's checks below).
+9. **Log it** in the release table below.
 
-Undo: upload the previous zip the same way (keep each release's zip, e.g. `valence-sections-1.1.0.zip`).
+**Backups.** A plugin upload never touches the database (orders, customers, products, coupons, settings), and
+GitHub holds every version of the code, so a plugin release needs no backup. Back up live (UpdraftPlus →
+Backup Now) only before database-affecting work: WooCommerce/WordPress/plugin updates, imports, bulk edits.
+Keep UpdraftPlus on a schedule (database daily, files weekly) for everything else.
+
+**Undo a release:** rebuild the previous tag's zip and upload it the same way (Replace current with uploaded):
+`git checkout v1.1.0 -- valence-sections && ./zip.sh`, then put the working copy back with
+`git checkout main -- valence-sections`.
+
+### Releases
+
+| Tag | Date | What |
+|---|---|---|
+| (none) | 12 Dec 2026 | 1.0.0: first go-live, commit `1a71c83` (not tagged) |
+| `v1.1.0` | 15 Dec 2026 | Form text visible on dark (checkout), Year End promo popup with copy + toast |
 
 ### Release 1.1.0 (15 Dec 2026): form text fix + Year End promo popup
 
