@@ -108,6 +108,7 @@ Keep UpdraftPlus on a schedule (database daily, files weekly) for everything els
 |---|---|---|
 | (none) | 12 Dec 2026 | 1.0.0: first go-live, commit `1a71c83` (not tagged) |
 | `v1.1.0` | 15 Dec 2026 | Form text visible on dark (checkout), Year End promo popup with copy + toast |
+| `v1.1.1` | 15 Dec 2026 | Header promo bar: VAS10 (10%) replaced by Year End Sale, code WRAP2026, till 31 Dec 2026 |
 
 ### Release 1.1.0 (15 Dec 2026): form text fix + Year End promo popup
 

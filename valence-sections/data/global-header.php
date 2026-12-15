@@ -12,8 +12,9 @@ return array(
 	// Rotating messages in the top bar. 'code' is optional and shown highlighted.
 	'promos' => array(
 		array(
-			'text' => 'Get 10% off all bats and services · Use code',
-			'code' => 'VAS10',
+			// Year End Sale (same offer as the promo popup, data/global-promo-popup.php). Remove after 31 Dec 2026.
+			'text' => 'Year End Sale: 20% off English willow bats till 31 Dec · Use code',
+			'code' => 'WRAP2026',
 		),
 		array(
 			'text' => 'Hand-carved in Jubilee Hills, Hyderabad · Shipping worldwide',
