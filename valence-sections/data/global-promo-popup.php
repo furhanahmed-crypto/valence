@@ -15,6 +15,8 @@ return array(
 	'ends_at'  => '2026-12-31 23:59:59',
 	// Opens this long after the page loads, once per browser session (closed = gone until the tab closes)
 	'delay_ms' => 3000,
+	// 'image': the poster alone, clicking it opens cta url. 'split': poster left, offer text and code right.
+	'layout'   => 'image',
 
 	'image'    => array(
 		'src'    => 'images/promo/year-end-sale-2026.webp',

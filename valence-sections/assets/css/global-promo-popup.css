@@ -18,6 +18,10 @@
 	grid-template-columns: var(--vx-promo-media) 1fr;
 	animation: vx-promo-in 0.45s var(--vx-ease);
 }
+/* The dialog itself takes focus on open (assets/js/global-promo-popup.js), not the close button */
+.vx-promo:focus {
+	outline: none;
+}
 .vx-promo::backdrop {
 	background: rgba(0, 0, 0, 0.65);
 	backdrop-filter: blur(3px);
@@ -225,8 +229,80 @@
 	}
 }
 
+/* Image-only layout ('layout' => 'image'): the poster alone, as large as the screen allows at 3:4,
+   the whole poster is the link to the shop. Placed after the phone rules so it wins on every width. */
+.vx.vx-promo--image {
+	width: min(520px, calc(100vw - 32px), calc((100dvh - 32px) * 0.75));
+	overflow: hidden;
+	background: var(--vx-surface-1);
+}
+.vx-promo--image[open] {
+	grid-template-columns: 1fr;
+}
+.vx.vx-promo--image .vx-promo__media {
+	display: block;
+	padding: 0;
+	border: 0;
+}
+.vx.vx-promo--image .vx-promo__media img {
+	width: 100%;
+	height: auto;
+	max-height: none;
+	border-radius: 0;
+	transition: transform 0.5s var(--vx-ease);
+}
+.vx-promo__link {
+	display: block;
+	overflow: hidden;
+}
+.vx-promo__link:hover img {
+	transform: scale(1.02);
+}
+.vx-promo__link:focus-visible {
+	outline: 2px solid var(--vx-gold);
+	outline-offset: -4px;
+}
+/* Close button over the bright poster: small dark-glass circle, white cross, hairline edge.
+   Resets the glossy white icon-button build (vx-btn--outline.vx-btn--icon) it shares with the split layout. */
+.vx.vx-promo--image .vx-promo__close {
+	top: 14px;
+	right: 14px;
+	width: 38px;
+	min-height: 38px;
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	background: rgba(0, 0, 0, 0.5);
+	background-image: none;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+	color: #fff;
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.vx.vx-promo--image .vx-promo__close:hover {
+	border-color: rgba(255, 255, 255, 0.6);
+	background-color: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	filter: none;
+	transform: scale(1.06);
+}
+.vx.vx-promo--image .vx-promo__close svg {
+	width: 16px;
+	height: 16px;
+	stroke-width: 2.2;
+}
+.vx.vx-promo--image .vx-promo__close:hover svg {
+	transform: none; /* vx-btn nudges icons right on hover: not a cross */
+}
+.vx.vx-promo--image .vx-promo__close:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.vx-promo[open] {
 		animation: none;
+	}
+	.vx-promo__link:hover img {
+		transform: none;
 	}
 }

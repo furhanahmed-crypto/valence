@@ -35,6 +35,7 @@
 - [x] Form text visible everywhere: global dark form baseline in `valence.css` (checkout values were near-black on black)
 - [x] Year End Sale promo popup (`global-promo-popup`), code WRAP2026, auto-off after 31 Dec 2026
 - [x] 1.1.1: header promo bar shows WRAP2026 instead of VAS10
+- [x] 1.1.2: promo popup shows the poster only (click opens English willow bats); `'layout' => 'split'` brings back the text version
 - [ ] After 31 Dec 2026: change the header promo bar's first message in `data/global-header.php` (it does not switch off by itself)
 
 ## Next

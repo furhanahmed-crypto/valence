@@ -41,6 +41,10 @@
 			return;
 		}
 		popup.showModal();
+		// Focus the dialog, not its first button: no focus ring on the close button for mouse users,
+		// keyboard users still Tab to it first
+		popup.setAttribute('tabindex', '-1');
+		popup.focus();
 	}
 
 	popup.addEventListener('close', rememberClosed);
