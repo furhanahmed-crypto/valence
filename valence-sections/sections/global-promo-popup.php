@@ -64,6 +64,7 @@ function valence_promo_popup() {
 				<button type="button" class="vx-promo__dismiss" data-promo-close><?php echo esc_html( $data['dismiss'] ); ?></button>
 			</div>
 		</div>
+		<p class="vx-promo__toast" data-promo-toast role="status" aria-live="polite"><?php echo valence_icon( 'check' ); // phpcs:ignore ?><?php echo esc_html( $data['code']['toast'] ); ?></p>
 	</dialog>
 	<?php
 }

@@ -117,6 +117,47 @@
 	outline-offset: 3px;
 }
 
+/* Off-screen helper for the older copy route (assets/js/global-promo-popup.js) */
+.vx-promo__copy-helper {
+	position: fixed;
+	top: 0;
+	left: -9999px;
+	opacity: 0;
+}
+
+/* "Promo code copied" toast: inside the dialog (a modal dialog hides everything outside it) */
+.vx-promo__toast {
+	position: fixed;
+	left: 50%;
+	bottom: 28px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 12px 20px;
+	border: 1px solid color-mix(in srgb, var(--vx-gold) 55%, transparent);
+	border-radius: 999px;
+	background: var(--vx-surface-1);
+	box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+	color: var(--vx-text);
+	font-size: 0.85rem;
+	white-space: nowrap;
+	opacity: 0;
+	translate: -50% 12px;
+	pointer-events: none;
+	transition: opacity 0.25s ease, translate 0.25s var(--vx-ease);
+}
+.vx-promo__toast svg {
+	width: 16px;
+	height: 16px;
+	color: var(--vx-gold);
+}
+.vx-promo__toast.is-visible {
+	opacity: 1;
+	translate: -50% 0;
+}
+
 .vx-promo__note {
 	margin: 14px 0 0;
 	font-size: 0.82rem;

@@ -31,6 +31,7 @@ return array(
 		'value'  => 'WRAP2026',
 		'copy'   => 'Copy',
 		'copied' => 'Copied',
+		'toast'  => 'Promo code copied',
 	),
 	'note'     => 'Limited period offer. Ends 31 December 2026.',
 	'cta'      => array(

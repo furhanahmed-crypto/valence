@@ -99,7 +99,8 @@ Undo: upload the previous zip the same way (keep each release's zip, e.g. `valen
 - **Before uploading:** WooCommerce → Marketing → Coupons: the coupon `WRAP2026` must exist on live
   (20% percentage discount, expiry 31 Dec 2026, restricted to bats if needed), or the code shown will not work.
 - **Checks after upload:** checkout as a guest: type in every field, the text is clearly visible, also after
-  browser autofill; apply `WRAP2026` → 20% off. Home in a new private window: popup at 3 s; close it,
+  browser autofill; apply `WRAP2026` → 20% off. Home in a new private window: popup at 3 s;
+  tap **Copy**: "Promo code copied" toast shows and pasting gives `WRAP2026`; close it,
   go to another page: no popup; new private window: it shows again. Phone: poster above the offer, all visible.
 - To switch the popup off early: set `'enabled' => false` in `data/global-promo-popup.php` and release again.
 
