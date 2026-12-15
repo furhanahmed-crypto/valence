@@ -87,7 +87,8 @@ and registered on `init`; use the `va_` names on new pages.
 
 `./zip.sh` builds `valence-sections.zip`; upload it in WP Admin → Plugins. The full first-time
 runbook (snippets off, page tidy-up, checks, undo) is [go-live.md](go-live.md).
-Later updates: build the zip, upload, **Replace current with uploaded**, purge caches.
+Later updates: see [go-live.md → Updating the live plugin](go-live.md#updating-the-live-plugin). Bump `Version:` in
+`valence-sections.php` with every release so WP Admin shows which one is live.
 
 A section or data file with a PHP error is skipped and logged (`Valence Sections: skipped …`),
 never fatal. **Never import the local database or a `.wpress` file into live**: it would erase new orders and customers.

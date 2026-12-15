@@ -159,9 +159,17 @@
 	border-color: transparent !important;
 	box-shadow: none;
 }
-.vx-shop-flow .wc-block-components-text-input label,
-.vx-shop-flow .wc-blocks-components-select__label {
-	color: var(--vx-muted);
+/* Labels: muted (WooCommerce's own grey wins without !important); a field with an error keeps its red */
+.vx-shop-flow .wc-block-components-text-input:not(.has-error) label,
+.vx-shop-flow .wc-blocks-components-select:not(.has-error) .wc-blocks-components-select__label,
+.vx-shop-flow .wc-block-components-combobox:not(.has-error) label {
+	color: var(--vx-muted) !important;
+}
+.vx-shop-flow .wc-blocks-components-select__expand {
+	fill: var(--vx-muted);
+}
+.vx-shop-flow .has-error :is(input, select, textarea) {
+	border-color: #b3412e !important;
 }
 .vx-shop-flow .wc-block-components-checkbox .wc-block-components-checkbox__input:checked {
 	background: var(--vx-surface-1);

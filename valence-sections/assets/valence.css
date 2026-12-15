@@ -501,6 +501,36 @@ button:focus {
 	}
 }
 
+/* Form text, site-wide. The site is dark only, so every typed value, placeholder, dropdown and browser
+   autofill must read light on dark. WooCommerce blocks (checkout), Ultimate Member and the browser ship dark
+   text for white fields, and some of their selectors beat ours (the checkout email/name/country values were
+   near-black on black). One of the few global element rules (docs/rules.md); !important beats the plugins. */
+body :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"], [type="hidden"]), select, textarea) {
+	color-scheme: dark; /* dark native dropdowns, date pickers and autofill tint */
+	color: var(--vx-text) !important;
+	-webkit-text-fill-color: var(--vx-text); /* Safari paints typed text with this, not color */
+	caret-color: var(--vx-gold);
+}
+body :is(input, textarea)::placeholder {
+	color: var(--vx-muted);
+	-webkit-text-fill-color: var(--vx-muted);
+	opacity: 0.75;
+}
+body :is(input, select, textarea):is(:disabled, [readonly]) {
+	color: var(--vx-muted) !important;
+	-webkit-text-fill-color: var(--vx-muted);
+}
+body select option {
+	background-color: var(--vx-surface-2);
+	color: var(--vx-text);
+}
+/* Browser autofill paints its own light field and dark text: keep our text and hold off its background */
+body :is(input, select, textarea):-webkit-autofill {
+	-webkit-text-fill-color: var(--vx-text);
+	caret-color: var(--vx-gold);
+	transition: background-color 600000s 0s, color 600000s 0s;
+}
+
 /* Form field: label above an input, select or textarea (custom bat builder, contact form).
    Add .vx-field--wide to span a full form row and .is-invalid to flag it. */
 .vx-field {

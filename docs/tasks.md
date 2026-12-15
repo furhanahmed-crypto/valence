@@ -31,9 +31,14 @@
       4. https://www.instagram.com/reel/Df7NMyJTVCI/
       5. https://www.instagram.com/reel/DfSMSOAzThm/
 
+## Done (1.1.0, 15 Dec 2026)
+- [x] Form text visible everywhere: global dark form baseline in `valence.css` (checkout values were near-black on black)
+- [x] Year End Sale promo popup (`global-promo-popup`), code WRAP2026, auto-off after 31 Dec 2026
+
 ## Next
 
-- [ ] Go live: follow [go-live.md](go-live.md) (owner decisions first: legal email/domain, outgoing email)
+- [ ] Release 1.1.0 to live: [go-live.md → Updating the live plugin](go-live.md#updating-the-live-plugin) (create coupon WRAP2026 first)
+- [x] Go live (plugin active on live, WPCode snippets off): followed [go-live.md](go-live.md) (owner decisions first: legal email/domain, outgoing email)
 - [ ] Our Story (#83, not in the menu): link it from About Us, or trash it (About Us tells the same story)
 - [ ] Decide on possible duplicate pages listed in [pages.md](pages.md)
 - [ ] My Account: move the remaining inline JS to `assets/js/` and split the tabs into smaller files

@@ -1,0 +1,191 @@
+/* GLOBAL – Promo popup (sections/global-promo-popup.php): image left (3:4 poster), offer right.
+   Same dialog build as the booking popup (contact.css): surface-2 card, hairline, blurred backdrop. */
+
+.vx-promo {
+	--vx-promo-media: min(380px, 44vw);
+	width: min(880px, calc(100vw - 32px));
+	max-height: calc(100dvh - 32px);
+	padding: 0;
+	overflow: auto;
+	border: 1px solid var(--vx-line);
+	border-radius: 22px;
+	background: var(--vx-surface-2);
+	color: var(--vx-text);
+	box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+}
+.vx-promo[open] {
+	display: grid;
+	grid-template-columns: var(--vx-promo-media) 1fr;
+	animation: vx-promo-in 0.45s var(--vx-ease);
+}
+.vx-promo::backdrop {
+	background: rgba(0, 0, 0, 0.65);
+	backdrop-filter: blur(3px);
+}
+@keyframes vx-promo-in {
+	from { opacity: 0; translate: 0 16px; scale: 0.98; }
+}
+
+.vx .vx-promo__close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 1;
+	width: 42px;
+	min-height: 42px;
+}
+
+/* Poster: whole 3:4 image, never cropped (it carries the code and the end date) */
+.vx-promo__media {
+	background: var(--vx-surface-1);
+	border-right: 1px solid var(--vx-line);
+}
+.vx .vx-promo__media img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 4;
+	object-fit: contain;
+}
+
+.vx-promo__body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: clamp(28px, 4vw, 52px);
+}
+.vx .vx-promo__title {
+	font-size: clamp(2rem, 4vw, 3rem);
+	line-height: 1.05;
+	padding-right: 40px;
+}
+.vx-promo__lead {
+	margin: 16px 0 0;
+	font-size: 0.98rem;
+	line-height: 1.7;
+	color: var(--vx-muted);
+}
+
+/* The code: a dashed gold "ticket" with a copy button */
+.vx-promo__code {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 2px 16px;
+	margin-top: 26px;
+	padding: 16px 18px;
+	border: 1px dashed color-mix(in srgb, var(--vx-gold) 70%, transparent);
+	border-radius: var(--vx-radius);
+	background: color-mix(in srgb, var(--vx-gold) 7%, var(--vx-surface-1));
+}
+.vx-promo__code-label {
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--vx-muted);
+}
+.vx-promo__code-value {
+	grid-column: 1;
+	font-family: var(--vx-font-display);
+	font-size: 1.6rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	color: var(--vx-gold-light);
+	user-select: all;
+}
+.vx .vx-promo__copy {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	padding: 10px 16px;
+	border: 1px solid var(--vx-line);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--vx-text);
+	font: 600 0.72rem/1 var(--vx-font-body);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: border-color 0.15s ease, color 0.15s ease;
+}
+.vx .vx-promo__copy:hover {
+	border-color: var(--vx-gold);
+	color: var(--vx-gold);
+}
+.vx .vx-promo__copy:focus-visible,
+.vx .vx-promo__dismiss:focus-visible {
+	outline: 2px solid var(--vx-gold);
+	outline-offset: 3px;
+}
+
+.vx-promo__note {
+	margin: 14px 0 0;
+	font-size: 0.82rem;
+	color: var(--vx-muted);
+}
+.vx-promo__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px 22px;
+	margin-top: 28px;
+}
+.vx .vx-promo__dismiss {
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: var(--vx-muted);
+	font: inherit;
+	font-size: 0.85rem;
+	text-decoration: underline;
+	text-decoration-color: var(--vx-line);
+	text-underline-offset: 4px;
+	cursor: pointer;
+}
+.vx .vx-promo__dismiss:hover {
+	color: var(--vx-text);
+	text-decoration-color: var(--vx-gold);
+}
+
+/* Phone: poster on top (smaller, still whole), offer below */
+@media (max-width: 680px) {
+	.vx-promo[open] {
+		grid-template-columns: 1fr;
+	}
+	.vx-promo__media {
+		display: flex;
+		justify-content: center;
+		padding: 20px 20px 0;
+		border-right: 0;
+		background: var(--vx-surface-2);
+	}
+	.vx .vx-promo__media img {
+		width: auto;
+		max-height: 38dvh;
+		border-radius: var(--vx-radius-sm);
+	}
+	.vx-promo__body {
+		padding: 22px 22px 26px;
+		text-align: center;
+	}
+	.vx-promo__body .vx-eyebrow {
+		justify-content: center;
+	}
+	.vx .vx-promo__title {
+		padding-right: 0;
+	}
+	.vx-promo__actions {
+		justify-content: center;
+	}
+	.vx-promo__actions .vx-btn {
+		width: 100%;
+	}
+	.vx-promo__code {
+		text-align: left;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vx-promo[open] {
+		animation: none;
+	}
+}

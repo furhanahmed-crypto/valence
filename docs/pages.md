@@ -14,6 +14,7 @@ Front page: **Home (#95)** (was titled "Home Updated"), served at `/`.
 | Single Product #39 (every product) | `[a2_woo_product_page]` | `shop-product-page.php` |
 | (no shortcode, runs on every page) | – | `global-meta-pixel.php` |
 | (no shortcode, every page: booking popup) | – | `contact.php` |
+| (no shortcode, every page except cart/checkout/My Account: promo popup) | – | `global-promo-popup.php` |
 | (no shortcode, product pages) | – | `shop-product-seo.php` |
 | (no shortcode, cart, checkout, order received) | – | `shop-cart-checkout.php` |
 

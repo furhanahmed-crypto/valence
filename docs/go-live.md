@@ -72,6 +72,37 @@ Allow about an hour, at a quiet time. Steps 3 and 4 go back to back.
   (`Valence Sections: skipped …` in the PHP error log).
 - **Never import the local database or a `.wpress` into live**: it would erase new orders and customers.
 
+## Updating the live plugin
+
+For every change after go-live (the plugin is already active on live; WPCode snippets stay off).
+
+1. **Back up live** (UpdraftPlus → Backup Now) before a release that touches checkout or account.
+2. **Check locally** on http://valence.local (Local app running): the changed pages, desktop and phone.
+3. **Bump the version** in `valence-sections/valence-sections.php` (`Version:`), e.g. 1.1.0 → 1.2.0.
+4. **Build the zip:** `./zip.sh` → `valence-sections.zip`.
+5. **Upload:** WP Admin → Plugins → Add New → Upload Plugin → choose the zip → Install Now →
+   **Replace current with uploaded**. Do not deactivate or delete the plugin first (nothing is lost
+   either way: content lives in the database and in the zip, but the site would show raw shortcodes meanwhile).
+6. **Check** Plugins shows Valence Sections with the new version, still Active.
+7. **Purge caches:** LiteSpeed Cache → Purge All (or Hostinger → Clear cache), then a hard refresh / private window.
+   CSS and JS carry their file time as version, so browsers fetch the new files once the page cache is cleared.
+8. **Check live** in a private window (see the release's checks in [tasks.md](tasks.md)).
+
+Undo: upload the previous zip the same way (keep each release's zip, e.g. `valence-sections-1.1.0.zip`).
+
+### Release 1.1.0 (15 Dec 2026): form text fix + Year End promo popup
+
+- Checkout (and every other form): typed values, the country/state dropdowns and autofilled fields were
+  near-black on black; now light. Error labels stay red.
+- New promo popup: 3 s after landing, once per browser session, on every page except cart, checkout and
+  My Account; poster left, "Grab 20% off" with code **WRAP2026** right. Hides itself after 31 Dec 2026, 23:59.
+- **Before uploading:** WooCommerce → Marketing → Coupons: the coupon `WRAP2026` must exist on live
+  (20% percentage discount, expiry 31 Dec 2026, restricted to bats if needed), or the code shown will not work.
+- **Checks after upload:** checkout as a guest: type in every field, the text is clearly visible, also after
+  browser autofill; apply `WRAP2026` → 20% off. Home in a new private window: popup at 3 s; close it,
+  go to another page: no popup; new private window: it shows again. Phone: poster above the offer, all visible.
+- To switch the popup off early: set `'enabled' => false` in `data/global-promo-popup.php` and release again.
+
 ## After go-live
 
 See [tasks.md](tasks.md) for follow-ups (decisions on duplicate pages, Our Story).
