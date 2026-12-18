@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Valence Sections
  * Description: All Valence site sections as shortcodes. Code in /sections, content in /data, styles and scripts in /assets.
- * Version:     1.1.2
+ * Version:     1.1.3
  * Author:      Digi Carotene
  */
 

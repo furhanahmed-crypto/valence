@@ -1,6 +1,6 @@
 <?php
 /**
- * Content for SHOP – Cart & Checkout (sections/shop-cart-checkout.php): the page banners.
+ * Content for SHOP – Cart & Checkout (sections/shop-cart-checkout.php): the page banners and the automatic coupon.
  * The cart and checkout themselves are WooCommerce blocks.
  */
 
@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
+	// Applied by itself on the cart and checkout; stops when the coupon expires in WooCommerce. '' = off.
+	'auto_coupon' => 'WRAP2026',
+
 	'cart'     => array(
 		'eyebrow' => 'Your cart',
 		'title'   => 'Cart',

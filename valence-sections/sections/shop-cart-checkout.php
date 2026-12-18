@@ -8,6 +8,7 @@
  *
  * Swaps the theme's plain page title for the page banner (components/page-banner.php)
  * and puts the WooCommerce block in a full-width .vx section styled with the design tokens.
+ * Also applies the running offer's coupon automatically ('auto_coupon' in the data file).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -53,3 +54,23 @@ add_filter(
 	},
 	20
 );
+
+/**
+ * Apply the running offer's coupon when the cart or checkout opens.
+ * Skipped if the customer already uses a coupon, or if WooCommerce says this one is not valid for the cart
+ * (expired, wrong products), so no error notice shows.
+ */
+function valence_auto_apply_coupon() {
+	$code = valence_data( 'shop-cart-checkout' )['auto_coupon'] ?? '';
+	if ( ! $code || ! in_array( valence_shop_flow_page(), array( 'cart', 'checkout' ), true ) ) {
+		return;
+	}
+	$cart = WC()->cart;
+	if ( ! $cart || $cart->is_empty() || $cart->get_applied_coupons() ) {
+		return;
+	}
+	if ( ( new WC_Coupon( $code ) )->is_valid() ) {
+		$cart->apply_coupon( $code );
+	}
+}
+add_action( 'template_redirect', 'valence_auto_apply_coupon' );
